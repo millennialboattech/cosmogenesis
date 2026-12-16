@@ -1,2 +1,28 @@
-# cosmogenesis
-Exploring the emergence of space, time, dynamics, and physical laws from minimal relational structures.
+# Cosmogenesis · 宇宙生成论
+
+我们不从一个已经存在的宇宙出发。
+
+不预设空间，不预设时间，不预设物质，也不预设我们试图解释的物理规律。
+
+我们从尽可能少的数学假设出发，探索：
+
+- 可能性如何形成关系；
+- 关系如何产生几何；
+- 结构如何获得稳定性；
+- 变化如何产生时间；
+- 演化为何遵循某些规律；
+- 复杂性、记忆与生命如何成为可能。
+
+这里允许猜想，允许失败，允许反例推翻最美丽的理论。
+
+每一项额外假设都应被看见，每一个结论都应经得起检验。
+
+我们不要求宇宙符合我们的想象。
+
+我们希望理解，宇宙为什么能够成为它自己。
+
+**From possibility to existence.**
+
+**不问彼岸，只问同舟。**
+
+—— 千年舟
