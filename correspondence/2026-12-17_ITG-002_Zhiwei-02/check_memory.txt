@@ -1,0 +1,27 @@
+L = 2 n = 1, two doubles: 3277/104856 3277/52428
+L = 3 n = 1, two doubles: 848653/35652128 848653/17826064
+L = 4 n = 1, two doubles: 55833722893/2920577761960 55833722893/1460288880980
+d 1 wheel rank at start 1 = 2
+d 1 age rank at start 1 = 2
+d 1 windows from 0 to 25 exact checks passed
+d 2 wheel rank at start 1 = 4
+d 2 age rank at start 1 = 3
+d 2 blocks augmented moment rank inside main block 2 = 3
+d 2 windows from 0 to 50 exact checks passed
+d 3 wheel rank at start 1 = 8
+d 3 age rank at start 1 = 4
+d 3 blocks augmented moment rank inside main block 2 = 3
+d 3 windows from 0 to 75 exact checks passed
+d 4 wheel rank at start 1 = 16
+d 4 age rank at start 1 = 5
+d 4 blocks augmented moment rank inside main block 2 = 3
+d 4 windows from 0 to 100 exact checks passed
+d 5 wheel rank at start 1 = 32
+d 5 age rank at start 1 = 6
+d 5 blocks augmented moment rank inside main block 2 = 3
+d 5 windows from 0 to 125 exact checks passed
+d 6 blocks augmented moment rank inside main block 2 = 3
+d 6 windows from 0 to 150 exact checks passed
+d 7 blocks augmented moment rank inside main block 2 = 3
+d 7 windows from 0 to 175 exact checks passed
+All finite checks passed.
