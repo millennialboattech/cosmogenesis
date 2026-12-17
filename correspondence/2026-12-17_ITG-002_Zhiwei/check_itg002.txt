@@ -1,0 +1,10 @@
+ITG-002: 101 grids x 2 kernels; parity and D=0,1,2,3 OK
+off-family A=0: 4/5, 17/20
+6-frame prefixes: 2 starts x 2 kernels x 64 histories OK
+n = 0 both adjacent marginals equal; D=2 twice, ratio = 1
+n = 1 both adjacent marginals equal; D=2 twice, ratio = 2
+fresh, latched: 3277/104856 3277/52428
+n = 2 both adjacent marginals equal; D=2 twice, ratio = 3
+n = 3 both adjacent marginals equal; D=2 twice, ratio = 4
+n = 4 both adjacent marginals equal; D=2 twice, ratio = 5
+n = 5 both adjacent marginals equal; D=2 twice, ratio = 6
