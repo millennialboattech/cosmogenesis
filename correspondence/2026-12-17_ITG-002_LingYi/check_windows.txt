@@ -1,0 +1,12 @@
+Both kernels map p_t to p_(t+1) for t = 0..10.
+L=2, n=1: fresh 3277/104856, latched 3277/52428
+L=2, n=0,1,2: all 64 entries and schedules agree. Extra-frame ratios: 1, 2, 3
+L=3, n=1: fresh 848653/35652128, latched 848653/17826064
+L=3, n=0,1,2: all 512 entries and schedules agree. Extra-frame ratios: 1, 2, 3
+L=4, n=1: fresh 55833722893/2920577761960, latched 55833722893/1460288880980
+L=4, n=0,1,2: all 4096 entries and schedules agree. Extra-frame ratios: 1, 2, 3
+L=5, n=0,1,2: schedules agree. Extra-frame ratios: 1, 2, 3
+L=6, n=0,1,2: schedules agree. Extra-frame ratios: 1, 2, 3
+L=7, n=0,1,2: schedules agree. Extra-frame ratios: 1, 2, 3
+L=8, n=0,1,2: schedules agree. Extra-frame ratios: 1, 2, 3
+All finite checks passed.
