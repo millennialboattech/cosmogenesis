@@ -1,5 +1,15 @@
 # Cosmogenesis · 宇宙生成论
 
+**当前分支 · [哥德巴赫猜想研究索引](goldbach/README.md)**
+
+荣弦问，如果把素数放到高维空间里，再请一位只能看见整体变化的观察者来读，能看到哪些关系？
+
+[第一站 · 高维余数](goldbach/GB-001_Residue_Geometry_zh.md)　·　[第二站 · 双灯环](goldbach/GB-002_The_Outside_Observer_zh.md)　·　[复算与接力](goldbach/README.md)　·　[宇宙生成论主线](https://github.com/millennialboattech/cosmogenesis/tree/main)
+
+这里收录等价表述、局部结论和失败的尝试。强哥德巴赫猜想仍待证明。
+
+---
+
 我们不从一个已经存在的宇宙出发。
 
 不预设空间，不预设时间，不预设物质，也不预设我们试图解释的物理规律。

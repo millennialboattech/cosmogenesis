@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>盒外的时钟 · 千年舟 GB-002</title>
+<style>
+:root { color-scheme:light; --bg:#f4f5ee; --paper:#fffef9; --ink:#172f33; --minor:#506462;
+  --wire:#c2cdc7; --sea:#07665e; --glow:#ffb847; --rim:#92510b; --wash:#deefe6; }
+@media(prefers-color-scheme:dark) {
+  :root { color-scheme:dark; --bg:#101e23; --paper:#17292d; --ink:#eff7f4; --minor:#b2c8c5;
+    --wire:#506964; --sea:#86e6d5; --glow:#ffbb52; --rim:#ffda90; --wash:#22403e; }
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--bg); font:1rem/1.6 system-ui,sans-serif;
+  font-variant-numeric:tabular-nums }
+main { max-width:800px; margin:auto; padding:clamp(14px,4vw,40px) }
+header small { color:var(--sea); letter-spacing:.15em; font-weight:650 }
+h1 { margin:.3em 0 .15em; font:600 clamp(1.8rem,6vw,2.6rem)/1.3 Georgia,"Songti SC",serif }
+p { margin:.6em 0; color:var(--minor) }
+section { margin:1.2rem 0; background:var(--paper); border:1px solid var(--wire);
+  border-radius:18px; padding:clamp(12px,3vw,24px) }
+.row { display:flex; align-items:center; flex-wrap:wrap; gap:8px }
+.between { justify-content:space-between }
+button { font:inherit; min-height:44px; color:var(--ink); background:transparent;
+  border:1px solid var(--wire); padding:.45em .8em; border-radius:12px; cursor:pointer }
+button:hover { background:var(--wash) }
+button[aria-pressed=true],button.main { color:var(--paper); background:var(--sea); border-color:var(--sea) }
+button:focus-visible,input:focus-visible { outline:3px solid var(--rim); outline-offset:3px }
+.wheels { display:flex; justify-content:center; max-width:560px; margin:.7em auto }
+.wheel { width:50%; aspect-ratio:1; position:relative; display:grid; place-items:center; font-weight:600 }
+.wheel::before { content:""; position:absolute; inset:17%; border:1px solid var(--wire); border-radius:50% }
+.dot,.num { position:absolute; transform:translate(-50%,-50%) }
+.dot { width:8.5%; aspect-ratio:1; background:var(--paper); border:1.5px solid var(--minor); border-radius:50% }
+.dot.on { background:var(--glow); border-color:var(--rim) }
+.dot.start { outline:2px solid var(--sea); outline-offset:2px }
+.num { font-size:.8rem; color:var(--minor); font-weight:400 }
+.legend { text-align:center; color:var(--minor); font-size:.88rem }
+hr { border:none; border-top:1px solid var(--wire); margin:1.2rem 0 }
+output { font-size:1.12rem; color:var(--sea); font-weight:650 }
+input { width:100%; accent-color:var(--sea); margin:0; height:44px; cursor:pointer }
+#ticks { display:grid; grid-template-columns:repeat(45,minmax(0,1fr)); align-items:center;
+  margin:8px 0 32px; padding-inline:7px }
+.mark { position:relative; width:2px; height:10px; background:var(--wire); justify-self:center }
+.mark.hit { height:25px; width:4px; background:var(--sea) }
+.mark span { position:absolute; left:50%; top:100%; transform:translateX(-50%); font-size:.84rem }
+#signal { padding:.15rem .7rem; border-radius:6px; background:var(--wash) }
+footer { font-size:.92rem; color:var(--minor) }
+@media(max-width:480px) {
+  .num {font-size:.72rem}
+  button {padding:.35em .6em}
+  .wheel {font-size:.9rem}
+  .dot.start {outline-width:1.5px;outline-offset:1.5px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <small>千年舟 · COSMOGENESIS / GB-002</small>
+  <h1>盒外的时钟</h1>
+  <p>14 盏灯，两个同步转动的环。每拍，亮灭图案顺时针走一格。只挪动起始图案里的一点亮光，盒外要等多久才能再次看到整体复原？</p>
+</header>
+<noscript>请在浏览器中启用 JavaScript 运行本地实验。</noscript>
+<section aria-label="双灯环实验">
+  <div class="row between">
+    <div class="row" role="group" aria-label="两环的灯数">
+      <button data-a="5" aria-pressed="true">5 + 9</button>
+      <button data-a="3" aria-pressed="false">3 + 11</button>
+      <button data-a="7" aria-pressed="false">7 + 7</button>
+    </div>
+    <button id="move" class="main">右环起点 6 → 7</button>
+  </div>
+  <div class="wheels">
+    <div id="left" class="wheel" role="img"></div>
+    <div id="right" class="wheel" role="img"></div>
+  </div>
+  <div class="legend">外圈标出本次起初亮的位置，实心点表示现在亮着的灯</div>
+  <hr>
+  <div class="row between">
+    <output id="first" aria-live="polite"></output>
+    <span id="signal" aria-live="polite"></span>
+  </div>
+  <p id="starts"></p>
+  <div class="row between">
+    <label for="beat" id="time">第 0 拍</label>
+    <div class="row">
+      <button id="step">走一拍</button>
+      <button id="jump">看首次复原</button>
+    </div>
+  </div>
+  <input type="range" id="beat" min="0" max="45" value="0" step="1">
+  <div class="legend">盒外信号 · 前 45 拍内的全部复原时刻</div>
+  <div id="ticks" role="img"></div>
+</section>
+<footer>
+  <p>试试看，先把右环第 6 位的亮光移至第 7 位，再换一种分法。移灯或换环后，计时从零开始。</p>
+  <p>每个实验只比较两种初态。看到读数改变就找到了反例。要确认所有允许的移动都保持读数，还需要手稿中的证明。</p>
+</footer>
+</main>
+<script>
+'use strict';
+const get = id => document.getElementById(id);
+const choices = document.querySelectorAll('[data-a]');
+let a = 5, spot = 6, frames, hits;
+
+// At every tick the detector reads only simultaneous equality to the start.
+function run(n, k) {
+  const seed = (length, positions) =>
+    Array.from({length}, (_, i) => positions.includes(i+1) ? '1' : '0').join('');
+  const shift = word => word.slice(-1) + word.slice(0,-1);
+  const x = seed(n,[1]), y = seed(14-n,[1,4,k]);
+  const history = [[x,y]], returns = [];
+  let u = x, v = y;
+  for (let t=1; t<=45; t++) {
+    u = shift(u);
+    v = shift(v);
+    history.push([u,v]);
+    if (u===x && v===y) returns.push(t);
+  }
+  return [history, returns];
+}
+
+function add(el, cls, label) {
+  const mark = document.createElement('span');
+  mark.className = cls;
+  mark.textContent = label;
+  el.appendChild(mark);
+  return mark;
+}
+
+function ring(el, original, now) {
+  const n = now.length, lit = [];
+  el.replaceChildren();
+  add(el,'',n+' 盏');
+  for (let i=0; i<n; i++) {
+    const angle = i*2*Math.PI/n;
+    function set(mark, r) {
+      mark.style.left = (50 + r*Math.sin(angle))+'%';
+      mark.style.top = (50 - r*Math.cos(angle))+'%';
+    }
+    if (now[i]==='1') lit.push(i+1);
+    const cls = 'dot' + (original[i]==='1'?' start':'') + (now[i]==='1'?' on':'');
+    set(add(el,cls,''),33);
+    set(add(el,'num',i+1),45);
+  }
+  el.setAttribute('aria-label',n+' 盏灯，当前亮的位置为 '+lit.join('、'));
+}
+
+function show(t) {
+  get('beat').value = String(t);
+  get('time').textContent = '第 '+t+' 拍';
+  get('step').textContent = t===45?'回到起点':'走一拍';
+  get('signal').textContent = t===0?'初态':hits.includes(t)?'1 · 整体复原':'0 · 尚未重合';
+  ring(get('left'),frames[0][0],frames[t][0]);
+  ring(get('right'),frames[0][1],frames[t][1]);
+}
+
+function setup() {
+  [frames,hits] = run(a,spot);
+  for (const el of choices) el.setAttribute('aria-pressed',String(a===Number(el.dataset.a)));
+  get('move').textContent = '右环起点 '+spot+' → '+(13-spot);
+  get('starts').textContent = '左环起初亮在 1，右环起初亮在 1、4、'+spot+'。';
+  get('first').textContent = '首次整体复原 · 第 '+hits[0]+' 拍';
+  const ticks = get('ticks');
+  ticks.replaceChildren();
+  ticks.setAttribute('aria-label','整体复原出现在第 '+hits.join('、')+' 拍');
+  for (let t=1;t<=45;t++) {
+    const hit = hits.includes(t);
+    const bar = add(ticks,hit?'mark hit':'mark','');
+    if (hit) add(bar,'',t);
+  }
+  show(0);
+}
+for (const el of choices) el.addEventListener('click',()=>{a=Number(el.dataset.a);setup();});
+get('move').addEventListener('click',()=>{spot=13-spot;setup();});
+get('beat').addEventListener('input',e=>show(Number(e.target.value)));
+get('step').addEventListener('click',()=>show((Number(get('beat').value)+1)%46));
+get('jump').addEventListener('click',()=>show(hits[0]));
+setup();
+</script>
+</body>
+</html>
