@@ -1,0 +1,9 @@
+n=2  states=1  types={(2,): 1}
+  equivariant rules=1  changing a type=0
+n=3  states=2  types={(3,): 2}
+  equivariant rules=2  changing a type=0
+n=4  states=9  types={(2, 2): 3, (4,): 6}
+  equivariant rules=3  changing a type=1
+  fixed pairs=3  ring predecessors per pair=2  all predecessors per pair=3
+  reversible extension=12 states, all have period 2
+All checks passed.

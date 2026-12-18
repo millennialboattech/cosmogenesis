@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>四盏灯与一比特来路 · ITG-004</title>
+<style>
+:root{color-scheme:light dark;--page:#f7f6ed;--paper:#fffef8;--ink:#163331;--soft:#49615e;--line:#bdccc5;--teal:#05685d;--lamp:#ffdc86;--letter:#3e3014;--accent:#e2f1e9}
+@media(prefers-color-scheme:dark){:root{--page:#0c1b20;--paper:#14292d;--ink:#f1f5f0;--soft:#adc6c4;--line:#466463;--teal:#8be3cf;--accent:#23423e;--lamp:#ffd482;--letter:#3e3014}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:1rem/1.65 system-ui,sans-serif}
+main{max-width:730px;margin:auto;padding:clamp(14px,4vw,36px)}
+small{font-weight:650;color:var(--teal);letter-spacing:.14em}
+h1{font:600 clamp(1.6rem,5vw,2.25rem)/1.4 Georgia,"Songti SC",serif;margin:.3em 0}
+p{color:var(--soft);margin:.45rem 0}
+section{margin:1.2rem 0;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:clamp(12px,3.5vw,24px)}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.6rem}
+button,label{font:inherit;cursor:pointer;min-height:44px}
+button{border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);padding:.42em .8em}
+button:hover{background:var(--accent)}
+button[aria-pressed=true],#step{background:var(--teal);color:var(--paper);border-color:var(--teal)}
+label{display:flex;gap:.4em;align-items:center}
+input{width:1.2rem;height:1.2rem;accent-color:var(--teal);cursor:pointer}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+svg{display:block;width:100%;max-width:480px;margin:.35rem auto}
+text{fill:var(--letter);font-size:21px;text-anchor:middle;dominant-baseline:central;font-weight:600}
+circle{fill:var(--lamp)}
+.edge{fill:none;stroke:var(--teal);stroke-width:2.8;stroke-linecap:round}
+#status{text-align:center;min-height:2em;font-weight:600;font-variant-numeric:tabular-nums;margin-bottom:.5rem}
+footer{font-size:.93rem}
+</style>
+</head>
+<body>
+<main>
+<small>千年舟 · COSMOGENESIS / ITG-004</small>
+<h1>四盏灯与一比特来路</h1>
+<p>两条来路汇入同一个今天。走第二步时，还能回到原来的四环吗？</p>
+<noscript>请在浏览器中启用 JavaScript。</noscript>
+<section aria-label="四盏灯实验">
+  <div class="row" role="group" aria-label="选择起始四环并重新开始">
+    <button type="button" data-cycle="0" aria-pressed="true">起点 A → B</button>
+    <button type="button" data-cycle="1" aria-pressed="false">起点 A → D</button>
+  </div>
+  <svg role="img" id="map" viewBox="0 0 420 270" aria-label="四盏灯的指向关系">
+    <defs>
+      <marker id="tip" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto">
+        <path d="M 0 0 L 13 7 L 0 14 L 3 7 Z" fill="var(--teal)"></path>
+      </marker>
+    </defs>
+    <g id="edges"></g>
+    <g id="nodes"></g>
+  </svg>
+  <div id="status" role="status" aria-live="polite"></div>
+  <div class="row">
+    <button type="button" id="step">走一步</button>
+    <label><input type="checkbox" id="save">保留来路并返回</label>
+  </div>
+</section>
+<footer>
+<p>先走两步，换个起点再试。勾选「保留来路并返回」会从所选起点重开。灯的位置只为读图方便，请按字母追踪同一盏灯。</p>
+<p>无记录时，每盏灯改指下一盏所指的灯。若因此指回自己，就保留原指向。启用记忆时，形成两对的同时记住原来的四环，下一步读出它并返回。</p>
+</footer>
+</main>
+<script>
+'use strict';
+const get=id=>document.getElementById(id);
+const choices=document.querySelectorAll('[data-cycle]');
+const starting=[[1,2,3,0],[3,0,1,2]], names='ABCD';
+let choice=0, link=starting[0], record=null, steps=0;
+
+function mark(parent,tag,attrs) {
+  const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));
+  parent.appendChild(el);
+  return el;
+}
+function plot() {
+  const paired=link.every((v,i)=>link[v]===i);
+  const pos=[[85,52],[335,52],[335,218],[85,218]];
+  if(paired) [pos[2],pos[3]]=[pos[3],pos[2]];
+  get('edges').replaceChildren();
+  get('nodes').replaceChildren();
+  link.forEach((j,i)=>{
+    const [x,y]=pos[i], [u,v]=pos[j];
+    const len=Math.hypot(u-x,v-y), rx=(u-x)/len, ry=(v-y)/len;
+    const bow=paired?48:0;
+    const path='M '+(x+rx*35-ry*bow*.22)+' '+(y+ry*35+rx*bow*.22)
+      +' Q '+((x+u)/2-ry*bow)+' '+((y+v)/2+rx*bow)
+      +' '+(u-rx*35-ry*bow*.22)+' '+(v-ry*35+rx*bow*.22);
+    mark(get('edges'),'path',{d:path,'class':'edge','marker-end':'url(#tip)'});
+    mark(get('nodes'),'circle',{cx:x,cy:y,r:30});
+    mark(get('nodes'),'text',{x,y}).textContent=names[i];
+  });
+  get('map').setAttribute('aria-label',link.map((j,i)=>names[i]+' 指向 '+names[j]).join('，'));
+  const info=paired?(record?'记得 A 原来指向 '+names[record[0]]:'没有来路记录'):'四灯成环';
+  get('status').textContent='第 '+steps+' 步 · '+(paired?'两对互指 · ':'')+info;
+}
+function begin() {
+  steps=0;
+  link=starting[choice];
+  record=null;
+  choices.forEach(el=>el.setAttribute('aria-pressed',String(Number(el.dataset.cycle)===choice)));
+  plot();
+}
+get('step').addEventListener('click',()=>{
+  if(record!==null){
+    link=record;
+    record=null;
+  }else{
+    const next=link.map((j,i)=>link[j]===i?j:link[j]);
+    if(get('save').checked && next.some((j,i)=>j!==link[i])) record=link;
+    link=next;
+  }
+  steps++;
+  plot();
+});
+choices.forEach(el=>el.addEventListener('click',()=>{choice=Number(el.dataset.cycle);begin();}));
+get('save').addEventListener('change',begin);
+begin();
+</script>
+</body>
+</html>

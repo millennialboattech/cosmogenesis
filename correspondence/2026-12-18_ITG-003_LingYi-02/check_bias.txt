@@ -1,0 +1,8 @@
+r  lambda  H  keep  flip  paired_change
+3/5  0  0  3/5  3/5  0
+3/5  1/4  0  3/5  11/20  1/4
+3/5  1/2  0  3/5  1/2  1/2
+3/5  3/4  0  3/5  9/20  3/4
+3/5  1  0  3/5  2/5  1
+Grid: 882 cases. Recovered: 840. Fair, non-identifying: 42.
+All checks passed.
