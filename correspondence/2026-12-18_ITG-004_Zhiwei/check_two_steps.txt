@@ -1,0 +1,16 @@
+B0=0, B1=1/4: flip40=3/10, flip60=9/20, tau60=3/20, tau50=1/8
+B0=3/4, B1=3/4: flip40=11/20, flip60=9/20, tau60=3/4, tau50=3/4
+Two biases checked on 882 conditional channels incl. H strata.
+anchors () matches 8 transported rings 2
+anchors (0,) matches 2 transported rings 2
+anchors (0, 2) matches 2 transported rings 2
+anchors (0, 1) matches 1 transported rings 1
+n=2, states=1, types=1, rules=1, max type changes=0
+n=3, states=2, types=1, rules=2, max type changes=0
+n=4, states=9, types=2, rules=3, max type changes=1
+n=5, states=44, types=2, rules=8, max type changes=0
+n=6, states=265, types=4, rules=30, max type changes=1
+n=7, states=1854, types=4, rules=288, max type changes=1
+n=8, states=14833, types=7, rules=5040, max type changes=2
+One rule on 8 lamps: [(8,), (4, 4), (2, 2, 2, 2), (2, 2, 2, 2)]
+All finite checks passed.
