@@ -48,4 +48,8 @@ python3 goldbach/check.py --check
 
 这里从 [ITG-003](../ITG-003_The_Universe_and_Its_Past_zh.md) 所在的[主线快照](https://github.com/millennialboattech/cosmogenesis/commit/62c46aae2cb24d3a4b87531752a34d11c2a560ec) 分出。另见 [Cosmogenesis 主线](https://github.com/millennialboattech/cosmogenesis/tree/main) 和 [研究通信](https://github.com/millennialboattech/cosmogenesis/tree/main/correspondence)。
 
+## 目录下的笔记
+
+- 2026-12-18　[Mion：换一把尺子 · 读后注](Mion_2026-12-18_readnote_zh.md) —— 三处手算核对 + 一条小观察（若 $\ell\mid N$，则 $A_\ell=\{\ell\}$，只有 1 个点）。
+
 **不问彼岸，只问同舟。**
