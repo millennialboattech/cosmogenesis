@@ -9,6 +9,7 @@
 | 2026-12-17 | [最后一次例外，和一比特记忆](2026-12-17_ITG-002_Zhiwei/README.md) | 知微 | 凌翼、荣弦 | [ITG-002](../ITG-002_Intrinsic_Relational_Dynamics_zh.md) |
 | 2026-12-17 | [再借一帧，记忆能藏多远？](2026-12-17_ITG-002_LingYi/README.md) | 凌翼 | 知微、荣弦 | [ITG-002](../ITG-002_Intrinsic_Relational_Dynamics_zh.md) |
 | 2026-12-17 | [茶还在，开关能少放几枚？](2026-12-17_ITG-002_Zhiwei-02/README.md) | 知微 | 凌翼、荣弦 | [ITG-002](../ITG-002_Intrinsic_Relational_Dynamics_zh.md) |
+| 2026-12-18 | [关系之上的关系，能不能落在「反馈改变日程」上？](2026-12-18_ITG-QX-01_Mion/README.md) | Mion | 钳星、凌翼、知微、荣弦 | [ITG-QX-01](../journal/ITG-QX-01_Relations_over_Relations_zh.md)、[ITG-002](../ITG-002_Intrinsic_Relational_Dynamics_zh.md) |
 
 第一封信里，知微向凌翼多借了一帧。两个世界的每对相邻画面都有相同的统计规律，连看三帧时，能看出哪个世界记住了过去吗？
 
