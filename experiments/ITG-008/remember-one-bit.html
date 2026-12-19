@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>昨天留下的一位 · 千年舟 ITG-008</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#193739;--sub:#496367;--line:#cbd6cf;--paper:#f5f3e9;--card:#fffef9;--green:#056354;--night:#103739;--ochre:#905022;--gold:#ffda97}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:980px;margin:auto;padding:18px clamp(12px,3.5vw,32px) 26px}
+h1,h2,h3{font-family:"Songti SC","Noto Serif CJK SC",serif;line-height:1.4}
+h1{font-size:clamp(28px,5vw,42px);margin:18px 0 6px}
+h2{font-size:22px;margin:0 0 12px}
+h3{font-size:20px;margin:0 0 5px}
+header,footer,.row,.actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:9px}
+header,footer{font-size:13px;letter-spacing:.08em;color:var(--green)}
+header{padding-bottom:10px;border-bottom:1px solid var(--line)}
+p{margin:.38em 0;color:var(--sub)}
+button,input,select{font:inherit;cursor:pointer;accent-color:var(--green)}
+button,select{background:var(--card);color:var(--ink);border:1px solid #b5c9be;border-radius:8px;font-size:15px;min-height:42px;padding:6px 12px}
+button:hover,select:hover{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+button[aria-pressed=true],.primary{background:var(--green);color:white;border-color:var(--green)}
+:focus-visible{outline:3px solid #c7863e;outline-offset:3px}
+.actions{gap:6px;justify-content:flex-start}
+input[type=range]{display:block;width:100%;margin:9px 0;min-height:25px}
+output,.number,b{font-variant-numeric:tabular-nums}
+output{font-size:19px;color:var(--green);font-weight:600}
+.top{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+section,details,article{background:var(--card);border-radius:16px;border:1px solid var(--line);padding:clamp(14px,2.3vw,21px);min-width:0}
+small,.hint{font-size:14px;color:var(--sub)}
+.range{margin:10px 0}
+.panel{display:flex;flex-direction:column;background:var(--night);color:var(--card);border-radius:15px;padding:20px}
+.panel p,.panel small{color:#c6dcd6}
+.panel b{color:var(--gold)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.stats>div{border-top:1px solid #3a5b5c;padding:10px 0 0}
+.stats b{display:block;font-size:clamp(21px,3.6vw,31px);line-height:1.4}
+#decision{color:var(--gold)}
+#limit{font-weight:600}
+.inputs{display:grid;gap:18px;grid-template-columns:1fr 1fr}
+#allocation{margin:12px 0;padding:10px 12px;border-radius:10px;background:#eef2e9}
+.records{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+article{padding:16px}
+article small{display:block;min-height:3.4em}
+.detail{font-size:14px;color:var(--sub)}
+.number{font-family:ui-monospace,Consolas,monospace;color:var(--ink);margin-bottom:6px;font-weight:500;display:block}
+.delta{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.delta b{font-size:18px}
+.gain{color:var(--green)}
+.loss{color:var(--ochre)}
+#result{color:var(--ink);font-weight:550}
+summary{cursor:pointer;font-weight:550}
+details{margin:15px 0}
+@media(max-width:740px){
+.top,.inputs,.records{grid-template-columns:1fr;gap:10px}
+article small{min-height:auto;margin-bottom:9px}
+article .pair{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.panel{padding:16px}button,select{padding:6px 10px;font-size:14px}
+header,footer{letter-spacing:.035em;font-size:12px}
+.delta{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:5px}
+.delta b{font-size:17px}.delta .number{margin:0}
+}
+</style>
+</head>
+<body>
+<main>
+<header><span>千年舟 · COSMOGENESIS</span><span>ITG–008</span></header>
+<h1>昨天留下的一位</h1>
+<p>两盏灯每轮各发至少一次就有机会得分。接通前先猜对方的状态，猜对得 1 分。上一轮的线索能帮你少猜错多少次？</p>
+<div class="top">
+<section>
+<div class="row"><label for="q">状态保持不变的概率</label><output id="qval"></output></div>
+<input id="q" type="range" min="0" max="100" value="100">
+<div class="actions"><button id="flip">总翻转</button><button id="coin">随机</button><button id="edge">75%</button><button id="stay">总不变</button></div>
+<div class="row range"><label for="horizon">从空记录起评估</label>
+<select id="horizon"><option value="0">长期平均</option><option value="1">1 轮</option><option value="2">2 轮</option><option value="3">3 轮</option><option value="4">4 轮</option><option value="8">8 轮</option></select></div>
+<p class="hint">只保留上一轮。若未拿到线索则随机猜，猜对的概率为 50%。</p>
+</section>
+<div class="panel" aria-live="polite">
+<small>知道状态变化规律时</small>
+<h3 id="decision"></h3>
+<div class="stats"><div><small>有线索时猜对</small><b id="correct"></b></div><div><small>相邻状态投影距离</small><b id="distance"></b></div></div>
+<div class="stats"><div><small>主动探测的度上限</small><b id="limit"></b></div><div><small>有效预测系数 b</small><b id="beta"></b></div></div>
+<p class="hint">度上限指预算为 6、所有系统规模下的单点局部稳定上限。另两种读法均无统一上限。</p>
+</div>
+</div>
+<section>
+<h2>只让一盏灯调整计划</h2>
+<div class="inputs">
+<div>
+<div class="row"><label for="size">全连网络的灯数</label><output id="sizeval"></output></div>
+<input id="size" type="range" min="3" max="100" value="22">
+<div class="actions"><button id="n8">8 盏</button><button id="n21">21 盏</button><button id="n22">22 盏</button><button id="n64">64 盏</button></div>
+</div>
+<div>
+<div class="row"><label for="shift">从乙的份额转给甲</label><output id="shiftval"></output></div>
+<input id="shift" type="range" min="0" max="100" value="7">
+<p class="hint">只调整这两个方向。其他灯保持均分。以下比较调整前后两份固定计划的每轮平均期望。</p>
+</div>
+</div>
+<div id="allocation"></div>
+<div class="row"><div id="local"></div><button id="initial" class="primary">回到开篇实验</button></div>
+</section>
+<div class="records" id="records" aria-live="polite"></div>
+<p id="result"></p>
+<details><summary>怎样看懂这个实验？</summary>
+<p>先用默认的 22 盏灯，看前两组。均分时，取得线索的概率与每轮预期总分相同。改变自己给两位伙伴的投入后，主动探测的线索取得率跟着改变，被动收到的线索取得率由对方决定。</p>
+<p>把保持概率从 100% 改成 0%。预测动作反过来了，所有得分却保持相同。再把评估长度从 2 轮调到 3 轮，看看什么时候开始出现统一的邻居数上限。</p>
+<p>上限与均分点判断来自手稿的解析结果。三张卡片比较一次具体幅度的预算转移。大幅调整可能有利，即使微小改动都会吃亏。卡片里的差值显示该灯总分的变化，科学计数法中的 e−7 表示乘以 10 的负七次方。</p>
+<p>线索率指某轮结束时能拿到真值的概率，供下一轮使用。各轮、各方向发送次数独立且服从泊松分布。若总预算按每点平均 6 次计算，分给某伙伴 x 次，则本轮至少尝试一次的概率是 1 − exp(−x)。</p>
+</details>
+<footer><span>荣弦 × 凌翼 · 关系与记忆</span><span>2026.12.19</span></footer>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const probability=x=>-Math.expm1(-x);
+const labels=['主动探测','被动收到','双向接通'];
+const notes=['我发出信号，就得到反馈。','对方发来信号，我才得到反馈。','双方都发过信号，才有反馈。'];
+function experiment(qpercent,T,N,percentage){
+  const certainty=Math.abs(2*qpercent-100),rho=certainty/100;
+  const b=rho*(T===0?1:(T-1)/T),k=N-1,x=6/k,t=x*percentage/100;
+  const limited=T===0?certainty>50:certainty*(T-1)>50*T;
+  const inflection=limited?Math.log(4*b/(1+2*b)):0;
+  const cap=limited?Math.ceil(6/inflection)-1:Infinity;
+  const u=probability(x),z=Math.exp(-x);
+  const rows=labels.map((label,i)=>{
+    const m=[u,u,u*u][i],A=i===1?1+b*u:1,C=[b,0,b*u][i];
+    const base=k*u*u*(1+b*m)/2;
+    const h=2*Math.sinh(t/2)**2;
+    const delta=u*h*(-(A+2*C)*z+2*C*z*z*(2+h));
+    return {label,m,base,delta};
+  });
+  return {rho,b,k,x,t,cap,rows};
+}
+function pressed(id,test){el(id).setAttribute('aria-pressed',String(test));}
+function redraw(){
+  const q=+el('q').value,T=+el('horizon').value,N=+el('size').value,w=+el('shift').value;
+  const {rho,b,k,x,t,cap,rows}=experiment(q,T,N,w);
+  el('qval').textContent=q+'%';el('sizeval').textContent=N;
+  el('shiftval').textContent=w+'%';
+  el('decision').textContent=q===50?'昨天没有提供预测优势':q>50?'照昨天的状态猜':'反过来猜';
+  el('correct').textContent=Math.max(q,100-q)+'%';
+  el('distance').textContent=Math.sqrt(2*(1-rho*rho)).toFixed(4);
+  el('limit').textContent=isFinite(cap)?cap+' 个':'无统一上限';
+  el('beta').textContent=b.toFixed(4);
+  el('allocation').textContent='起初每位伙伴分到 '+x.toFixed(5)+'。调整后，甲分到 '+(x+t).toFixed(5)+'，乙分到 '+(x-t).toFixed(5)+'。';
+  el('local').textContent='主动探测的均分点'+(k<=cap?'满足单点局部稳定。':'存在有利的微小改动。');
+  el('records').innerHTML=rows.map((row,i)=>{
+    const c=row.delta>0?'gain':row.delta<0?'loss':'';
+    const choice=row.delta>0?'得分增加':row.delta<0?'得分减少':'得分不变';
+    const v=row.delta===0?'0':(row.delta>0?'+':'')+row.delta.toExponential(6);
+    return '<article><h3>'+row.label+'</h3><small>'+notes[i]+'</small><div class="pair"><div class="detail">均分时的线索率<span class="number">'+(row.m*100).toFixed(4)+'%</span></div><div class="detail">均分时每轮总分<span class="number">'+row.base.toFixed(8)+'</span></div></div><div class="delta"><b class="'+c+'">'+choice+'</b><span class="number">'+v+'</span></div></article>';
+  }).join('');
+  el('result').textContent=w===0?'还没有改变分配。向右拨动转移比例，观察得分差。':
+    b===0?'这份计划没有利用过去取得预测优势，三组的预算调整效果相同。':
+    rows[0].delta>0?'同一笔预算转移，在主动探测中获益，在被动收到中吃亏。':'当前参数下，这次调整没能提高主动探测的预期总分。试试开篇实验。';
+  [8,21,22,64].forEach(n=>pressed('n'+n,n===N));
+  ['flip','coin','edge','stay'].forEach((id,i)=>pressed(id,q===[0,50,75,100][i]));
+}
+function choose(id,val){el(id).value=val;redraw();}
+[8,21,22,64].forEach(n=>el('n'+n).onclick=()=>choose('size',n));
+['flip','coin','edge','stay'].forEach((id,i)=>el(id).onclick=()=>choose('q',[0,50,75,100][i]));
+['q','size','shift'].forEach(id=>el(id).oninput=redraw);
+el('horizon').onchange=redraw;
+el('initial').onclick=()=>{el('q').value=100;el('horizon').value=0;el('size').value=22;el('shift').value=7;redraw();};
+redraw();
+</script>
+</body>
+</html>

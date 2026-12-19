@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三种距离 · 千年舟 ITG-006</title>
+<style>
+:root{--paper:#f6f5ed;--ink:#142f34;--soft:#4c6264;--rim:#cdd9d3;--teal:#00665b;--panel:#fffefa;--gold:#ffc267;--deep:#0e343a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main{width:min(1050px,94%);margin:auto;padding:18px 0 24px}
+header,footer,.line,.tools,.stats,.legend{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+header,footer{font-size:13px;letter-spacing:.08em;color:var(--teal)}
+header{border-bottom:1px solid var(--rim);padding-bottom:10px;font-weight:600}
+h1,h2{font-family:"Songti SC","Noto Serif CJK SC",serif;line-height:1.32}
+h1{font-size:clamp(26px,4vw,43px);margin:18px 0 6px}
+h2{font-size:clamp(20px,2.4vw,26px);margin:0}
+p{margin:.35em 0;color:var(--soft)}
+.controls,.notes{padding:16px 20px;border-radius:16px;background:var(--panel);border:1px solid var(--rim);margin:17px 0}
+button{font:inherit;color:var(--ink);border:1px solid #bdcdc7;min-height:42px;background:var(--panel);padding:7px 13px;border-radius:9px;cursor:pointer}
+button.primary,button[aria-pressed="true"]{border-color:var(--teal);background:var(--teal);color:white}
+button:hover:enabled{box-shadow:0 0 0 2px #68aba2}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #b36420;outline-offset:3px}
+.tools{gap:7px;justify-content:flex-start}
+.slider{flex:1;min-width:240px;display:flex;gap:14px;align-items:center}
+input{accent-color:var(--teal);min-width:95px;flex:1;cursor:pointer}
+output,b{font-variant-numeric:tabular-nums}
+output{display:inline-block;color:var(--teal);min-width:2.3ch;text-align:right;font-weight:650;font-size:20px}
+#digits{display:block;color:var(--teal);font:600 clamp(14px,2.1vw,19px)/1.6 ui-monospace,Consolas,monospace;letter-spacing:.12em;word-break:break-all;overflow-wrap:anywhere}
+#age{font-size:14px;overflow-wrap:anywhere}
+.record{margin-top:12px;padding:10px 13px;background:#eef3ec;border-radius:9px}
+.line+.line{margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+article{background:var(--deep);color:var(--paper);border-radius:17px;padding:16px 17px;min-width:0}
+article small{color:#c4d8d5;font-size:14px}
+article svg{display:block;width:100%;aspect-ratio:1;max-width:312px;margin:0 auto}
+article .stats{border-top:1px solid #346063;padding-top:9px}
+article .stats span{display:flex;gap:8px;align-items:baseline;color:#d0e1df;font-size:14px}
+article .stats b{font:500 25px/1.4 ui-monospace,Consolas,monospace;color:var(--paper)}
+article .stats span:first-child b{color:var(--gold)}
+.legend{font-size:14px;color:var(--soft);justify-content:flex-start;gap:16px;margin:12px 0}
+.legend i{display:inline-block;vertical-align:middle;margin-right:7px;background:#d69323;width:21px;height:4px}
+.legend span:nth-child(2) i{background:#528c8b;height:2px}
+.legend span:last-child i{width:10px;height:10px;background:#ad4e45}
+#result{font-size:17px;font-weight:600;color:var(--teal)}
+summary{cursor:pointer;font-weight:600}
+details{margin-top:12px;border-top:1px solid var(--rim);padding-top:10px}
+.note{font-size:14px}
+@media(max-width:780px){
+.grid{grid-template-columns:1fr}
+article{display:grid;grid-template-columns:1fr 53%;align-items:center;gap:4px}
+article svg{grid-area:1/2/3/3}
+article .stats{display:grid;gap:0;padding-top:5px}
+article .stats span{justify-content:space-between}
+article small{display:block}
+.controls,.notes{padding:13px}
+button{font-size:14px;padding:7px 10px}
+.legend{gap:8px;font-size:13px}
+.slider{min-width:100%}
+header,footer{font-size:12px;letter-spacing:.035em}
+article .stats b{font-size:21px}
+}
+@media(max-width:360px){article{padding:12px;grid-template-columns:1fr 50%}article .stats span,article small{font-size:12px}main{width:95%}}
+</style>
+</head>
+<body><main>
+<header><span>千年舟　·　COSMOGENESIS</span><span>ITG–006</span></header>
+<h1>同一份记忆，三种距离</h1>
+<p>八盏灯每六步回到起点。在旁边留一串数字，记下这是第几次回来。我们只改变记录位置之间的连线。</p>
+<section class="controls" aria-label="记录与距离选项">
+<div class="line">
+<div class="slider"><label for="size">记录位数 <output id="width">16</output></label><input id="size" type="range" min="1" max="64" step="1" value="16"></div>
+<div class="tools"><button id="eight">8 位</button><button id="sixteen">16 位</button><button id="sixtyfour">64 位</button></div>
+</div>
+<div class="record" aria-live="polite"><span id="digits"></span><div id="age"></div></div>
+<div class="line" style="margin-top:12px"><div class="tools"><button id="fill">写满当前位数</button><button class="primary" id="next">再走六步</button></div><div class="tools" role="group" aria-label="测量规则"><button id="all" aria-pressed="true">每条直接关系算一步</button><button id="order" aria-pressed="false">只按可达次序</button></div></div>
+<p id="message" class="note"></p>
+</section>
+<div class="grid" id="grid"></div>
+<div class="legend"><span><i></i>最远两点间的一条最短路</span><span><i></i>其他连接</span><span><i></i>空白端点</span></div>
+<section class="notes">
+<div id="result" aria-live="polite"></div>
+<p id="explain"></p>
+<details><summary>距离、次序和圈数怎样计算？</summary>
+<p>从空白端点起顺次编号 0 到 n。所有写字位置都指向前一位。折半图中位置 i 另指向 i 除以 2 向下取整的位置。直连图中各位置都另指向空白端点。箭头总从大编号指向小编号，编号可由沿箭头能走出的最长路径恢复。</p>
+<p>画图时各点按次序等距排在圆周上，画面中的直线长短不参加测量。图中省略箭头，用每一对直接相连的点作为无向边，逐点搜索所有最短路。直径取其中的最大值。若只按可达次序，先去掉能靠其他箭头间接抵达的边，留下相邻的两点，再测距离。</p>
+<p>初始用一位 0 记第 0 次重访。此后依次写 1、00、01、10、11、000……。已有 n 位时，把字串当二进制数 x，第几次回来就等于 2 的 n 次方减 2 再加 x。每次改动位数都跳到该长度的第一份记录。页面最多画 64 位，数学模型没有这个限制。</p>
+</details>
+</section>
+<footer><span>荣弦 × 凌翼 · 关系与几何</span><span>2026.12.19</span></footer>
+</main>
+<script>
+"use strict";
+const get=id=>document.getElementById(id);
+let n=16, x=0n, reduce=false;
+function measure(k,mode){
+  const adj=Array.from({length:k+1},()=>new Set()), edges=[];
+  function link(i,j){
+    if(adj[i].has(j))return;
+    adj[i].add(j);adj[j].add(i);edges.push([i,j]);
+  }
+  for(let i=1;i<=k;i++){
+    link(i,i-1);
+    if(mode===1)link(i,Math.floor(i/2));
+    if(mode===2)link(i,0);
+  }
+  let diameter=0,path=[];
+  for(let start=0;start<=k;start++){
+    const dist=Array(k+1).fill(-1),prev=Array(k+1).fill(-1),todo=[start];dist[start]=0;
+    for(let z=0;z<todo.length;z++){
+      const a=todo[z];
+      for(const v of adj[a]){
+        if(dist[v]!==-1)continue;
+        dist[v]=dist[a]+1;prev[v]=a;todo.push(v);
+        if(dist[v]>diameter){
+          diameter=dist[v];path=[];
+          for(let t=v;t!==-1;t=prev[t])path.push(t);
+        }
+      }
+    }
+  }
+  return {edges,path,diameter,degree:Math.max(...adj.map(a=>a.size))};
+}
+function diagram(data,k){
+  const xy=Array.from({length:k+1},(_,i)=>{
+    const a=2*Math.PI*i/(k+1)-Math.PI/2;
+    return [140+119*Math.cos(a),140+119*Math.sin(a)];
+  });
+  function point(i){return xy[i].map(v=>v.toFixed(2)).join(',');}
+  const radius=Math.min(6.4,245/(k+1));
+  const inPath=new Set(data.path);
+  let svg='<svg viewBox="0 0 280 280" role="img" aria-label="直径 '+data.diameter+'，最多 '+data.degree+' 个邻居">';
+  svg+='<path fill="none" stroke="#64999c" stroke-width="1.25" d="'+data.edges.map(([a,b])=>'M'+point(a)+'L'+point(b)).join(' ')+'"/>';
+  svg+='<polyline points="'+data.path.map(point).join(' ')+'" stroke="#ffc267" fill="none" stroke-width="3.5" stroke-linejoin="round"/>';
+  for(let i=1;i<=k;i++){
+    const [a,b]=xy[i];
+    svg+='<circle cx="'+a+'" cy="'+b+'" r="'+radius+'" fill="'+(inPath.has(i)?'#ffdc9e':'#c6e5dc')+'" stroke="#0e343a" stroke-width="1.3"><title>位置 '+i+'</title></circle>';
+  }
+  return svg+'<rect x="134" y="15" width="12" height="12" rx="2" fill="#ff998b" stroke="#0e343a"><title>空白端点</title></rect></svg>';
+}
+function draw(message){
+  get('size').value=n;get('width').textContent=n;
+  const cap=1n<<BigInt(n),q=cap-2n+x,atLimit=n===64&&x===cap-1n;
+  get('digits').textContent=x.toString(2).padStart(n,'0').replace(/(.{8})(?=.)/g,'$1 ');
+  get('age').textContent='已完成 '+q.toString()+' 个六步周期　·　当前位数能写 '+cap.toString()+' 种记录';
+  get('next').disabled=atLimit;get('fill').disabled=x===cap-1n;
+  get('message').textContent=atLimit?'已到页面的 64 位显示上限。缩短位数可继续实验。':message;
+  get('all').setAttribute('aria-pressed',String(!reduce));
+  get('order').setAttribute('aria-pressed',String(reduce));
+  const names=['长链','折半','直连'],desc=['只连前一位','另连一半处','另连空白端点'];
+  const rows=names.map((name,i)=>measure(n,reduce?0:i));
+  get('grid').innerHTML=rows.map((r,i)=>'<article><div><h2>'+names[i]+'</h2><small>'+(reduce?'只留次序相邻边':desc[i])+'</small></div>'+diagram(r,n)+'<div class="stats"><span>直径 <b>'+r.diameter+'</b></span><span>最多邻居 <b>'+r.degree+'</b></span></div></article>').join('');
+  get('result').textContent='同是 '+(n+1)+' 个位置，直径分别为 '+rows.map(r=>r.diameter).join('、')+'。';
+  get('explain').textContent=reduce?'三张图的可达次序完全一样。按次序只留相邻位置，三把尺子给出相同的结果。':'直连把连接集中在空白端点。三位以后，直连图的直径保持在 2，端点的邻居却越来越多。折半图里的任何一点都至多有 5 个邻居。';
+}
+function resize(k){n=k;x=0n;draw('已跳到该位数的第一份记录。试试写满，再走六步。');}
+get('size').oninput=e=>resize(Number(e.target.value));
+get('eight').onclick=()=>resize(8);
+get('sixteen').onclick=()=>resize(16);
+get('sixtyfour').onclick=()=>resize(64);
+get('fill').onclick=()=>{x=(1n<<BigInt(n))-1n;draw('当前长度的记录刚好用完。再走六步，观察三个空间怎样变化。');};
+get('next').onclick=()=>{
+  const cap=1n<<BigInt(n);
+  if(n===64&&x===cap-1n)return;
+  if(x+1n===cap){n++;x=0n;draw('原来的记录已经写满，三张图各长出一个新位置。');}
+  else{x++;draw('这次只需要改变已有位置上的数字，空间保持原样。');}
+};
+get('all').onclick=()=>{reduce=false;draw('恢复全部直接关系，记录内容不变。');};
+get('order').onclick=()=>{reduce=true;draw('只换测量规则，记录内容和原始连线都没有改动。');};
+draw('先点“写满当前位数”，再点“再走六步”。也可以切换两种测量规则。');
+</script>
+</body></html>

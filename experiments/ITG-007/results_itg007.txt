@@ -1,0 +1,17 @@
+r=1, favored=5: first loss=None, degree=7, D=1, positive value=0.857142857
+r=2, favored=5: first loss=51, degree=5, D=2, positive value=1.200000000
+r=2, favored=7: first loss=None, degree=7, D=1, positive value=0.857142857
+r=2, favored=6: first loss=51, degree=6, D=2, positive value=1.000000000
+r=3, favored=2: first loss=171, degree=2, D=4, positive value=3.000000000
+r=2 paired difference at x=1, eps=0.001, before partner factor: 6.131324428E-14
+r=3 paired difference at x=2, eps=0.001, before partner factor: 1.127793952E-14
+r=4 paired difference at x=3, eps=0.001, before partner factor: 4.148922087E-15
+r=3, favored cycle length=8, final degree=2, D=4
+r=3, favored cycle length=4, final degree=2, D=None
+r=1, random seeds 0..39: max-degree histogram={7: 40}, diameter histogram (None=disconnected)={'1': 40}
+  next-step gap < 1e-10: 40/40, all active weights above inflection and no isolates: 40/40, runs with isolates: 0/40
+r=2, random seeds 0..39: max-degree histogram={2: 28, 3: 12}, diameter histogram (None=disconnected)={'2': 2, '3': 5, '4': 18, '5': 5, 'None': 10}
+  next-step gap < 1e-10: 38/40, all active weights above inflection and no isolates: 40/40, runs with isolates: 0/40
+r=3, random seeds 0..39: max-degree histogram={1: 23, 2: 17}, diameter histogram (None=disconnected)={'None': 40}
+  next-step gap < 1e-10: 40/40, all active weights above inflection and no isolates: 35/40, runs with isolates: 5/40
+Finite checks passed.

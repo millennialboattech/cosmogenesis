@@ -1,0 +1,31 @@
+Exact two-window laws: 675. Finite-horizon averages: 4050.
+Projection identities: 101 exact transition laws.
+q=0: x*=0.2876820725, sharp max degree=20
+q=0.1: x*=0.2076393648, sharp max degree=28
+q=0.25: no uniform degree bound from outgoing feedback
+q=0.50: no uniform degree bound from outgoing feedback
+q=0.75: no uniform degree bound from outgoing feedback
+q=0.80: x*=0.0870113770, sharp max degree=68
+q=0.85: x*=0.1541506798, sharp max degree=38
+q=0.90: x*=0.2076393648, sharp max degree=28
+q=0.95: x*=0.2513144283, sharp max degree=23
+q=1: x*=0.2876820725, sharp max degree=20
+cold start q=1, T=1, max degree=unbounded
+cold start q=1, T=2, max degree=unbounded
+cold start q=1, T=3, max degree=44
+cold start q=1, T=4, max degree=32
+cold start q=1, T=8, max degree=24
+cold start q=1, T=32, max degree=21
+N=8, p=0.5756271543, out=in base U=1.8272755663
+  delta at eps=0.02: out=-6.362932737E-5, in=-7.698157438E-5, both=-5.736066479E-5
+N=21, p=0.2591817793, out=in base U=0.8458578123
+  delta at eps=0.02: out=-1.399036566E-6, in=-4.835585039E-5, both=-2.881194835E-5
+N=22, p=0.2485227069, out=in base U=0.8096883583
+  delta at eps=0.02: out=+2.319541521E-7, in=-4.663616767E-5, both=-2.801234504E-5
+N=41, p=0.1392920236, out=in base U=0.4420969796
+  delta at eps=0.02: out=+1.062681150E-5, in=-2.731879909E-5, both=-1.915847168E-5
+N=64, p=0.0908435571, out=in base U=0.2835706557
+  delta at eps=0.02: out=+1.052227047E-5, in=-1.801937382E-5, both=-1.406224903E-5
+Four fourth-order boundary checks passed.
+Unequal-investment curvature grid: 40000 pairs.
+All finite checks passed.

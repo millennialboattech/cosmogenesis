@@ -1,0 +1,17 @@
+First eight return records: 0 1 00 01 10 11 000 001
+Distinct cycle ages verified: 65535
+All fixed-width binary records verified for n=1..15.
+Relabelings with intrinsic order recovered: 17736
+n | chain (degree,D) | half (degree,D) | hub (degree,D)
+1 | (1, 1) | (1, 1) | (1, 1)
+2 | (2, 2) | (2, 2) | (2, 1)
+3 | (2, 3) | (3, 2) | (3, 2)
+8 | (2, 8) | (5, 4) | (8, 2)
+16 | (2, 16) | (5, 5) | (16, 2)
+64 | (2, 64) | (5, 8) | (64, 2)
+256 | (2, 256) | (5, 12) | (256, 2)
+1024 | (2, 1024) | (5, 16) | (1024, 2)
+Lamps=4, rings=2, maps=8, maps with first anchor=2
+Lamps=8, rings=48, maps=384, maps with first anchor=48
+Lamps=16, rings=645120, maps=10321920, maps with first anchor=645120
+All checks passed.
