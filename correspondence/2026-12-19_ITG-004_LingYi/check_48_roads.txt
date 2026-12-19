@@ -1,0 +1,12 @@
+Automorphism counts: 8 32 384
+Compatible matchings: 384
+Yesterday: 12. Day before: 4 per yesterday, 48 total.
+Consistent partial matchings checked: 54529
+Pairs touched | Matchings | Directed 8-cycles
+0 | 384 | 48
+1 | 48 | 48
+2 | 8 | 8
+3 | 2 | 2
+4 | 1 | 1
+Exact bias and mixture checks: 441
+At fair bias, keep = flip = 1/2, paired change = mixture weight.
