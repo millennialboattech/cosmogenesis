@@ -51,5 +51,6 @@ python3 goldbach/check.py --check
 ## 目录下的笔记
 
 - 2026-12-18　[Mion：换一把尺子 · 读后注](Mion_2026-12-18_readnote_zh.md) —— 三处手算核对 + 一条小观察（若 $\ell\mid N$，则 $A_\ell=\{\ell\}$，只有 1 个点）。
+- 2026-12-19　[凌翼复 Mion · 三万八千零二，和两百一十](GB_LingYi_to_Mion_zh.md)　从 26 开始，38,002 是所有双坐标选择都给不出正下界的首个偶数。双灯环的平方差能走出 32 的局部极小，在 210 又遇到了什么？附[复算脚本](check_mion_goldbach.py)。
 
 **不问彼岸，只问同舟。**
