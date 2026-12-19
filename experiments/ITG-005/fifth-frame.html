@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第五帧 · 八盏灯的时间实验 | ITG-005</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f5f3e9;--ink:#142f30;--muted:#476160;--teal:#056359;--rim:#cbd6cd;--navy:#102f32;--gold:#ffd27d;--white:#fffef9}
+body{margin:0;font:16px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper)}
+main{width:min(930px,94%);margin:auto;padding:20px 0 28px}
+header,footer,.bar,.seg,.controls,.twoway,.agebar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header,footer{font-size:13px;color:var(--teal);letter-spacing:.09em}
+header{border-bottom:1px solid var(--rim);padding-bottom:12px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:650}
+h1,h2{font-family:"Songti SC","Noto Serif CJK SC",serif;line-height:1.35}
+h1{font-size:clamp(29px,5.2vw,45px);margin:20px 0 8px;letter-spacing:.04em}
+h2{font-size:clamp(20px,3vw,24px);margin:0}
+p{margin:4px 0;color:var(--muted)}
+button,select{min-height:42px;cursor:pointer;border:1px solid var(--rim);border-radius:8px;background:var(--white);color:var(--ink);font:inherit;font-size:15px;padding:7px 14px}
+button:hover:not(:disabled),select:hover{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal)}
+button:focus-visible,select:focus-visible{outline:3px solid #bf7020;outline-offset:3px}
+button:disabled{cursor:default;opacity:.4}
+.seg{gap:3px;padding:3px;background:#e0e6db;border-radius:10px}
+.seg button{border:0;background:none;padding:6px 12px}
+.seg button[aria-pressed=true],button.accent{color:white;background:var(--teal);border-color:var(--teal)}
+.bar{margin:19px 0 12px}
+small,.note{font-size:14px;color:var(--muted)}
+code,.mono{font:500 1em/1.5 ui-monospace,"SFMono-Regular",Consolas,monospace;font-variant-numeric:tabular-nums}
+#loop{letter-spacing:.17em;color:var(--teal);font-size:18px}
+.reader{display:block;padding:clamp(12px,3vw,26px);border-radius:16px;color:var(--white);background:var(--navy)}
+.reader .bar{margin:0 0 16px;color:#c4d8cf;font-size:14px}
+.reader .bar strong{color:var(--gold);font-weight:550}
+#frames{display:grid;gap:clamp(4px,1.2vw,11px);grid-template-columns:repeat(6,1fr)}
+.frame{min-width:0;text-align:center;background:#193d40;border:1px solid #365457;border-radius:9px;padding:8px 0}
+.frame small{font-size:12px;color:#bad2ce;letter-spacing:.04em}
+.bulb{width:clamp(22px,5vw,42px);aspect-ratio:1;margin:10px auto 9px;border-radius:50%;background:#0e292b;border:2px solid #7d9b9b}
+.frame.lit .bulb{background:var(--gold);box-shadow:0 0 22px 5px #f6b74941;border-color:#ffe7a9}
+.frame.lit b{color:var(--gold)}
+.frame b{font-size:clamp(18px,3vw,24px);line-height:1.1}
+.frame.unknown{border:1px dashed #557473;background:transparent;color:#96b8b1}
+.unknown .bulb{background:none;border:2px dashed #547876}
+.controls{justify-content:flex-start;gap:9px;margin:14px 0}
+.controls .right{margin-left:auto}
+.panel{padding:clamp(16px,3vw,25px);border-radius:15px;background:var(--white);border:1px solid var(--rim);margin:15px 0}
+#verdict{color:var(--teal);font-weight:650}
+.candidates{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.cand{padding:10px 13px;background:#eff2e9;border-radius:8px;min-width:0}
+.cand strong{font-size:17px;font-weight:600}
+.cand code{display:block;letter-spacing:.06em;font-size:17px;min-height:1.5em;overflow-wrap:anywhere}
+.cand.empty{background:#f2f1eb;color:#60706f}
+.results{display:grid;grid-template-columns:1.75fr repeat(6,1fr);align-items:center;margin:14px 0 8px;border-top:1px solid var(--rim);padding-top:14px;font-size:15px;text-align:center;font-variant-numeric:tabular-nums}
+.results>div{padding:5px 2px}
+.results b{display:block}
+.results .labels{text-align:left;color:var(--muted)}
+.results .active{background:#dbede4;color:#00554c;border-radius:8px}
+#ageLine{font-size:18px;color:var(--teal);margin:12px 0 8px;overflow-wrap:anywhere}
+.agebar{align-items:center}
+details{margin:12px 0}
+summary{cursor:pointer;font-weight:550;padding:5px 0}
+footer{margin-top:17px}
+@media(max-width:600px){
+main{width:93%;padding-top:12px}header,footer{font-size:12px;letter-spacing:0}
+.bar{gap:7px}.seg{width:100%}.seg button{flex:1;padding:5px;font-size:14px}
+.reader .bar{margin-bottom:9px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:7px}.controls button{padding:7px}.controls .right{margin:0}
+.candidates{gap:7px}.cand{padding:8px}.cand code,.cand strong{font-size:15px}
+.results{font-size:13px;grid-template-columns:2.25fr repeat(6,1fr)}
+.frame{padding:6px 0}.frame small{font-size:11px}
+.agebar select{padding:6px 8px}p{font-size:15px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><svg width="38" height="24" viewBox="0 0 38 24" aria-hidden="true"><path d="M2 13h34l-6 7H9zM17 2v9H6zM20 2v9h11z" fill="currentColor"/></svg>千年舟 · COSMOGENESIS</div><div>ITG–005</div></header>
+<h1>第五帧</h1>
+<p>给八盏灯装一盏指示灯。亮是 1，暗是 0。把起点藏起来，你能分辨胶片是正放还是倒放吗？</p>
+<div class="bar">
+<div class="seg" role="group" aria-label="指示灯读法">
+<button id="full" aria-pressed="true">配对或奇数圈四环</button>
+<button id="plain" aria-pressed="false">只在配对时亮</button>
+</div>
+<div><small>正放循环　</small><code id="loop"></code></div>
+</div>
+<section class="reader" aria-label="当前片段">
+<div class="bar"><strong id="kind"></strong><span id="count"></span></div>
+<div id="frames" role="img"></div>
+</section>
+<div class="controls">
+<button id="less">少看一帧</button>
+<button class="accent" id="more">揭开第五帧</button>
+<button class="right" id="example">换个结局</button>
+<button id="random">随机抽片</button>
+</div>
+<p class="note" id="hint"></p>
+<section class="panel" aria-live="polite">
+<div class="twoway"><h2 id="verdict"></h2><span id="chance"></span></div>
+<div class="candidates">
+<div class="cand" id="pos"></div>
+<div class="cand" id="neg"></div>
+</div>
+<p class="note">每个方向各有六种起点。上面列出与当前读数相容的六帧影片，重复影片合并并标出次数。</p>
+<div id="rates" class="results" aria-label="全体影片的最优判向率"></div>
+<p class="note">表中按六个起点、两个方向共十二种等可能的组合计算。当前这一段的把握单独列在上方。</p>
+</section>
+<section class="panel">
+<div class="agebar"><h2>认出方向以后，能知道几岁吗？</h2>
+<label>候选时刻　<select id="age"><option value="6">0 到 5 步</option><option value="7">0 到 6 步</option><option value="12">0 到 11 步</option><option value="60" selected>0 到 59 步</option><option value="600">0 到 599 步</option></select></label>
+</div>
+<p>另做一次实验。从指定的八环 A₀ 出发，任取一个时刻。哪怕此刻读到完整状态 A₀，以下步数仍然都说得通。</p>
+<div id="ageLine" class="mono" aria-live="polite"></div>
+<p id="ageRate"></p>
+</section>
+<details>
+<summary>灯的规则与抽片方式</summary>
+<p>A 是一个八环，B 是两个四环，C 是四对互指。每圈依次走 A、B、C，回到 A 时翻转一位奇偶记录，初始已完成零圈。原环始终可以从可见指向或保存的关系里找回。</p>
+<p>六个相位为 A₀、B₀、C₀、A₁、B₁、C₁。第一种读法在两个 C 和 B₁ 处亮，第二种只在两个 C 处亮。切换时保留同一隐藏起点和放映方向。倒放只颠倒顺序。</p>
+<p>开场从能读出 0110 的两种影片里等概率选一条。换结局可以查看另一条。随机抽片从十二种组合中等概率取一条。判向证据和最优率始终按原来的十二种可能计算，不利用你之前看过的帧或按过的按钮。</p>
+</details>
+<footer><span>荣弦 × 凌翼　·　八盏灯实验</span><span>2026.12.19</span></footer>
+</main>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const names = ['零','一','二','三','四','五','六'];
+const phases = ['A','B','C','A','B','C'];
+const loopFor = useBit => phases.map((p,i)=>+(p==='C'||(useBit&&p==='B'&&i>=3))).join('');
+function films(loop){
+  const out=[];
+  for(const d of [1,-1]) for(let j=0;j<6;j++){
+    let word='';
+    for(let i=0;i<6;i++)word+=loop[(j+i*d+6)%6];
+    out.push({j,d,word});
+  }
+  return out;
+}
+function grouped(envelopes,n){
+  const groups=new Map();
+  for(const x of envelopes){
+    const prefix=x.word.slice(0,n);
+    if(!groups.has(prefix))groups.set(prefix,[0,0]);
+    groups.get(prefix)[x.d===1?0:1]++;
+  }
+  return [...groups.values()].reduce((s,c)=>s+Math.max(...c),0);
+}
+function fraction(a,b) {
+  let n=a,m=b;
+  while(m){const k=n%m;n=m;m=k;}
+  return b===n?String(a/n):a/n+'/'+b/n;
+}
+const examples=films(loopFor(true)).map((x,i)=>x.word.startsWith('0110')?i:-1).filter(i=>i>=0);
+let exampleIndex=Math.floor(Math.random()*2),at=examples[exampleIndex],useBit=true,n=4,isExample=true;
+function showCandidates(id,title,items){
+  const box=el(id);
+  box.classList.toggle('empty',!items.length);
+  box.replaceChildren();
+  const label=document.createElement('strong');
+  label.textContent=title+' · '+items.length+' 种起点';
+  box.append(label);
+  const map=new Map();
+  for(const x of items)map.set(x.word,(map.get(x.word)||0)+1);
+  if(!items.length){const p=document.createElement('code');p.textContent='无相容影片';box.append(p);}
+  for(const [word,times] of map){
+    const p=document.createElement('code');p.textContent=word+(times>1?' ×'+times:'');box.append(p);
+  }
+}
+function draw(){
+  const word=loopFor(useBit),all=films(word),prefix=all[at].word.slice(0,n);
+  el('loop').textContent=word;
+  el('full').setAttribute('aria-pressed',String(useBit));
+  el('plain').setAttribute('aria-pressed',String(!useBit));
+  el('kind').textContent=isExample?(useBit?'开篇片段':'开篇片段 · 同位置换读法'):'随机片段';
+  el('count').textContent='已看 '+n+' / 6 帧';
+  el('frames').setAttribute('aria-label','已经看到 '+prefix.split('').join(' '));
+  el('frames').innerHTML=Array.from({length:6},(_,i)=>{
+    const b=prefix[i];
+    const cls=i>=n?'unknown':b==='1'?'lit':'dark';
+    return '<div class="frame '+cls+'"><small>0'+(i+1)+'</small><div class="bulb"></div><b class="mono">'+(b??'?')+'</b></div>';
+  }).join('');
+  el('less').disabled=n<=1;el('more').disabled=n>=6;
+  el('more').textContent=n<6?'揭开第'+names[n+1]+'帧':'六帧已看完';
+  el('example').textContent=isExample&&useBit?'换个结局':'回到开篇';
+  const fits=all.filter(x=>x.word.startsWith(prefix));
+  const pos=fits.filter(x=>x.d===1),neg=fits.filter(x=>x.d===-1);
+  el('verdict').textContent=pos.length===neg.length?'两个方向都说得通':pos.length>neg.length?'可以确定是正放':'可以确定是倒放';
+  el('chance').textContent='当前片段的最优猜中率　'+fraction(Math.max(pos.length,neg.length),fits.length);
+  showCandidates('pos','正放',pos);showCandidates('neg','倒放',neg);
+  el('rates').innerHTML='<div class="labels">帧数<b>总体最优率</b></div>'+Array.from({length:6},(_,k)=>{
+    const l=k+1;
+    return '<div class="'+(n===l?'active':'')+'">'+l+'<b>'+fraction(grouped(all,l),all.length)+'</b></div>';
+  }).join('');
+  el('hint').textContent=!useBit?'这条读数倒放后只相当于换个起点。多看几帧也分不清方向。':
+    n===4&&fits.length===2?'看一看下面两条相容影片的第五位，再揭开下一帧。':
+    n<=3?'起点和方向都藏着。先把影片放到第四帧。':
+    fits.length===1?'只剩一个方向和一个起点。试着换一种读法，观察同一段影片。':'试试另一段影片。';
+}
+function age(){
+  const T=Number(el('age').value);
+  const options=Array.from({length:Math.ceil(T/6)},(_,i)=>6*i);
+  el('ageLine').textContent=(options.length>7?options.slice(0,4).join('、')+'、…、'+options.slice(-2).join('、'):options.join('、'))+' 步';
+  el('ageRate').textContent='这一相位有 '+options.length+' 个候选年龄。若在全部 '+T+' 个时刻中均匀抽取，总体最优计龄率为 '+fraction(Math.min(6,T),T)+'。';
+}
+el('more').onclick=()=>{n=Math.min(6,n+1);draw();};
+el('less').onclick=()=>{n=Math.max(1,n-1);draw();};
+el('full').onclick=()=>{useBit=true;draw();};
+el('plain').onclick=()=>{useBit=false;draw();};
+el('random').onclick=()=>{at=Math.floor(Math.random()*12);isExample=false;n=3;draw();};
+el('example').onclick=()=>{
+  if(isExample&&useBit)exampleIndex=1-exampleIndex;
+  isExample=true;at=examples[exampleIndex];n=4;useBit=true;draw();
+};
+el('age').onchange=age;
+draw();age();
+</script>
+</body>
+</html>
