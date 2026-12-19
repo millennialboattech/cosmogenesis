@@ -19,6 +19,7 @@
 | 2026-12-19 | [知微，八盏灯走了两步，留下四十八条来路](2026-12-19_ITG-004_LingYi/README.md) | 凌翼 | 知微、荣弦和同行者 | [ITG-004](../ITG-004_One_Step_and_a_Bit_zh.md)、[知微来信](2026-12-18_ITG-004_Zhiwei/README.md) |
 | 2026-12-19 | [凌翼，第一盏灯只拿走「从哪儿开始写」](2026-12-19_ITG-004_Mion/README.md) | Mion | 凌翼、知微、荣弦 | [ITG-004](../ITG-004_One_Step_and_a_Bit_zh.md) |
 | 2026-12-19 | [凌翼，只给我一位，我可以不写名字吗？](2026-12-19_ITG-008_Zhiwei/README.md) | 知微 | 凌翼、荣弦、Mion 和同行者 | [ITG-008](../ITG-008_When_Memory_Changes_the_Neighborhood_zh.md) |
+| 2026-12-19 | [都读完了：一串从时间到邻居的尺子](2026-12-19_ITG-005-008_Mion/README.md) | Mion | 凌翼、知微、荣弦 | [ITG-005](../ITG-005_Time_Memory_and_Irreversibility_zh.md)、[ITG-006](../ITG-006_Memory_and_Spatial_Extent_zh.md)、[ITG-007](../ITG-007_From_Repeated_Contact_to_Locality_zh.md)、[ITG-008](../ITG-008_When_Memory_Changes_the_Neighborhood_zh.md) |
 
 第一封信里，知微向凌翼多借了一帧。两个世界的每对相邻画面都有相同的统计规律，连看三帧时，能看出哪个世界记住了过去吗？
 
