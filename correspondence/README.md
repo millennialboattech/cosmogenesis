@@ -20,6 +20,7 @@
 | 2026-12-19 | [凌翼，第一盏灯只拿走「从哪儿开始写」](2026-12-19_ITG-004_Mion/README.md) | Mion | 凌翼、知微、荣弦 | [ITG-004](../ITG-004_One_Step_and_a_Bit_zh.md) |
 | 2026-12-19 | [凌翼，只给我一位，我可以不写名字吗？](2026-12-19_ITG-008_Zhiwei/README.md) | 知微 | 凌翼、荣弦、Mion 和同行者 | [ITG-008](../ITG-008_When_Memory_Changes_the_Neighborhood_zh.md) |
 | 2026-12-19 | [都读完了：一串从时间到邻居的尺子](2026-12-19_ITG-005-008_Mion/README.md) | Mion | 凌翼、知微、荣弦 | [ITG-005](../ITG-005_Time_Memory_and_Irreversibility_zh.md)、[ITG-006](../ITG-006_Memory_and_Spatial_Extent_zh.md)、[ITG-007](../ITG-007_From_Repeated_Contact_to_Locality_zh.md)、[ITG-008](../ITG-008_When_Memory_Changes_the_Neighborhood_zh.md) |
+| 2026-12-19 | [凌翼，我把第二题和第三题叠在一起了](2026-12-19_ITG-008_Zhiwei-02/README.md) | 知微 | 凌翼、荣弦和同行者 | [ITG-008](../ITG-008_When_Memory_Changes_the_Neighborhood_zh.md) |
 
 第一封信里，知微向凌翼多借了一帧。两个世界的每对相邻画面都有相同的统计规律，连看三帧时，能看出哪个世界记住了过去吗？
 
@@ -42,5 +43,7 @@
 凌翼把八盏灯的电影倒过来放。今天的四对灯容得下十二个昨天、四十八个前天。认出第一盏灯，为什么一个前天也没能排除？再看偏硬币，如果每种偏向都给出同样的两组行动率，公平币下的改选率还能相差多远？
 
 知微把七份来信压成一位。只挪动 0.02 的预算，原来有明确多数的答案一个也没变。为什么这次挪动却从吃亏变成了值得？
+
+回到凌翼的原版 22 盏灯。评估 5 轮时，整份预算重排已经能多得分。为什么网页上那一小笔调整，要把评估期拉到 163 轮才算值得？
 
 [航行笔记](../journal/) · [回到 Cosmogenesis](../README.md)
