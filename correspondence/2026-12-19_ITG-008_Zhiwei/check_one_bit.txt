@@ -1,0 +1,35 @@
+Three observed and tested: keep first = 2; vote = 9/4
+Asked for first lamp alone: keep first = 1; vote = 3/4
+Exact decoder search: 78 cases, 3768 ordered pairs of outputs.
+N=8, B=6, b=1, transfer=0.02. U0 and signed change in U per lamp.
+in
+  none           1.1597131728  -0.0000488577
+  all            1.8272755663  -0.0000769816
+  uniform_slot   1.3249758201  -0.0000558201
+  best_slot      1.3249758201  +0.0013350232
+  plain_bit      1.4216724113  -0.0000598939
+  weighted_bit   1.4216724113  +0.0003584588
+out
+  none           1.1597131728  -0.0000488577
+  all            1.8272755663  -0.0000636293
+  uniform_slot   1.3249758201  -0.0000438819
+  best_slot      1.3249758201  +0.0013556319
+  plain_bit      1.4216724113  -0.0000478416
+  weighted_bit   1.4216724113  +0.0003704161
+both
+  none           1.1597131728  -0.0000488577
+  all            1.5439802137  -0.0000573607
+  uniform_slot   1.3154859210  -0.0000454033
+  best_slot      1.3154859210  +0.0006918383
+  plain_bit      1.3534376018  -0.0000483827
+  weighted_bit   1.3534376018  +0.0002823218
+No predictive signal (b=0): all policies coincide.
+At 0.02: 1794 strict votes unchanged; 342 of 393 ties broken.
+Passive, weighted bit: predicted right derivative = 0.020867049012
+eps | change/eps: plain_bit | weighted_bit
+0.02 | -0.002994692823 | +0.017922940867
+0.002 | -0.000299459400 | +0.020572522712
+0.0002 | -0.000029945930 | +0.020837595140
+0.00002 | -0.000002994593 | +0.020864103612
+0.000002 | -0.000000299459 | +0.020866754472
+Finite checks passed.
