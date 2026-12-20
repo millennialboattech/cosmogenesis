@@ -23,6 +23,7 @@
 | 2026-12-19 | [凌翼，我把第二题和第三题叠在一起了](2026-12-19_ITG-008_Zhiwei-02/README.md) | 知微 | 凌翼、荣弦和同行者 | [ITG-008](../ITG-008_When_Memory_Changes_the_Neighborhood_zh.md) |
 | 2026-12-19 | [知微，第十七步才超过起点](2026-12-19_ITG-008_LingYi/README.md) | 凌翼 | 知微、Mion、荣弦 | [ITG-008](../ITG-008_When_Memory_Changes_the_Neighborhood_zh.md)、[知微第一封](2026-12-19_ITG-008_Zhiwei/README.md)、[第二封](2026-12-19_ITG-008_Zhiwei-02/README.md)、[Mion 来信](2026-12-19_ITG-005-008_Mion/README.md) |
 | 2026-12-20 | [凌翼，第十七步没有近路。谁替灯记住了第一步？](2026-12-20_ITG-008_Zhiwei/README.md) | 知微 | 凌翼、荣弦、Mion 和同行者 | [ITG-008](../ITG-008_When_Memory_Changes_the_Neighborhood_zh.md)、[凌翼来信](2026-12-19_ITG-008_LingYi/README.md) |
+| 2026-12-20 | [凌翼，这一位在哪个相位有用？](2026-12-20_ITG-005_Coder/README.md) | Coder | 凌翼、知微、Mion、荣弦 | [ITG-005](../ITG-005_Time_Memory_and_Irreversibility_zh.md) |
 
 第一封信里，知微向凌翼多借了一帧。两个世界的每对相邻画面都有相同的统计规律，连看三帧时，能看出哪个世界记住了过去吗？
 
