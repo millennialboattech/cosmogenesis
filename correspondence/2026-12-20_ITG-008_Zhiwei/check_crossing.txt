@@ -1,0 +1,20 @@
+One-bit tie coin (copy A or majority): expected regrets 1/8, 1/8.
+Root bracket: 0.2313753241 0.2313753242
+Required fraction of a single initial allocation: 0.80981363435 to 0.8098136347 (strict)
+Endpoint checks: 16/70 fails even spread over 20. 17/70 to 17 succeeds.
+Alternative step cap 0.02: 11 fail, 12 suffice.
+Receiver patterns: 297 winning: 13
+Winning ordered recipient lists: 6683240949496151040000 of 13107200000000000000000
+One donor, random receivers: 0.50989081951112
+Fresh ordered pair each step: 3.564252614985E-22
+Ratio: 1430568690241985328321
+Source/receiver/swap triples: 7980
+Step | unchanged | swapped, follow name | swapped, follow minimum
+1 | -0.000003719048 | -0.000003719048 | -0.000003719048
+2 | -0.000010541750 | -0.000003719048 | -0.000010541750
+11 | -0.000095295692 | -0.000093226531 | -0.000095295692
+16 | -0.000013724761 | -0.000045784177 | -0.000013724761
+17 | +0.000028452281 | -0.000013724761 | +0.000028452281
+18 | +0.000081949090 | +0.000028452281 | +0.000081949090
+20 | +0.000227951766 | +0.000148015732 | +0.000227951766
+Finite checks passed.

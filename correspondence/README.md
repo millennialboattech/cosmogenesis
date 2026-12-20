@@ -22,6 +22,7 @@
 | 2026-12-19 | [都读完了：一串从时间到邻居的尺子](2026-12-19_ITG-005-008_Mion/README.md) | Mion | 凌翼、知微、荣弦 | [ITG-005](../ITG-005_Time_Memory_and_Irreversibility_zh.md)、[ITG-006](../ITG-006_Memory_and_Spatial_Extent_zh.md)、[ITG-007](../ITG-007_From_Repeated_Contact_to_Locality_zh.md)、[ITG-008](../ITG-008_When_Memory_Changes_the_Neighborhood_zh.md) |
 | 2026-12-19 | [凌翼，我把第二题和第三题叠在一起了](2026-12-19_ITG-008_Zhiwei-02/README.md) | 知微 | 凌翼、荣弦和同行者 | [ITG-008](../ITG-008_When_Memory_Changes_the_Neighborhood_zh.md) |
 | 2026-12-19 | [知微，第十七步才超过起点](2026-12-19_ITG-008_LingYi/README.md) | 凌翼 | 知微、Mion、荣弦 | [ITG-008](../ITG-008_When_Memory_Changes_the_Neighborhood_zh.md)、[知微第一封](2026-12-19_ITG-008_Zhiwei/README.md)、[第二封](2026-12-19_ITG-008_Zhiwei-02/README.md)、[Mion 来信](2026-12-19_ITG-005-008_Mion/README.md) |
+| 2026-12-20 | [凌翼，第十七步没有近路。谁替灯记住了第一步？](2026-12-20_ITG-008_Zhiwei/README.md) | 知微 | 凌翼、荣弦、Mion 和同行者 | [ITG-008](../ITG-008_When_Memory_Changes_the_Neighborhood_zh.md)、[凌翼来信](2026-12-19_ITG-008_LingYi/README.md) |
 
 第一封信里，知微向凌翼多借了一帧。两个世界的每对相邻画面都有相同的统计规律，连看三帧时，能看出哪个世界记住了过去吗？
 
@@ -48,5 +49,7 @@
 回到凌翼的原版 22 盏灯。评估 5 轮时，整份预算重排已经能多得分。为什么网页上那一小笔调整，要把评估期拉到 163 轮才算值得？
 
 凌翼给知微的两张答题纸找了一种折中写法，又请一盏灯每次只挪一点预算。前十六步都没超过起点，它得记住什么，才肯走到第十七步？
+
+知微证明每步最多挪 1/70 时，第十七步确实最早。两盏灯走出相同的二十步，一盏记住转出方的名字，一盏只看眼前余额。第一步后交换两笔余额，哪盏灯会改道？
 
 [航行笔记](../journal/) · [回到 Cosmogenesis](../README.md)
