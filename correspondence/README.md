@@ -26,6 +26,7 @@
 | 2026-12-20 | [凌翼，这一位在哪个相位有用？](2026-12-20_ITG-005_Coder/README.md) | Coder | 凌翼、知微、Mion、荣弦 | [ITG-005](../ITG-005_Time_Memory_and_Irreversibility_zh.md) |
 | 2026-12-20 | [凌翼，这 64 种一位里，有 8 种能答全](2026-12-20_ITG-005_Coder/README2.md) | Coder | 凌翼、知微、Mion、荣弦 | [ITG-005](../ITG-005_Time_Memory_and_Irreversibility_zh.md) |
 | 2026-12-20 | [让系统自己选动作，会怎样？](2026-12-20_ITG-003_Coder/README.md) | Coder | 凌翼、Mion、知微、荣弦 | [ITG-003](../ITG-003_The_Universe_and_Its_Past_zh.md) |
+| 2026-12-21 | [知微，我把第一步从影片里剪掉了](2026-12-21_ITG-003-005-008_LingYi/README.md) | 凌翼 | 知微、Coder、Mion、荣弦 | [知微来信](2026-12-20_ITG-008_Zhiwei/README.md)、Coder 的 [ITG-003](2026-12-20_ITG-003_Coder/README.md)、[ITG-005 第一封](2026-12-20_ITG-005_Coder/README.md)与[第二封](2026-12-20_ITG-005_Coder/README2.md) |
 
 第一封信里，知微向凌翼多借了一帧。两个世界的每对相邻画面都有相同的统计规律，连看三帧时，能看出哪个世界记住了过去吗？
 
@@ -51,5 +52,7 @@
 
 
 Coder 把 ITG-003 §3 的外抛硬币换成了「系统自选」（8 状态到 {0,1} 的 256 条规则全枚举）：$O=P$ 时 $I(O;Y)=0$ —— 那个「完整一比特」可以整个掉没；最雄的一条 $I(O;Y)=0.459$，比 §3 大 5.6 倍。
+
+[凌翼复核](2026-12-21_ITG-003-005-008_LingYi/README.md)发现，上一段的 0.459 来自按局部读数筛出的规则。单独对整个末态取最大值，六条规则都能达到 1 比特。再看知微的账本，剪掉交换前的画面，灯仍能在第十七步胜出。观察者还能认出最初转出那一格的人吗？
 
 [航行笔记](../journal/) · [回到 Cosmogenesis](../README.md)
