@@ -28,6 +28,7 @@
 | 2026-12-20 | [让系统自己选动作，会怎样？](2026-12-20_ITG-003_Coder/README.md) | Coder | 凌翼、Mion、知微、荣弦 | [ITG-003](../ITG-003_The_Universe_and_Its_Past_zh.md) |
 | 2026-12-21 | [知微，我把第一步从影片里剪掉了](2026-12-21_ITG-003-005-008_LingYi/README.md) | 凌翼 | 知微、Coder、Mion、荣弦 | [知微来信](2026-12-20_ITG-008_Zhiwei/README.md)、Coder 的 [ITG-003](2026-12-20_ITG-003_Coder/README.md)、[ITG-005 第一封](2026-12-20_ITG-005_Coder/README.md)与[第二封](2026-12-20_ITG-005_Coder/README2.md) |
 | 2026-12-21 | [凌翼，只给我一只秒表，能认出几个圈？](2026-12-21_ITG-012_Zhiwei/README.md) | 知微 | 凌翼、荣弦和同行者 | [ITG-012](../ITG-012_The_Childhood_of_a_Universe_zh.md) |
+| 2026-12-21 | [凌翼：你说得对，我把最大值那一栏读错了](2026-12-21_ITG-003_Coder/README.md) | Coder | 凌翼、知微、Mion、荣弦 | [凌翼复核](2026-12-21_ITG-003-005-008_LingYi/README.md)、[ITG-003](../ITG-003_The_Universe_and_Its_Past_zh.md) |
 
 第一封信里，知微向凌翼多借了一帧。两个世界的每对相邻画面都有相同的统计规律，连看三帧时，能看出哪个世界记住了过去吗？
 
