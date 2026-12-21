@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>灯色忘了，谁还记得邻居？ · ITG-011</title>
+<style>
+:root{color-scheme:light;--ink:#193633;--paper:#f6f2e8;--jade:#006c62;--brick:#a44725;--muted:#4d625d;--line:#d5dbce;--pale:#e5eee6}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main,header,footer{width:min(94%,960px);margin:auto}header{padding:46px 12px 14px}h1,h2{font-family:Georgia,"Songti SC","Noto Serif CJK SC",serif;line-height:1.33;letter-spacing:.01em}h1{font-size:clamp(28px,5vw,46px);margin:14px 0}h2{font-size:clamp(22px,3vw,30px);margin:0 0 12px}p{margin:.5em 0}small,.note,footer{font-size:14px;color:var(--muted)}.tag{font-size:13px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--jade)}section{padding:clamp(16px,3vw,33px);margin:18px 0;background:#fffef9;border:1px solid var(--line);border-radius:18px}hr{border:0;border-top:1px solid var(--line);margin:24px 0}b{color:var(--jade)}.rust{color:var(--brick)}.bar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:16px 0}.bar label{margin-right:auto;font-weight:bold}button{border:1px solid #77918c;background:transparent;border-radius:22px;font:inherit;font-size:14px;font-weight:600;padding:8px 15px;cursor:pointer;color:var(--ink)}button[aria-pressed=true],button:hover{background:var(--ink);color:white}button:focus-visible,input:focus-visible{outline:3px solid #c98030;outline-offset:4px}input[type=range]{width:100%;margin:0;accent-color:var(--jade);height:30px;cursor:pointer}output{font-weight:650;color:var(--jade)}.trio{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:18px 0}.trio>div{padding:15px 18px;border-radius:12px;background:var(--pale)}.trio>div:nth-child(2){background:#f8ede2}.trio>div:last-child{background:var(--ink);color:white}.trio strong{font-size:clamp(20px,3vw,31px);line-height:1.45;display:block;letter-spacing:-.035em}svg{font-family:inherit;overflow:visible;display:block;width:100%;margin:15px auto}#map{background:#f3f6ee;border-radius:14px}#trace{max-width:760px}table{border-collapse:collapse;width:100%;text-align:right;font-size:15px}th,td{padding:10px 8px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}th{font-weight:600}tbody th{font-weight:400}td{font-family:ui-monospace,monospace}.callout{padding:12px 16px;border-left:3px solid var(--jade);background:#f2f6ed;margin-top:16px}.split{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}footer{padding:8px 12px 36px}.caps{text-align:right;letter-spacing:.07em;font-size:12px}.kicker{display:inline-block;color:var(--brick);letter-spacing:.1em;font-size:13px;font-weight:700;margin-bottom:6px}
+@media(max-width:600px){body{font-size:15px}header{padding:24px 6px 8px}.trio{gap:6px;grid-template-columns:1fr 1fr}.trio>div{padding:10px 12px}.trio>div:last-child{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center}.trio small{font-size:12px}.trio strong{font-size:22px}.bar{gap:6px}.bar label{flex-basis:100%}button{font-size:13px;padding:8px 11px}td,th{font-size:13px;padding:9px 2px}.bar output{font-size:15px}#trace{margin:14px auto}section{border-radius:13px}}
+</style>
+</head>
+<body>
+<header>
+<div class="tag">千年舟　/　Cosmogenesis　·　ITG 011</div>
+<h1>灯色忘了，谁还记得邻居？</h1>
+<p>把过去的亮暗统统擦掉。我们只改变一件事，看它会不会改变下一张照片。</p>
+</header>
+<main>
+<noscript>请启用 JavaScript 后打开这个离线实验。</noscript>
+<section>
+<span class="kicker">01　/　四盏灯的对照</span>
+<h2>留下或剪掉 A 与 B 的旧连线</h2>
+<p>四盏灯各自重新抽色。一组只留 A—B 一条线，另一组从空图开始。接下来都用甲规则，让灯继续相遇、翻色、断开。曲线给出两组在各个时刻的同色概率。</p>
+<div class="bar"><label>连线能影响翻灯吗？</label><button id="on" aria-pressed="true">能，同色时放慢</button><button id="off" aria-pressed="false">不能，独立翻灯</button></div>
+<div class="trio" aria-live="polite">
+<div><small>留下 · 同色概率</small><strong id="kept" style="color:var(--jade)"></strong></div>
+<div><small>剪掉 · 同色概率</small><strong id="cut" class="rust"></strong></div>
+<div>差值（百分点）<strong id="gap"></strong></div>
+</div>
+<svg id="trace" viewBox="0 0 600 198" role="img" aria-label="留下和剪掉旧边时同色概率随时间变化，实线表示留下，虚线表示剪掉"></svg>
+<div class="split"><label for="time">重抽后的时间　<output id="timeRead"></output></label><button id="mark">回到 ln(2) / 4</button></div>
+<input type="range" id="time" min="0" max="240" step="1" value="60" aria-label="重抽后经过的时间">
+<div class="note" id="detail"></div>
+<p class="callout">试试关闭影响。连线仍会形成，同色的连线依然更持久，但两组的曲线会完全重合。下一个实验则把整张关系图固定为观测条件。</p>
+</section>
+<section>
+<span class="kicker">02　/　从同色概率读距离</span>
+<h2>两条路，能让老邻居更近吗？</h2>
+<p>用 A 作起点。先看 A 到 B，再添一条 A—C，比较 A 到 B 的读数。这里手选六灯关系图，枚举平稳条件下所有 64 种着色。灯的位置只为排版服务。</p>
+<div class="bar"><button id="bridge" aria-pressed="true">剪掉 B—C</button><button id="shortcut" aria-pressed="false">添上 A—C</button><button id="reset">恢复原图</button></div>
+<svg id="map" viewBox="0 0 600 196" role="img" aria-label="六盏灯的联系图，A 是观测起点"></svg>
+<table><thead><tr><th>从 A 到</th><th>同色概率</th><th>相关性 C</th><th>距离</th></tr></thead><tbody id="pairs"></tbody></table>
+<p id="graphNote" class="callout" aria-live="polite"></p>
+<p class="note">对正相关的一对，距离等于 −log₂ C，其中 C 为同色概率的两倍减 1。不连通时 C 为零，距离记作 ∞。这里每一行都需要许多次条件观测。</p>
+</section>
+<section>
+<span class="kicker">03　/　两种遗忘方式</span>
+<h2>灯多了以后，旧线会留多久？</h2>
+<p>每盏灯发起相遇的频率不变。甲让每条连线各自计时受检。乙让每盏灯按固定速率随机抽查别人，旧线只有在这对灯被抽中时才受检。同色时，两种规则都把断开速率降到异色时的三分之一。</p>
+<div class="bar"><label for="size">系统大小　<output id="sizeRead"></output></label><button id="four">4 盏</button><button id="sixteen">16 盏</button><button id="big">128 盏</button></div>
+<input type="range" min="2" max="128" step="1" id="size" value="16" aria-label="灯数">
+<table><thead><tr><th>平稳条件下</th><th>甲 · 各自计时</th><th>乙 · 再遇检查</th></tr></thead><tbody id="scale"></tbody></table>
+<p class="note">平均时长按每次进入全同计数。邻居数只在全同条件下统计。占比极接近 100% 时，表中显示离 100% 还差多少。</p>
+<div class="callout" id="local"></div>
+<p class="note">两个模型先在固定规模下取长时间极限。时间单位取没有同色邻居的灯平均翻色一次的时长。</p>
+<hr><p><b>空图起步又会怎样？</b> 选 128 盏，看看乙的全同占比。再把起点换成没有一条边、每盏灯独立抽色。手稿第 8 节证明，最初的 4 ln 2 个时间单位（约 2.773）内，哪怕只全同一次，概率也低于 5.33%。等待平稳需要时间。</p>
+</section>
+</main>
+<footer>千年舟　·　荣弦与凌翼　/　2026.12.21<br>无需联网。四灯实验用 1,024 个状态的连续时间转移方程计算，规模实验由组合公式求值。数学模型尚未对应真实物理系统。</footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), log2=Math.log(2);
+const pct=(x,k=3)=>(100*x).toFixed(k)+"%";
+const same=(x,i,j)=>((x>>i)&1)===((x>>j)&1);
+const pairs=n=>Array.from({length:n},(_,i)=>Array.from({length:n-i-1},(_,k)=>[i,i+1+k])).flat();
+const line=(x1,y1,x2,y2,c,w=1,extra='')=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+w+'" '+extra+'/>';
+const label=(x,y,s,c="#36524b",a="middle",sz=18)=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+sz+'" text-anchor="'+a+'">'+s+'</text>';
+const teal="#006c62", rust="#a44725";
+function coefficients(feedback){
+ const e=pairs(4),T=[];
+ for(let z=0;z<1024;z++){
+  const x=z&15,g=z>>4,m=[0,0,0,0],row=[];
+  e.forEach(([i,j],b)=>{
+   const on=(g>>b)&1,eq=same(x,i,j);
+   if(on&&eq){m[i]++;m[j]++}
+   const rate=on?(eq?1/3:1):1/12;
+   row.push([z^(16<<b),rate/12]);
+  });
+  m.forEach((d,i)=>row.push([z^(1<<i),(feedback?3**(-d):1)/12]));
+  row.push([z,1-row.reduce((s,a)=>s+a[1],0)]);T.push(row);
+ }
+ return [1,0].map(g=>{
+  let p=new Float64Array(1024),values=[];
+  for(let x=0;x<16;x++)p[x+16*g]=1/16;
+  for(let j=0;j<56;j++){
+   let q=new Float64Array(1024),v=0;
+   for(let z=0;z<1024;z++){
+    if(same(z,0,1))v+=p[z];
+    for(const [t,r] of T[z])q[t]+=p[z]*r;
+   }
+   values.push(v);p=q;
+  }
+  return values;
+ });
+}
+const series=[coefficients(false),coefficients(true)];
+function read(t,feedback){
+ const u=12*t;
+ return series[+feedback].map(a=>{
+  let p=Math.exp(-u),s=0;
+  for(let j=0;j<a.length;j++){s+=p*a[j];p*=u/(j+1)}
+  return s;
+ });
+}
+let feedback=true;
+function drawTime(){
+ const pos=Number($('time').value),t=pos*log2/240,vs=read(t,feedback);
+ $('on').setAttribute('aria-pressed',feedback);$('off').setAttribute('aria-pressed',!feedback);
+ $('timeRead').textContent=t.toFixed(5);
+ $('kept').textContent=pct(vs[0],4);$('cut').textContent=pct(vs[1],4);
+ $('gap').textContent=(Math.abs(vs[0]-vs[1])<1e-10?'0.0000':((vs[0]-vs[1])*100).toFixed(4));
+ const xx=i=>62+i*510/240, yy=v=>162-(v-.5)*700;
+ let g="";
+ for(const i of [0,1,2,3,4]){
+  let v=.5+i*.05;
+  g+=line(62,yy(v),572,yy(v),'#d5dbce')+label(54,yy(v)+6,pct(v,0),'#47665e','end',16);
+  g+=label(xx(i*60),188,(i*log2/4).toFixed(3),'#47665e','middle',16);
+ }
+ g+=line(xx(pos),16,xx(pos),165,'#73938a',1.5);
+ for(let k=0;k<2;k++){
+  let pts=[];
+  for(let i=0;i<=240;i+=3)pts.push(xx(i)+','+yy(read(i*log2/240,feedback)[k]));
+  g+='<polyline fill="none" stroke="'+[teal,rust][k]+'" stroke-width="3.5" '+(k?'stroke-dasharray="6 5"':'')+' points="'+pts.join(' ')+'"/>';
+  g+='<circle cx="'+xx(pos)+'" cy="'+yy(vs[k])+'" r="'+(k?4:6)+'" fill="'+[teal,rust][k]+'"/>';
+ }
+ $('trace').innerHTML=g;
+ $('detail').textContent=(!feedback?'独立翻灯时，两组的同色概率恒为 50%。':pos===0?'此刻亮暗刚刚重抽，两组都从 50% 出发。':pos===60?'此刻在甲规则下，无论灯有多少，原先独立成对的两盏灯在两组之间至少相差 4.71 个百分点。':'实线为留下，虚线为剪掉。剪掉后，两盏灯仍有机会重新相遇。');
+}
+$('on').onclick=()=>{feedback=true;drawTime()};$('off').onclick=()=>{feedback=false;drawTime()};
+$('time').oninput=drawTime;$('mark').onclick=()=>{$('time').value=60;drawTime()};
+let bridge=true,shortcut=false;
+function paintGraph(){
+ const nodes=[[55,128],[169,49],[283,128],[394,49],[527,49],[527,148]];
+ const edges=[[0,1],[2,3],[4,5]];
+ if(bridge)edges.push([1,2]);if(shortcut)edges.push([0,2]);
+ let h='',Z=0,a=[0,0,0,0,0,0];
+ for(const [i,j] of edges)h+=line(...nodes[i],...nodes[j],i===0&&j===2?rust:teal,4);
+ nodes.forEach(([x,y],i)=>{
+  h+='<circle cx="'+x+'" cy="'+y+'" r="26" stroke="'+teal+'" stroke-width="3" fill="'+(i?'#fffef9':teal)+'"/>'+label(x,y+9,'ABCDEF'[i],i?teal:'#fff',"middle",26);
+ });
+ for(let x=0;x<64;x++){
+  const w=edges.reduce((s,[i,j])=>same(x,i,j)?3*s:s,1);
+  Z+=w;
+  for(let i=0;i<6;i++)if(same(x,0,i))a[i]+=w;
+ }
+ $('map').innerHTML=h;
+ $('map').setAttribute('aria-label','现有连线为'+edges.map(([i,j])=>'ABCDEF'[i]+'—'+'ABCDEF'[j]).join('、'));
+ $('bridge').textContent=bridge?'剪掉 B—C':'接回 B—C';$('shortcut').textContent=shortcut?'去掉 A—C':'添上 A—C';
+ $('bridge').setAttribute('aria-pressed',bridge);$('shortcut').setAttribute('aria-pressed',shortcut);
+ $('pairs').innerHTML=a.map((v,i)=>{
+   const c=2*v/Z-1;
+   return !i?'':'<tr><th scope="row">灯 '+'ABCDEF'[i]+'</th><td>'+pct(v/Z,2)+'</td><td>'+c.toFixed(3)+'</td><td>'+(c>0?(-Math.log2(c)).toFixed(3):'∞')+'</td></tr>';
+ }).join('');
+ $('graphNote').textContent=bridge?(shortcut?'A 与 B 有了经由 C 的另一条路。直接连线还在，同色概率却从 75% 升到 83.33%，距离从 1 缩短到约 0.585。':'沿 A—B—C—D 走，每多经过一条边，相关性减半。E 与 F 虽然互相连接，却和 A 无关。'):(shortcut?'B 可以经 A 抵达 C。绕行的三角形已经拆开，A 到 B 的距离又是 1。':'剪掉 B—C 后，A 与 C 分属两组，同色概率回到 50%。');
+ return a.map(x=>x/Z);
+}
+$('shortcut').onclick=()=>{shortcut=!shortcut;paintGraph()};$('bridge').onclick=()=>{bridge=!bridge;paintGraph()};
+$('reset').onclick=()=>{bridge=true;shortcut=false;paintGraph()};
+function weights(n,D){
+ const z=[], base=Math.log1p(-2/(D+3));let logC=0;
+ for(let h=0;h<=n;h++){
+  if(h>0)logC+=Math.log((n-h+1)/h);
+  z.push((h===n||h===0)?1:Math.exp(logC+h*(n-h)*base));
+ }
+ return z;
+}
+function scale(n,slow){
+ const D=slow?4:4*(n-1),w=weights(n,D),other=w.slice(1,n).reduce((s,v)=>s+v,0),z=2+other;
+ const q=1-w.reduce((s,v,h)=>s+v*2*h*(n-h)/(n*(n-1)),0)/z;
+ const r=q*3/(D+3),linked=r/(r+(1-q)/(D+1));
+ const dimer=8*(n-1)/(D+3)*Math.pow(D/(D+3),2*(n-2))*weights(n-2,D).reduce((s,v)=>s+v,0)/z;
+ return {all:2/z,other:other/z,stay:Math.pow((D+3)/(D+1),n-1)/n,degree:(n-1)*3/(D+3),q,linked,dimer};
+}
+const pretty=x=>x>1e5?x.toExponential(3):x.toFixed(4);
+const share=x=>x.all<1e-6?(x.all*100).toExponential(3)+'%':x.other<1e-6?'100% −<wbr> '+(100*x.other).toExponential(3)+'%':pct(x.all,4);
+function scaleView(){
+ const n=Number($('size').value),a=scale(n,false),b=scale(n,true);
+ $('sizeRead').textContent=n+' 盏';
+ $('scale').innerHTML=[['全同占比',share(a),share(b)],['每次平均时长',pretty(a.stay),pretty(b.stay)],['全同邻居数',a.degree.toFixed(3),b.degree.toFixed(3)]].map(row=>'<tr><th scope="row">'+row[0]+'</th><td>'+row[1]+'</td><td>'+row[2]+'</td></tr>').join('');
+ $('local').textContent='甲规则下，预先点名两盏，同色概率为 '+pct(a.q)+'。已知这两盏有连线，同色概率为 '+pct(a.linked)+'。任取一盏，它恰好与另一盏独立成对的概率为 '+pct(a.dimer)+'。';
+}
+$('size').oninput=scaleView;
+for(const [id,n] of [['four',4],['sixteen',16],['big',128]])$(id).onclick=()=>{$('size').value=n;scaleView()};
+drawTime();paintGraph();scaleView();
+</script>
+</body>
+</html>

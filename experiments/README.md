@@ -11,7 +11,13 @@
 | [ITG-008　记忆如何改变邻居](../ITG-008_When_Memory_Changes_the_Neighborhood_zh.md) | [remember-one-bit.html](ITG-008/remember-one-bit.html) | [Python](ITG-008/check_itg008.py) | [输出](ITG-008/results_itg008.txt) |
 | [ITG-009　取舍的起源](../ITG-009_The_Origin_of_Tradeoffs_zh.md) | [one-bit.html](ITG-009/one-bit.html) | [Python](ITG-009/check_itg009.py) | [输出](ITG-009/results_itg009.txt) |
 | [ITG-010　结构的起源](../ITG-010_The_Origin_of_Structure_zh.md) | [two-cameras.html](ITG-010/two-cameras.html) | [Python](ITG-010/check_itg010.py) | [输出](ITG-010/results_itg010.txt) |
+| [ITG-011　灯色忘了，谁还记得邻居？](../ITG-011_When_a_Neighbor_Outlasts_a_Color_zh.md) | [neighbors-after-reset.html](ITG-011/neighbors-after-reset.html) | [Python](ITG-011/check_itg011.py) | [输出](ITG-011/results_itg011.txt) |
+| [ITG-012　一个宇宙的童年](../ITG-012_The_Childhood_of_a_Universe_zh.md) | [childhood.html](ITG-012/childhood.html) | [精确解](ITG-012/exact.py) · [六灯](ITG-012/rings.py) · [模拟](ITG-012/run.py) | [汇总](ITG-012/results.json) · [原始轨迹](ITG-012/raw/) |
 
 第九站可以把预测准确率从 100% 调到 95%，再调到 90%，对比辨认姓名的收益。第十站先选“等待”第 2 档，再切换到“模仿”，留意两架相机各自的读数。
+
+第十一站先把灯色全部重抽，再剪掉一条旧线，观察同色概率的变化。第十二站可以把两种来路的观察时间调到 100，再试着分辨六灯环与两个三角形。
+
+[第十一站网页检查](ITG-011/check_lab.cjs) · [第十二站网页检查](ITG-012/check_lab.cjs) · [第十二站精确解记录](ITG-012/exact.txt) · [六灯复算记录](ITG-012/rings.txt)
 
 [第十站网页逻辑检查](ITG-010/check_lab.cjs) · [研究通信](../correspondence/README.md) · [返回主线](../README.md)

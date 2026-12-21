@@ -1,0 +1,18 @@
+rule A (two triangles minus ring)
+order 1 derivative difference 0
+order 2 derivative difference 0
+order 3 derivative difference 0
+order 4 derivative difference 0
+order 5 derivative difference 0
+order 6 derivative difference -6572128/22143375
+degree 2 Taylor coefficient -410758/996451875
+degree 3 Taylor coefficient -410758/26904200625
+rule B (two triangles minus ring)
+order 1 derivative difference 0
+order 2 derivative difference 0
+order 3 derivative difference 0
+order 4 derivative difference 0
+order 5 derivative difference 0
+order 6 derivative difference -42592/22143375
+degree 2 Taylor coefficient -2662/996451875
+degree 3 Taylor coefficient -2662/26904200625
