@@ -1,0 +1,20 @@
+I_3 = 1/15
+I_4 = 17/630
+I_5 = 31/2835
+I_6 = 691/155925
+Two trees degrees 3 2 2 1 1 1 triangles (0, 0) squares (0, 0)
+  A delta coefficients [0..3]: 0 0 0 236/32805
+  B delta coefficients [0..3]: 0 0 0 44/32805
+2C3 - C6 degrees 2 2 2 2 2 2 triangles (2, 0) squares (0, 0)
+  A delta coefficients [0..6]: 0 0 0 0 0 0 -410758/996451875
+  B delta coefficients [0..6]: 0 0 0 0 0 0 -2662/996451875
+2C4 - C8 degrees 2 2 2 2 2 2 2 2 triangles (0, 0) squares (2, 0)
+  A delta coefficients [0..8]: 0 0 0 0 0 0 0 0 806791457/32556880793115
+  B delta coefficients [0..8]: 0 0 0 0 0 0 0 0 248897/32556880793115
+Cube - Mobius ladder degrees 3 3 3 3 3 3 3 3 triangles (0, 0) squares (6, 4)
+  A delta coefficients [0..8]: 0 0 0 0 0 0 0 0 806791457/2637107344242315
+  B delta coefficients [0..8]: 0 0 0 0 0 0 0 0 248897/2637107344242315
+Complement(2C4) - Complement(C8) degrees 5 5 5 5 5 5 5 5 triangles (16, 16) squares (44, 42)
+  A delta coefficients [0..8]: 0 0 0 0 0 0 0 0 806791457/17302061285573828715
+  B delta coefficients [0..8]: 0 0 0 0 0 0 0 0 248897/17302061285573828715
+All exact comparisons passed.
