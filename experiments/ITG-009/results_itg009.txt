@@ -1,0 +1,27 @@
+All 7980 triples. First improvement: balance 17, name 18, tie 17.
+Tie and balance agree on all 159600 sorted ledgers.
+Delta at step 16 -0.000013724761
+Delta at step 17 +0.000028452281
+Name alone. 627 partitions. K, best before swap, informed benchmark:
+1 1/19 1/19
+2 2/19 2/19
+4 4/19 4/19
+8 8/19 8/19
+16 77/95 16/19
+19 181/190 1
+20 1 1
+One bit. 1771 count vectors cover all 4^20 deterministic maps.
+Nondominated (name, light):
+1/19 1 5.263158% 100.00%
+59/760 39/40 7.763158% 97.50%
+39/380 19/20 10.263158% 95.00%
+79/760 37/40 10.394737% 92.50%
+2/19 9/10 10.526316% 90.00%
+202 exact checks on the two line segments.
+Name frequency 1/10 best deterministic frontier rows (1-5): [1]
+Name frequency 1/2 best deterministic frontier rows (1-5): [1, 2, 3]
+Name frequency 9/10 best deterministic frontier rows (1-5): [3]
+Name frequency 19/20 best deterministic frontier rows (1-5): [3, 4, 5]
+Name frequency 99/100 best deterministic frontier rows (1-5): [5]
+Three initial types, equal weights, f=0.90, after 100 updates: 2.994412084e-11 0.804466993 0.195533007
+All checks passed.

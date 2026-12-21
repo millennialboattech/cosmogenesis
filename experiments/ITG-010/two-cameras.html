@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>两架相机 · ITG-010</title>
+<style>
+:root{--navy:#152d39;--deep:#0e212b;--milk:#fffdf7;--teal:#166a64;--gold:#fac366;--faint:#52646b;--aqua:#77dfcd;--edge:#d5d8cd}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f0e8;color:var(--navy);font:16px/1.67 system-ui,"PingFang SC","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1112px;margin:auto;padding:22px 30px 46px}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,"Noto Serif CJK SC",STSong,serif;line-height:1.35}
+h1{font-size:clamp(29px,4.5vw,51px);letter-spacing:.02em;margin:21px 0 7px}
+h2{font-size:clamp(21px,3.7vw,29px);margin-bottom:9px}
+p{max-width:56em}
+header,footer,.controls,.choices,.between,.flex{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,footer,.between{justify-content:space-between}
+header,footer{font-size:13px;letter-spacing:.11em;color:var(--faint)}
+header{padding-bottom:14px;border-bottom:1px solid #bdc4b9}
+footer{margin-top:19px}
+.intro{font-size:17px;margin-bottom:21px;color:#39515a}
+button{padding:8px 14px;color:var(--navy);background:transparent;border:1px solid #aebbb8;border-radius:10px;font:inherit;line-height:1.35;cursor:pointer}
+button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}
+button:hover{box-shadow:0 0 0 2px #78afa955}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #cb7428;outline-offset:4px}
+.controls{justify-content:space-between;margin:10px 0 14px}
+.choices{font-size:15px;gap:6px}.choices>span{font-weight:600;margin-right:3px}
+#reroll{font-size:14px;border:1px solid #51707b;color:var(--teal)}
+.dark{background:var(--navy);color:white;padding:21px 24px;border-radius:19px;box-shadow:0 6px 20px #101e2920}
+#rule{color:#d6e8e8;font-size:15px;min-height:1.6em}
+.camera{--ink:var(--gold);border-top:1px solid #3d5360;margin-top:15px;padding-top:14px}
+.camera.b{--ink:var(--aqua)}
+.camera h3{font-size:20px;color:var(--ink)}.camera .sub,.dark .sub{font-size:14px;color:#bfd1d7}
+.large{font-size:clamp(29px,4vw,40px);font-weight:540;color:var(--ink);line-height:1.2}
+.track{height:7px;border-radius:6px;background:#334e5a;margin:10px 0 14px}
+.track div{height:100%;background:var(--ink);border-radius:6px}
+.strip{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+.frame{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 3px 6px;border-radius:8px;background:var(--deep);color:#b0c6cf;border:1px solid #38515c;line-height:1.3}
+.frame.s{border:1px solid var(--ink);color:var(--ink)}
+.lights{display:flex;gap:4px;margin-bottom:8px}
+.lights i{display:block;width:clamp(9px,1.3vw,15px);aspect-ratio:1;border-radius:50%;background:#2e4654;border:1px solid #647d88}
+.lights .on{background:#ffe0a3;border:1px solid #fff6df;box-shadow:0 0 8px #f3ae4460}
+.frame span{font-size:12px}
+.key{font-size:13px;color:#c1d3d9;margin-top:18px;gap:9px}
+#seek{width:100%;accent-color:var(--aqua);cursor:pointer}
+#story{margin:14px 2px 18px;font-size:15px;color:var(--teal);font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.article{background:var(--milk);border:1px solid var(--edge);border-radius:17px;padding:23px;min-width:0}
+.article p{color:#43585e;font-size:15px}
+.label{color:var(--teal);font-size:13px;letter-spacing:.08em;margin-bottom:8px;font-weight:630}
+.article .choices{margin:16px 0}.article input{width:100%;accent-color:var(--teal);cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0 14px}
+td,th{border-bottom:1px solid #dddcd2;padding:8px 4px;text-align:right}
+td:first-child,th:first-child{text-align:left}th{font-weight:500;color:#566c71}
+td{color:var(--teal);font-weight:650}
+#nval{font-weight:650;color:var(--teal);font-size:23px}
+.gauge{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:16px;margin:18px 0 12px}
+.gauge b{font-size:25px;color:var(--teal);min-width:9ch;font-weight:540}
+.scale{height:12px;background:#e3e5db;border-radius:8px}
+#amount{height:100%;background:var(--teal);border-radius:8px}
+#many{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px;margin:11px 0}
+#many i{aspect-ratio:1;border-radius:50%;background:#dce3de}#many i.alive{background:var(--teal)}
+#sizes{margin:10px 0 0}
+details{border-top:1px solid #c7cfc6;margin-top:20px;padding-top:15px;color:var(--faint);font-size:14px}
+details p{margin-top:7px}
+summary{cursor:pointer;color:var(--teal);font-weight:600}
+@media(max-width:870px){main{padding:20px}.strip{grid-template-columns:repeat(5,minmax(0,1fr))}.lights i{width:14px}.grid{grid-template-columns:1fr}.controls{justify-content:flex-start}.frame{padding:8px 2px 4px}.lights{margin-bottom:4px}}
+@media(max-width:520px){main{padding:12px}.article,.dark{padding:16px 14px}.strip{gap:5px}.choices{font-size:14px}.choices button{padding:8px 10px}.camera h3{font-size:18px}.lights{gap:3px}.lights i{width:clamp(8px,2.7vw,13px)}.intro{font-size:15px}.flex{gap:6px}.frame span{font-size:11px}header,footer{font-size:11px}.large{font-size:27px}#rule{font-size:14px}.key{font-size:12px}}
+</style>
+<main>
+<header><b>千年舟　/　COSMOGENESIS</b><span>ITG–010 · 结构的起源</span></header>
+<h1>把没有变化的画面剪掉</h1>
+<p class="intro">两架相机看同一个世界。一架每拍都记录，另一架只留灯真的翻转后的画面。先看看两卷胶片中，有多少张是全亮或全暗的。</p>
+<div class="controls">
+<div class="choices" role="group" aria-label="世界规则"><span>规则</span>
+<button data-mode="W" aria-pressed="true">等待</button><button data-mode="V" aria-pressed="false">模仿</button></div>
+<div class="choices" role="group" aria-label="匹配参数"><span>实验档位 k</span>
+<button data-k="0">0</button><button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button></div>
+<button id="reroll">再拍一卷 ↻</button>
+</div>
+<section class="dark">
+<p id="rule"></p>
+<div class="camera">
+<div class="between"><div><h3>01　每拍都留</h3><div class="sub" id="fullcount"></div></div>
+<div class="flex"><span class="sub">长期全同</span><strong class="large" id="full"></strong></div></div>
+<div class="track"><div id="fullbar"></div></div>
+<div class="strip" id="strip1"></div>
+</div>
+<div class="camera b">
+<div class="between"><div><h3>02　只留改变</h3><div class="sub" id="eventcount"></div></div>
+<div class="flex"><span class="sub">长期全同</span><strong class="large" id="event"></strong></div></div>
+<div class="track"><div id="eventbar"></div></div>
+<div class="strip" id="strip2"></div>
+</div>
+<div class="between key"><label for="seek">放映起点　<span id="position"></span></label><span>彩色细框表示全同，数字是原始拍号</span></div>
+<input id="seek" type="range" min="1" max="50" step="1" value="1">
+<div class="sub">两行各取从起点起最先符合条件的十张。样本比例来自整卷模拟，粗体和色条是理论长期值。</div>
+</section>
+<div id="story" aria-live="polite"></div>
+<div class="grid">
+<section class="article"><div class="label">交换先后 · 三盏灯</div>
+<h2>让 A 先来，还是让 B 先来？</h2>
+<p>A 用第 1 档，B 用第 2 档。从三灯独立公平开始，各经历一次。什么时候才算经历完一次？</p>
+<div class="choices" role="group" aria-label="切换时机"><button data-protocol="tick">每种走一拍</button><button data-protocol="flip">每种翻一次</button></div>
+<table><thead><tr><th>终态全同</th><th>A → B</th><th>B → A</th><th>差值</th></tr></thead>
+<tbody id="orders"></tbody></table>
+<p id="explain"></p>
+</section>
+<section class="article">
+<div class="label">扩大规模 · 等待规则固定在第 2 档</div>
+<h2>最常见的一张，也能极少出现吗？</h2>
+<p>每张全亮或全暗的图都比任何一张混合图更常见。拖动滑块，把两张全同图合起来，看看还占多少。</p>
+<div class="between" id="sizes"><label for="size">灯的数量</label><output id="nval" for="size"></output></div>
+<input id="size" type="range" min="3" max="20" value="3" step="1">
+<div id="many" aria-hidden="true"></div>
+<div class="gauge"><b id="population"></b><div class="scale"><div id="amount"></div></div></div>
+<p id="compare"></p>
+</section>
+</div>
+<details><summary>展开实验约定与公式</summary>
+<p>初始三盏灯独立、公平。第 k 档取 a = 1/(1+3ᵏ)。等待规则下，每拍独立抽 k 对灯，允许重复。至少见过一对不同就翻灯，否则以概率 a 翻灯。翻哪一盏与检查结果独立，三盏等可能。模仿规则下，随机选一盏，以概率 2a 独立重抽亮暗，其余时候模仿另外两盏中的随机一盏。</p>
+<p>两规则每拍记录的全同率都趋近 3ᵏ/(3ᵏ+3)。只记录改变后的全同率，等待为 1/4，模仿为 (1−a)/(3−2a)。剪掉的是连续相同的完整图案。001 → 011 依然会留下照片。</p>
+<p>放映区用固定种子的伪随机演示。拖动胶片不会重拍。第二个实验改变实际切换环境的时刻，和在同一卷胶片上删帧是两种操作。下方两项使用独立的理论计算，不跟随上方的档位。</p>
+</details>
+<footer><span>荣弦 × 凌翼　·　2026.12.21</span><span>不问彼岸，只问同舟。</span></footer></main>
+<script>
+const $=id=>document.getElementById(id);
+const pct=(p,d=2)=>(100*p).toFixed(d)+'%';
+const cfg={mode:'W',k:2,seed:21,protocol:'tick'};
+const count=30000;
+let film=[],cuts=[];
+function rng(seed){
+ let s=seed>>>0;
+ return ()=>{s=(s+0x6D2B79F5)>>>0;let t=Math.imul(s^(s>>>15),1|s);t^=t+Math.imul(t^(t>>>7),61|t);return ((t^(t>>>14))>>>0)/4294967296}
+}
+const equal=x=>x===0||x===7;
+function act(x,k,m,rand){
+ const a=1/(1+3**k),pick=()=>Math.floor(3*rand());
+ if(m==='W'){
+  let wake=false;
+  for(let i=0;i<k;i++){
+   const one=pick(),two=(one+1)%3;
+   if(((x>>one)^(x>>two))&1)wake=true;
+  }
+  if(!wake&&rand()>=a)return x;
+  return x^(1<<pick());
+ }
+ const target=pick();
+ let fresh;
+ if(rand()<2*a)fresh=Number(rand()<.5);
+ else fresh=(x>>((target+1+Number(rand()<.5))%3))&1;
+ return (x&~(1<<target))|(fresh<<target);
+}
+function advance(p,k,mode,protocol){
+ const a=1/(1+3**k);
+ return protocol==='tick'?(1-a)*(1+2*p)/3:(mode==='W'?1/3:(1-a)/(2-a))*(1-p)
+}
+function theory(k,m){
+ const a=1/(1+3**k);
+ return [3**k/(3**k+3),m==='W'?1/4:(1-a)/(3-2*a)]
+}
+function prob(n){
+ let z=0,ways=1;
+ for(let i=0;i<=n;i++){
+  const same=1-2*i*(n-i)/(n*(n-1));
+  z+=ways/(1-.9*same**2);
+  ways=ways*(n-i)/(i+1)
+ }
+ return 20/z
+}
+function frame(f){
+ const word=f.x.toString(2).padStart(3,'0');
+ return '<div role="img" aria-label="第'+f.t+'拍，'+word+'" class="frame'+(equal(f.x)?' s':'')+'"><div class="lights">'+[...word].map(v=>'<i class="'+(v==='1'?'on':'')+'"></i>').join('')+'</div><span>'+f.t+'</span></div>'
+}
+function project(){
+ const t=Number($('seek').value);
+ $('position').textContent='第 '+t+' 拍';
+ $('strip1').innerHTML=film.slice(t-1,t+9).map(frame).join('');
+ const i=cuts.findIndex(row=>row.t>=t);
+ $('strip2').innerHTML=cuts.slice(i,i+10).map(frame).join('')
+}
+function select(group,name){
+ document.querySelectorAll('[data-'+group+']').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[group]===String(name))))
+}
+function make(){
+ const {k,mode,seed}=cfg,a=1/(1+3**k),rand=rng(seed);
+ let x=Math.floor(rand()*8),u=0,v=0;
+ film=[];cuts=[];
+ for(let t=1;t<=count;t++){
+  const before=x;x=act(before,k,mode,rand);
+  const row={t,x};film.push(row);if(equal(x))u++;
+  if(x!==before){cuts.push(row);if(equal(x))v++}
+ }
+ const [p,q]=theory(k,mode);
+ $('full').textContent=pct(p);$('event').textContent=pct(q);
+ $('fullbar').style.width=pct(p);$('eventbar').style.width=pct(q);
+ $('fullcount').textContent='模拟样本　'+u+' / '+count+' 张全同 · '+pct(u/count);
+ $('eventcount').textContent='模拟样本　'+v+' / '+cuts.length+' 张全同 · '+pct(v/cuts.length);
+ $('rule').textContent=mode==='W'?(k===0?'跳过检查，每拍以 50% 的概率随机翻一盏灯。':'每拍抽 '+k+' 次灯对，见到差异就翻灯，全没见到也有 1/'+(1+3**k)+' 的机会。目标始终随机。'):'随机选一盏。它有 '+pct(2*a)+' 的机会重抽亮暗，剩余时候照抄随机一位伙伴。';
+ $('story').textContent=k===0?'现在两种规则都没有偏好。把档位调回 2，比较两架相机的长期读数。':mode==='W'?'全同时一次平均停留 '+(1+3**k)+' 拍。只留下翻转后的画面，无论调到哪一档，全同的长期占比都是 25%。':'试着保持档位，切回“等待”。第一架相机的理论比例相同，第二架相机却能分辨两套机制。';
+ $('seek').value=1;$('seek').max=Math.min(count-9,cuts[cuts.length-10].t,300);
+ select('mode',mode);select('k',k);project()
+}
+function compareOrder(){
+ const seq=(a,b,m)=>advance(advance(.25,a,m,cfg.protocol),b,m,cfg.protocol);
+ $('orders').innerHTML=['V','W'].map(m=>{
+  const ab=seq(1,2,m),ba=seq(2,1,m);
+  return '<tr><td>'+(m==='V'?'模仿':'等待')+'</td><td>'+pct(ab)+'</td><td>'+pct(ba)+'</td><td>'+((ab-ba)*100).toFixed(2)+'</td></tr>'
+ }).join('');
+ $('explain').textContent=(cfg.protocol==='tick'?'两边都能读出顺序留下的差异。试试让每种环境等到灯真翻了一次才结束。':'等待规则下，每次翻灯目标始终均匀，换序的差别消失了。模仿规则下，变化方向仍受环境影响。')+' 差值以百分点计。';
+ select('protocol',cfg.protocol)
+}
+function sizeLab(){
+ const n=Number($('size').value),p=prob(n);
+ $('nval').textContent=n+' 盏';
+ $('many').innerHTML=Array.from({length:20},(_,i)=>'<i class="'+(i<n?'alive':'')+'"></i>').join('');
+ $('population').textContent=pct(p,p<.001?6:3);
+ $('amount').style.width=pct(p,8);
+ $('compare').textContent='每拍记录时的长期全同率如上。其余 '+(2**n-2).toLocaleString('zh-CN')+' 张混合图案合计占 '+pct(1-p,6)+'。只记录实际翻转，全同占 '+pct(2/2**n,6)+'。'
+}
+for(const group of ['mode','k','protocol'])document.querySelectorAll('[data-'+group+']').forEach(b=>b.addEventListener('click',()=>{
+ cfg[group]=group==='k'?Number(b.dataset[group]):b.dataset[group];
+ if(group==='protocol')compareOrder();else make()
+}));
+$('reroll').addEventListener('click',()=>{cfg.seed++;make()});
+$('seek').addEventListener('input',project);$('size').addEventListener('input',sizeLab);
+make();compareOrder();sizeLab();
+</script></html>

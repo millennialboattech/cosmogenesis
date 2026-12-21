@@ -1,0 +1,27 @@
+k 0 a 1/2 snapshot 1/4 changes V 1/4 changes W 1/4 d_P^2 2
+k 1 a 1/4 snapshot 1/2 changes V 3/10 changes W 1/4 d_P^2 16/9
+k 2 a 1/10 snapshot 3/4 changes V 9/28 changes W 1/4 d_P^2 10/9
+k 3 a 1/28 snapshot 9/10 changes V 27/82 changes W 1/4 d_P^2 112/225
+k 4 a 1/82 snapshot 27/28 changes V 81/244 changes W 1/4 d_P^2 82/441
+001 next tick (001,000,011,101)
+11/30 3/10 1/6 1/6
+1/10 3/10 3/10 3/10
+full single-frame law, identical on 511 schedules
+schedule (1, 2) p 21/40
+schedule (2, 1) p 19/40
+One flip per setting: V AB 9/28 BA 21/76 gap 6/133
+One flip per setting: W AB 1/4 BA 1/4 gap 0
+One probe, flip only the third lamp: stationary consensus 1/4
+independent stationary comparisons 60
+4 lamps 0001 -> unanimous in one tick 9/40 31/160
+n, clock consensus %, change consensus % (k=2, a=1/10)
+3 75.000000000 25.000000000
+4 54.069767442 12.500000000
+5 34.389441454 6.250000000
+6 19.865329195 3.125000000
+8 5.641220651 0.781250000
+10 1.468058046 0.195312500
+12 0.372278583 0.048828125
+16 0.023482629 0.003051758
+20 0.001472112 0.000190735
+All finite checks passed.

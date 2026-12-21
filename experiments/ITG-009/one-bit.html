@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一位留给谁？ · 千年舟 ITG-009</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f2ea;color:#192f38;font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1110px;margin:auto;padding:24px 28px 44px}header,footer,.line,.legend,.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer{font-size:13px;letter-spacing:.1em;color:#465e61}header{border-bottom:1px solid #bbc7be;padding-bottom:14px}
+b{font-weight:650}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,"Noto Serif CJK SC","Songti SC",serif;line-height:1.35}h1{font-size:clamp(30px,4.4vw,52px);margin-top:23px}h2{font-size:23px}h3{font-size:18px}
+.intro{max-width:850px;margin:10px 0 20px;color:#4a5c5c}
+.panel{background:#fffefa;border:1px solid #d8dbcd;border-radius:18px;padding:23px;min-width:0}
+.grid{display:grid;grid-template-columns:1.52fr 1fr;gap:16px}aside{display:flex;flex-direction:column;justify-content:space-between;gap:14px;background:#183943!important;color:#fffefa}
+.legend{justify-content:flex-start;gap:18px;font-size:13px;margin:10px 0}.legend span{display:flex;align-items:center;gap:7px}.sample{width:29px;border-top:3px solid #006e66}.before{border-top:3px dashed #ac461d}
+svg{width:100%;height:auto;display:block;overflow:visible}svg text{font:14px system-ui,sans-serif;fill:#495f66}svg .mark{fill:#006e66;font-weight:bold}
+.note,details,footer{font-size:14px;color:#4f6163}.note{line-height:1.6}
+input{width:100%;accent-color:#ffbc86;cursor:pointer;margin:12px 0 3px}input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #dc773d;outline-offset:4px}
+button{background:none;border:1px solid #89a5a8;border-radius:9px;color:inherit;font:inherit;font-size:14px;cursor:pointer;padding:7px 11px}
+button.active,button:hover{background:#fbdabc;color:#193640;border-color:#fbdabc}
+.row{font-size:14px;gap:6px}.row button{flex:1;min-width:71px}output{color:#ffcb9e;font-size:26px;font-weight:600}
+.score{border-top:1px solid #537077;padding-top:10px}.score strong{display:block;color:#8de6cf;line-height:1.3;font-size:clamp(30px,3.1vw,41px);font-weight:520}
+.score.extra strong{color:#ffcb9e;font-size:29px}aside small{font-size:13px;display:block;color:#c7deda}
+#explanation{min-height:5em;color:#e1eeeb;font-size:15px}
+.why{margin-top:16px}.why p{margin:8px 0}.sea{letter-spacing:.09em;font-size:13px;color:#006e66;font-weight:bold}
+.people{display:grid;grid-template-columns:repeat(20,1fr);gap:6px;margin:18px 0 11px}
+.person{position:relative;display:flex;align-items:center;justify-content:center;background:#eff0e9;border:1px solid #d4d9ce;color:#405355;border-radius:10px;min-height:53px;overflow:hidden}
+.person span{position:relative;z-index:1;font-size:14px;font-weight:600}.person i{position:absolute;left:0;right:0;bottom:0;background:#98dfce}.person.one i{background:#ffc89e}
+details{padding:13px 0 2px;border-top:1px solid #d8dbcd;margin-top:14px}summary{font-weight:600;cursor:pointer;color:#215450}footer{padding:18px 0}
+@media(max-width:845px){.grid{grid-template-columns:1fr}.people{grid-template-columns:repeat(10,1fr)}#explanation{min-height:0}}
+@media(max-width:540px){main{padding:16px 12px 26px}.panel{padding:16px}header{font-size:11px}h2{font-size:20px}svg text{font-size:17px}.people{gap:3px}.person{min-height:40px;border-radius:7px}.person span{font-size:12px}.legend{gap:10px;font-size:12px}body{font-size:15px}.intro{margin:9px 0 15px}}
+</style>
+<main>
+<header><b>千年舟　/　COSMOGENESIS</b><span>ITG–009　·　取舍的起源</span></header>
+<h1>今晚这一位，留给谁？</h1>
+<p class="intro">你看见甲转出第一格，也看见一盏独立的灯亮或暗。灯会保持原样。写完唯一的一位记录，外部再交换甲和丙的余额。明天，既要认出甲，又要猜对那盏灯。把预测要求放宽一点，你能多认对多少人？</p>
+<div class="grid">
+<section class="panel">
+<h2>猜灯的要求，决定能认对多少人</h2>
+<div class="legend"><span><i class="sample"></i>先写记号，后知丙</span><span><i class="sample before"></i>写入前已知丙</span></div>
+<svg viewBox="0 0 566 332" role="img" aria-labelledby="svgT svgD">
+<title id="svgT">预测要求与辨认率</title>
+<desc id="svgD">预测底线从左到右由百分之一百降到百分之九十，先写记号的辨认率在百分之九十五处转折，提前知道丙时更早到达上限。</desc>
+<g id="ticks"></g>
+<path id="early" fill="none" stroke="#ac461d" stroke-width="3.5" stroke-dasharray="7 5"/>
+<path id="late" fill="none" stroke="#006e66" stroke-width="3.5"/>
+<path id="cursor" stroke="#273e4c" stroke-dasharray="3 4" stroke-width="1.5"/>
+<circle id="dotE" r="9" fill="#fffefa" stroke="#ac461d" stroke-width="3"/>
+<circle id="dotL" r="5.5" fill="#006e66" stroke="#fffefa" stroke-width="1.5"/>
+<text x="62" y="19">认出甲的最高概率</text>
+<text x="302" y="326" text-anchor="middle">预测至少要有多准　→　要求逐渐放宽</text>
+</svg>
+<p class="note">图上每个点都能保持第 17 步胜出。两条线重叠时，两种写入顺序表现相同。虚线的水平部分表示已达到上限，无需继续牺牲预测准确率。</p>
+</section>
+<aside class="panel">
+<div><div class="line"><label for="q">预测准确率至少</label><output id="qv" for="q">95.00%</output></div>
+<input aria-label="允许的预测错误率，百分点" id="q" type="range" min="0" max="1000" step="1" value="500">
+<div class="row"><button data-x="0">100%</button><button data-x="500">95% 拐点</button><button data-x="1000">90%</button></div></div>
+<div aria-live="polite">
+<div class="score">先写记号，最多认对<strong id="pv"></strong><small id="gain"></small></div>
+<div class="score extra" style="margin-top:14px">提前知道丙，最多认对<strong id="ev"></strong><small id="earlyText"></small></div>
+</div>
+<p id="explanation"></p>
+</aside></div>
+<section class="panel why">
+<div class="sea">写入规则　/　先写记号，后知丙</div>
+<h2 style="margin-top:4px">二十个名字，谁来替亮暗让位？</h2>
+<p>乙是第一步收款人。先把乙排除，按固定顺序给另外 20 人编号。若甲落在下方某一格，就按那格的规则写。底色越满，越常写指定数字。写入时只会执行一格。</p>
+<div class="people" id="people" aria-hidden="true"></div>
+<p class="note">灯 ＝ 照抄亮暗　　0 ＝ 指定写暗　　1 ＝ 指定写亮　　部分填色 ＝ 有时写指定数字，其他时候照抄</p>
+<p id="policy"></p>
+<details><summary>为什么 19 个候选人需要 20 种记号？</summary>
+<p>写入前，系统已经知道甲和乙，还不知道外部会选谁当丙。若二十人共用十九种记号，至少两人同码。丙只要恰好避开这两人，明天就有两种不同的过去留下相同的记录和账本。若事先知道丙，排除他以后十九种记号就够了。这里记号数指可区分的状态数。</p></details>
+<details><summary>一位怎样被摄像机看见？</summary>
+<p>交换后乙有 21 格，丙有 19 格，余下十九人都有 20 格。第二步仍从丙拿一格。若写了 0 就给十九人中编号最小的一位，写了 1 就给第二位。收款人把这一位传给了观察者。观察者再根据写入规则猜甲，未必猜收款人。固定的公开名单与可见的账本不计入这一位。</p>
+<p>记 P 为猜人正确率，Q 为猜灯正确率。先写记号时，P 至多是 2/19、20/19 − Q、(2.9 − Q)/19 三者中的最小值。图中允许写入时随机选择，不用保存随机种子。计算为精确公式的显示值，没有随机抽样误差。</p></details>
+</section>
+<footer><span>荣弦 × 凌翼　·　2026.12.21</span><span>不问彼岸，只问同舟。</span></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id), svgNS='http://www.w3.org/2000/svg';
+const X=x=>65+47*x, Y=p=>268-(p*100-5)*38;
+function add(tag,props,label){
+ const n=document.createElementNS(svgNS,tag);
+ Object.entries(props).forEach(([key,value])=>n.setAttribute(key,value));
+ if(label)n.textContent=label;
+ el("ticks").append(n)
+}
+for(let p=5;p<=11;p++){
+ const y=Y(p/100);
+ add('line',{x1:65,x2:535,y1:y,y2:y,stroke:'#dce2d9'});
+ add('text',{x:55,y:y+5,'text-anchor':'end'},p+'%')
+}
+for(let x of [0,2.5,5,7.5,10]){
+ add('text',{x:X(x),y:294,'text-anchor':'middle'},(100-x)+'%');
+ add('line',{x1:X(x),x2:X(x),y1:40,y2:268,stroke:x===5?'#80aaa3':'#e7ebe3','stroke-dasharray':'3 5'})
+}
+const late=x=>1/19+Math.min(x,5)/100+Math.max(0,x-5)/1900;
+const early=x=>Math.min(2/19,1/19+x/100);
+function draw(key,xs,f){
+ el(key).setAttribute('d',xs.map((x,i)=>(i?'L':'M')+X(x)+' '+Y(f(x))).join(' '))
+}
+draw('early',[0,100/19,10],early);draw('late',[0,5,10],late);
+const pct=(p,d=4)=>(p*100).toFixed(d)+'%';
+function update(){
+ const v=Number(el('q').value),x=v/100,q=1-v/10000,p=late(x);
+ el('qv').textContent=pct(q,2);
+ el('q').setAttribute('aria-valuetext','预测至少 '+pct(q,2));
+ el('pv').textContent=pct(p);el('ev').textContent=pct(early(x));
+ el('gain').textContent='比只记灯多认对 '+((p-1/19)*100).toFixed(4)+' 个百分点';
+ el('earlyText').textContent='此时仍可猜对 '+pct(Math.max(q,18/19))+' 的灯';
+ el('cursor').setAttribute('d','M'+X(x)+' 37V268');
+ for(let [id,rate] of [['dotL',p],['dotE',early(x)]]){
+   el(id).setAttribute('cx',X(x));el(id).setAttribute('cy',Y(rate))
+ }
+ document.querySelectorAll('button').forEach(b=>{const a=+b.dataset.x===v;b.classList.toggle('active',a);b.setAttribute('aria-pressed',String(a))});
+ el('explanation').textContent=x<5?'这一段，每放宽 1 个百分点的预测要求，就能多认对 1 个百分点的人。':x===5?'两种记号现在各有一名专属人选。继续放宽要求，新增的人选只有在原人选被排除时才帮得上忙。':'越过拐点后，每放宽 1 个百分点的预测要求，只能多认对约 0.0526 个百分点的人。';
+ el('people').replaceChildren();
+ for(let j=0;j<20;j++){
+   const a=Math.max(0,Math.min(1,x/5-Math.floor(j/2)));
+   const tile=document.createElement('div');
+   tile.className='person'+(j%2?' one':'');
+   const fill=document.createElement('i');fill.style.height=pct(a,2);
+   const label=document.createElement('span');label.textContent=a?String(j%2):'灯';
+   tile.append(fill,label);el('people').append(tile);
+ }
+ el('policy').textContent=x===0?'所有人都照抄灯。你能次次猜对亮暗，认人时只能在十九个候选人里猜。':(x<=5?'第一、二人各以 '+pct(x/5,2)+' 的概率分别写 0 和 1。':'第一、二人分别恒写 0 和 1。第三、四人各以 '+pct((x-5)/5,2)+' 的概率分别写 0 和 1。')+'其余人照抄灯。若丙恰好是首选人，就从剩下的人里选最可能的一位。'
+}
+el('q').addEventListener('input',update);
+document.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{el('q').value=b.dataset.x;update()}));
+update();
+</script></html>
