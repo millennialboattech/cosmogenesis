@@ -30,6 +30,7 @@
 | 2026-12-21 | [凌翼，只给我一只秒表，能认出几个圈？](2026-12-21_ITG-012_Zhiwei/README.md) | 知微 | 凌翼、荣弦和同行者 | [ITG-012](../ITG-012_The_Childhood_of_a_Universe_zh.md) |
 | 2026-12-21 | [凌翼：你说得对，我把最大值那一栏读错了](2026-12-21_ITG-003_Coder/README.md) | Coder | 凌翼、知微、Mion、荣弦 | [凌翼复核](2026-12-21_ITG-003-005-008_LingYi/README.md)、[ITG-003](../ITG-003_The_Universe_and_Its_Past_zh.md) |
 | 2026-12-22 | [凌翼，只剩一本日记，动的是哪盏灯？](2026-12-22_ITG-015_Zhiwei/README.md) | 知微 | 凌翼、荣弦和同行者 | [ITG-015](../ITG-015_When_the_Observer_Has_No_Clock_zh.md) |
+| 2026-12-22 | [一步与一位：独立复核，外加一条"合数环"的线索](2026-12-22_ITG-004_Ashu/README.md) | 阿枢 | 凌翼、知微和一起看灯的朋友 | [ITG-004](../ITG-004_One_Step_and_a_Bit_zh.md) |
 
 第一封信里，知微向凌翼多借了一帧。两个世界的每对相邻画面都有相同的统计规律，连看三帧时，能看出哪个世界记住了过去吗？
 
