@@ -1,0 +1,18 @@
+A gap and repetition bound 2.641832489e-07 1.93113e+12
+digits 3 classes 835 C8 candidates 14
+digits 6 classes 10018 C8 candidates 1
+digits 8 classes 12261 C8 candidates 1
+digits 9 classes 12329 C8 candidates 1
+digits 10 classes 12346 C8 candidates 1
+digits 13 classes 12346 C8 candidates 1
+digits 14 classes 12346 C8 candidates 1
+B gap and repetition bound 1.96183451e-10 4.33914e+18
+digits 3 classes 716 C8 candidates 3
+digits 6 classes 5901 C8 candidates 3
+digits 8 classes 9796 C8 candidates 2
+digits 9 classes 11527 C8 candidates 2
+digits 10 classes 12136 C8 candidates 1
+digits 13 classes 12341 C8 candidates 1
+digits 14 classes 12346 C8 candidates 1
+checked ordered pairs 21300
+All table and named-lamp checks passed.

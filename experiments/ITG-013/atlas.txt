@@ -1,0 +1,75 @@
+graph count, Burnside checked 2 2
+n 2 A classes 2 distinct by order 0.. 1 [1, 2]
+at t=1 min gap 2 A 0.283785506951545 between 0 and 1
+graphs with smallest gap (0, 0) (2, 1)
+distinct for decimal places 1..18 [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+n 2 B classes 2 distinct by order 0.. 1 [1, 2]
+at t=1 min gap 2 B 0.283785506951545 between 0 and 1
+graphs with smallest gap (0, 0) (2, 1)
+distinct for decimal places 1..18 [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+graph count, Burnside checked 3 4
+n 3 A classes 4 distinct by order 0.. 1 [1, 4]
+at t=1 min gap 3 A 0.119704098826561 between 0 and 1
+graphs with smallest gap (0, 0, 0) (0, 4, 2)
+distinct for decimal places 1..18 [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
+n 3 B classes 4 distinct by order 0.. 1 [1, 4]
+at t=1 min gap 3 B 0.132122066968704 between 0 and 1
+graphs with smallest gap (0, 0, 0) (0, 4, 2)
+distinct for decimal places 1..18 [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
+graph count, Burnside checked 4 11
+n 4 A classes 11 distinct by order 0.. 2 [1, 10, 11]
+at t=1 min gap 4 A 0.0228815654648969 between 4 and 3
+graphs with smallest gap (8, 4, 2, 1) (0, 12, 10, 6)
+distinct for decimal places 1..18 [8, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11]
+n 4 B classes 11 distinct by order 0.. 2 [1, 10, 11]
+at t=1 min gap 4 B 0.0148976685240386 between 4 and 3
+graphs with smallest gap (8, 4, 2, 1) (0, 12, 10, 6)
+distinct for decimal places 1..18 [9, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11]
+graph count, Burnside checked 5 34
+n 5 A classes 34 distinct by order 0.. 3 [1, 26, 31, 34]
+at t=1 min gap 5 A 0.000560401770632422 between 23 and 21
+graphs with smallest gap (24, 20, 10, 5, 3) (16, 24, 24, 22, 15)
+distinct for decimal places 1..18 [9, 28, 33, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34]
+n 5 B classes 34 distinct by order 0.. 3 [1, 26, 31, 34]
+at t=1 min gap 5 B 0.00021888855227117 between 27 and 24
+graphs with smallest gap (24, 24, 24, 7, 7) (24, 20, 10, 21, 11)
+distinct for decimal places 1..18 [10, 31, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34]
+graph count, Burnside checked 6 156
+n 6 A classes 156 distinct by order 0.. 6 [1, 70, 102, 142, 142, 152, 156]
+at t=1 min gap 6 A 1.42493183263666e-06 between 147 and 139
+graphs with smallest gap (56, 56, 56, 7, 39, 23) (56, 52, 42, 21, 43, 23)
+distinct for decimal places 1..18 [10, 67, 121, 144, 150, 156, 156, 156, 156, 156, 156, 156, 156, 156, 156, 156, 156, 156]
+n 6 B classes 156 distinct by order 0.. 6 [1, 70, 102, 142, 142, 152, 156]
+at t=1 min gap 6 B 3.26742062866174e-08 between 138 and 146
+graphs with smallest gap (56, 52, 42, 21, 11, 7) (56, 56, 56, 7, 7, 7)
+distinct for decimal places 1..18 [11, 79, 110, 138, 142, 149, 154, 156, 156, 156, 156, 156, 156, 156, 156, 156, 156, 156]
+graph count, Burnside checked 7 1044
+n 7 A classes 1044 distinct by order 0.. 6 [1, 190, 342, 754, 768, 948, 1044]
+at t=1 min gap 7 A 5.33610435040822e-08 between 618 and 673
+graphs with smallest gap (72, 68, 50, 49, 108, 92, 51) (96, 12, 82, 50, 108, 89, 53)
+distinct for decimal places 1..18 [10, 94, 401, 739, 871, 1021, 1043, 1044, 1044, 1044, 1044, 1044, 1044, 1044, 1044, 1044, 1044, 1044]
+n 7 B classes 1044 distinct by order 0.. 6 [1, 190, 342, 754, 768, 948, 1044]
+at t=1 min gap 7 B 7.64077844969425e-10 between 1017 and 1025
+graphs with smallest gap (120, 116, 106, 85, 43, 23, 15) (120, 116, 114, 113, 15, 15, 15)
+distinct for decimal places 1..18 [11, 100, 343, 574, 757, 826, 921, 1004, 1044, 1044, 1044, 1044, 1044, 1044, 1044, 1044, 1044, 1044]
+graph count, Burnside checked 8 12346
+n 8 A classes 12346 distinct by order 0.. 8 [1, 528, 1213, 5234, 5590, 9723, 11912, 12284, 12346]
+at t=1 min gap 8 A 1.02171257310749e-10 between 12320 and 12306
+graphs with smallest gap (248, 244, 242, 241, 143, 79, 175, 95) (248, 244, 234, 213, 171, 87, 175, 95)
+distinct for decimal places 1..18 [11, 98, 835, 3672, 6608, 10018, 11944, 12261, 12329, 12346, 12346, 12346, 12346, 12346, 12346, 12346, 12346, 12346]
+first difference, rings case 1 order 8 806791457/32556880793115
+first difference, rings case 2 order 6 -571787/2734263945
+t 1/4 C8 C4+C4 C3+C5 and delta(44-8) 0.775193190587199 0.775193190706779 0.775193170445613 1.19580593756e-10 width < 2e-20
+t 1/2 C8 C4+C4 C3+C5 and delta(44-8) 0.566713703653936 0.566713713436704 0.566713198356653 9.78276819987e-09 width < 2e-20
+t 1 C8 C4+C4 C3+C5 and delta(44-8) 0.264299415789995 0.264299679973244 0.264294490989773 2.64183248923e-07 width < 2e-20
+t 2 C8 C4+C4 C3+C5 and delta(44-8) 0.0414632088928197 0.0414640702705734 0.041455741655167 8.61377753705e-07 width < 2e-20
+n 8 B classes 12346 distinct by order 0.. 8 [1, 528, 1213, 5234, 5590, 9723, 11912, 12284, 12346]
+at t=1 min gap 8 B 1.87343795160649e-14 between 12305 and 12319
+graphs with smallest gap (248, 244, 234, 213, 171, 87, 47, 31) (248, 244, 242, 241, 143, 79, 47, 31)
+distinct for decimal places 1..18 [11, 100, 716, 1955, 4373, 5901, 7648, 9796, 11527, 12136, 12264, 12324, 12341, 12346, 12346, 12346, 12346, 12346]
+first difference, rings case 1 order 8 248897/32556880793115
+first difference, rings case 2 order 6 -1331/2734263945
+t 1/4 C8 C4+C4 C3+C5 and delta(44-8) 0.79937363442098 0.799373634421027 0.799373634364177 4.71765217021e-14 width < 2e-20
+t 1/2 C8 C4+C4 C3+C5 and delta(44-8) 0.63749378497596 0.637493784980825 0.637493783243904 4.86504702307e-12 width < 2e-20
+t 1 C8 C4+C4 C3+C5 and delta(44-8) 0.404798576000731 0.404798576196914 0.404798551368655 1.96183450493e-10 width < 2e-20
+t 2 C8 C4+C4 C3+C5 and delta(44-8) 0.166710523219426 0.166710524013698 0.166710466508283 7.94271740707e-10 width < 2e-20
