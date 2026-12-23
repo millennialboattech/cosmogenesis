@@ -1,0 +1,24 @@
+104 H+, H-: +-+++---- +---+---- votes 0 0
+104 last teacher 1 0 0.00000000%
+104 last teacher 2 0 0.00000000%
+104 last teacher 3 16879/17496 96.47347965%
+104 last teacher 4 16879/17496 96.47347965%
+104 last teacher 5 0 0.00000000%
+104 last teacher 6 0 0.00000000%
+104 last teacher 7 0 0.00000000%
+104 last teacher 8 0 0.00000000%
+104 last teacher 9 0 0.00000000%
+104 uniform teacher 16879/78732 21.43855103%
+Conditional on equal first votes under two opposed initial habits:
+Denominator 355392 out of 10077696
+Nonidentical configurations 1843/1851 99.56780119%
+An early board differs 5497/14808 37.12182604%
+Resplit, fixed teacher 1 through 8 92783863/259080768 35.81271729%
+Resplit, uniform teacher 92783863/291465864 31.83352648%
+Resplit, fixed order 8-1 0 0.00000000%
+104 same plan 8-1 0 0.00000000%
+Resplit, fixed order 2-2-1-2-2 165262199/921176064 17.94034881%
+104 same plan 2-2-1-2-2 0 0.00000000%
+Resplit, fixed order 1-1-1-1-1-1-1-1-1 14683233901/74615261184 19.67859345%
+104 same plan 1-1-1-1-1-1-1-1-1 21721/839808 2.58642452%
+Unconditional: H split, Y1 same, Y2 split with uniform teacher 92783863/8264970432 1.12261579%

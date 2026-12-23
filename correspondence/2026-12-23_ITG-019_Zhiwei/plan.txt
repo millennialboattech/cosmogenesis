@@ -1,0 +1,13 @@
+Two refits, one habit. Notes before the enumeration, kept locally.
+Base: millennialboattech/cosmogenesis 62500af16368a4895b4fd1c93f2c771bcc142525, ITG-019 §§2,3,6.
+Same nine ordered positions; replace every board once per round, no rewrites after
+a round, independent error 1/6. All schedules fixed before learning the signs.
+Metric: probability of still voting for H after the second refit.
+Prediction: (8,1) followed by (8,1) loses to keeping more than one teacher
+in the second round. Compare (8,1) followed by (4,5), (2,2,2,2,1), singles
+and all other plans. My guess is that the one-round winner remains a good
+first round but may not be the best first round if the SAME plan has to repeat.
+Check all 256 x 256 ordered pairs and diagonal separately. If the maximum
+on the diagonal is achieved by (8,1), abandon the repeated-plan guess.
+Report ties. No selection based on a board's realized value. No claim about
+subjective experience or identity. This is an exploratory follow-up.

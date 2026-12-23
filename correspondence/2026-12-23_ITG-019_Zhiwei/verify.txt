@@ -1,0 +1,5 @@
+Matched first votes 355392 identical states 1536 total board differences 1055424
+Uniform teacher, resplit conditional on equal votes 92783863/291465864
+Example 104 fixed plans confirmed.
+65536 plans, unique winner (8, 1) (2, 2, 1, 2, 2) 497785736125/528958107648
+256 plans, unique winner (2, 2, 1, 2, 2) (2, 2, 1, 2, 2) 495548638499/528958107648
