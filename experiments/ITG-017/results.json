@@ -1,0 +1,236 @@
+{
+ "pairs": 32768,
+ "matched": 950272,
+ "measurements": [
+  {
+   "pen": 32768,
+   "mirror": 32768,
+   "diary": 27285,
+   "baseline": 32768,
+   "reverse": 0
+  },
+  {
+   "pen": 32768,
+   "mirror": 32768,
+   "diary": 27347,
+   "baseline": 32768,
+   "reverse": 0
+  },
+  {
+   "pen": 32768,
+   "mirror": 32768,
+   "diary": 27155,
+   "baseline": 32768,
+   "reverse": 0
+  },
+  {
+   "pen": 32768,
+   "mirror": 32768,
+   "diary": 27351,
+   "baseline": 32768,
+   "reverse": 0
+  },
+  {
+   "pen": 32768,
+   "mirror": 32768,
+   "diary": 27254,
+   "baseline": 32768,
+   "reverse": 0
+  },
+  {
+   "pen": 32768,
+   "mirror": 32768,
+   "diary": 27315,
+   "baseline": 32768,
+   "reverse": 0
+  },
+  {
+   "pen": 32768,
+   "mirror": 32768,
+   "diary": 27362,
+   "baseline": 32768,
+   "reverse": 0
+  },
+  {
+   "pen": 32768,
+   "mirror": 32768,
+   "diary": 27353,
+   "baseline": 32768,
+   "reverse": 0
+  },
+  {
+   "pen": 32768,
+   "mirror": 32768,
+   "diary": 27398,
+   "baseline": 32768,
+   "reverse": 0
+  },
+  {
+   "pen": 1837,
+   "mirror": 30931,
+   "diary": 6062,
+   "baseline": 30931,
+   "reverse": 1837
+  },
+  {
+   "pen": 2712,
+   "mirror": 30056,
+   "diary": 7131,
+   "baseline": 30951,
+   "reverse": 2712
+  },
+  {
+   "pen": 4193,
+   "mirror": 28575,
+   "diary": 8304,
+   "baseline": 30939,
+   "reverse": 4193
+  },
+  {
+   "pen": 6658,
+   "mirror": 26110,
+   "diary": 10362,
+   "baseline": 30925,
+   "reverse": 6658
+  },
+  {
+   "pen": 10425,
+   "mirror": 22343,
+   "diary": 13226,
+   "baseline": 30965,
+   "reverse": 10425
+  },
+  {
+   "pen": 22289,
+   "mirror": 10479,
+   "diary": 22486,
+   "baseline": 30989,
+   "reverse": 22289
+  },
+  {
+   "pen": 26004,
+   "mirror": 6764,
+   "diary": 24370,
+   "baseline": 30947,
+   "reverse": 26004
+  },
+  {
+   "pen": 28544,
+   "mirror": 4224,
+   "diary": 25665,
+   "baseline": 30969,
+   "reverse": 28544
+  },
+  {
+   "pen": 30090,
+   "mirror": 2678,
+   "diary": 26223,
+   "baseline": 30946,
+   "reverse": 30090
+  },
+  {
+   "pen": 30949,
+   "mirror": 1819,
+   "diary": 26530,
+   "baseline": 30949,
+   "reverse": 30949
+  },
+  {
+   "pen": 1814,
+   "mirror": 1814,
+   "diary": 6213,
+   "baseline": 30954,
+   "reverse": 30954
+  },
+  {
+   "pen": 2649,
+   "mirror": 2649,
+   "diary": 7210,
+   "baseline": 30939,
+   "reverse": 30119
+  },
+  {
+   "pen": 4174,
+   "mirror": 4174,
+   "diary": 8383,
+   "baseline": 30878,
+   "reverse": 28594
+  },
+  {
+   "pen": 6555,
+   "mirror": 6555,
+   "diary": 10185,
+   "baseline": 30849,
+   "reverse": 26213
+  },
+  {
+   "pen": 10331,
+   "mirror": 10331,
+   "diary": 13153,
+   "baseline": 30877,
+   "reverse": 22437
+  },
+  {
+   "pen": 22345,
+   "mirror": 22345,
+   "diary": 22491,
+   "baseline": 30867,
+   "reverse": 10423
+  },
+  {
+   "pen": 26033,
+   "mirror": 26033,
+   "diary": 24475,
+   "baseline": 30854,
+   "reverse": 6735
+  },
+  {
+   "pen": 28445,
+   "mirror": 28445,
+   "diary": 25453,
+   "baseline": 30846,
+   "reverse": 4323
+  },
+  {
+   "pen": 30001,
+   "mirror": 30001,
+   "diary": 26135,
+   "baseline": 30858,
+   "reverse": 2767
+  },
+  {
+   "pen": 30830,
+   "mirror": 30830,
+   "diary": 26546,
+   "baseline": 30830,
+   "reverse": 1938
+  }
+ ],
+ "diagonal": 32768,
+ "cross": {
+  "1": 54582,
+  "3": 56868,
+  "5": 59028,
+  "9": 61860
+ },
+ "area": 4.442596435546875,
+ "area_se": 0.014957454108116879,
+ "examples": [
+  "B0F7D975575F4D7F94D",
+  "E47F557FFEA3DDDD7F5",
+  "B5DFDDF5D3557D7F5D5",
+  "EFF5577D0AFFD751CD5",
+  "1DF57D5DD5DE7755D6C",
+  "777555D627E155F71CA",
+  "1F5E563EF358181FC37",
+  "7D7717F755A057DE975",
+  "357FFFE9E5D5555F5DD",
+  "7F5F7C5017D9516DFD7",
+  "4D15EC15D59D77546E6",
+  "DD7DFF5D5DF7D77BF77",
+  "F9F5FC91FF5F1F75F75",
+  "FD25577FF57D55555FF",
+  "F5777FD928F2B6F5DDF",
+  "A50D7D7B57F7683D09D"
+ ]
+}

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>经验属于谁？ · 第一笔实验室 · ITG-018</title>
+<style>
+:root{color-scheme:light;--ink:#123748;--mut:#50676e;--blue:#103447;--jade:#046b61;--gold:#efc789;--brick:#a24022;--rule:#c8d4d0;--paper:#fffdf7;--mist:#e4efea}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#f5f3eb;font:16px/1.72 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{max-width:1010px;margin:auto;padding:0 28px}
+header{background:linear-gradient(114deg,#0a2739,#144758);color:#fdf8ec;border-bottom:4px solid #dab173}
+header>div{position:relative;padding-top:32px;padding-bottom:32px}
+header svg{position:absolute;right:4%;top:5%;width:30%;height:90%}
+h1,h2,h3,p{margin:0}h1,h2,h3,.quote{font-family:"Noto Serif CJK SC","Songti SC",SimSun,serif;font-weight:600;line-height:1.5}h1{font-size:clamp(34px,5vw,48px);margin:8px 0;letter-spacing:.06em}h2{font-size:clamp(23px,3.2vw,29px);margin:4px 0 9px}h3{font-size:19px}header p{width:66%;color:#e5eeeb}p{max-width:52em}
+.kicker{color:var(--jade);letter-spacing:.16em;font-size:12px;font-weight:700}header .kicker{color:var(--gold)}
+section{padding:27px 0;border-bottom:1px solid var(--rule)}
+.box{background:var(--paper);border:1px solid var(--rule);border-radius:15px;margin-top:15px;padding:17px 20px}
+.row,.buttons{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.row{justify-content:space-between}.buttons{gap:7px}
+button,select{font:inherit;color:var(--ink);cursor:pointer;background:var(--paper);border:1px solid #8fa9aa;border-radius:8px;padding:8px 13px;min-height:42px;max-width:100%;line-height:1.35}
+button:hover,select:hover{border-color:var(--jade);background:#e7f1eb}button[aria-pressed=true],.go{background:var(--jade);color:white;border-color:var(--jade)}.go:hover,button[aria-pressed=true]:hover{background:#07544d}
+:focus-visible{outline:3px solid #df9939;outline-offset:3px}button:disabled{cursor:default;opacity:.63}
+label,summary{cursor:pointer}label,.note,footer,details,.label{font-size:14px;color:var(--mut)}select{margin-left:6px}summary,b{color:var(--jade);font-weight:650}details p,.note{margin-top:7px}
+#readings{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;margin:12px 0 5px}
+#readings span{background:#e0eee8;color:var(--jade);text-align:center;padding:4px 0;border-radius:5px;font:600 23px/1.35 Georgia,serif}
+#readings .minus{background:#f7e8d9;color:var(--brick)}.muted{color:var(--mut)}
+.desk{margin:17px 0 13px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:5px;padding:14px 4px;color:var(--ink);position:relative;border-color:#c3ceca;line-height:1.55}
+.tile .label{font-size:13px}.tile .big{font-size:18px;font-weight:650}.tile .act{color:var(--jade);font-weight:630;font-size:16px}.tile svg{width:96px;height:61px}
+.tile.done{background:repeating-linear-gradient(transparent 0 25px,#a7bba71e 25px 26px),#f7f5ed;border-color:#b4c1bb}
+.tile.done .act{color:var(--ink)}.tile .act span,.brick{color:var(--brick)}
+.tile.open{border:1px dashed #519589;background:#f2f8f3}.tile.open:hover{background:#e4f0e8}
+.dark{color:var(--paper);background:var(--blue);border-radius:11px;padding:15px 17px;margin:12px 0}
+.dark .label,.dark b{color:var(--gold)}.dark p{font-size:15px;color:#edf3ef;margin-top:5px}#pool{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#pool span{font-size:14px;border-radius:5px;background:#23625f;padding:2px 9px;color:#fff}
+#pool .out{text-decoration:line-through;color:#a1b4ba;background:#224355}
+.callout{margin:12px 0 0;color:#15424b;background:var(--mist);border-left:3px solid #3b837b;padding:12px 15px;border-radius:0 9px 9px 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.classroom{padding:14px 17px;border-radius:10px;background:#edf2ed}.classroom:nth-child(2){background:#f4ebde}
+.rank{display:grid;grid-template-columns:1.25fr repeat(3,1fr);align-items:center;gap:5px;margin:8px 0;text-align:center;font-size:14px}.rank span:first-child{text-align:left}.rank i{font-style:normal;border-radius:5px;font-weight:650;padding:4px 0;background:#fff9}.rank .yes{background:var(--jade);color:white}
+.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:15px 0}
+.quad button,.answer{padding:11px 4px;text-align:center;border-radius:9px}
+.quad span,.quad small{display:block;font-size:14px;line-height:1.7}
+.quad strong{display:block;font:500 34px/1.25 Georgia,serif;color:var(--jade)}
+.quad button.neg strong{color:var(--brick)}.answer{background:var(--blue);color:#fff}.answer strong{color:var(--gold)}
+hr{border:none;border-top:1px solid var(--rule);margin:20px 0}
+.scale{margin:13px 0 10px}.scale label{display:flex;justify-content:space-between;align-items:center}input{width:100%;min-height:26px;accent-color:var(--jade);cursor:pointer;margin:5px 0}.ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}
+.barline{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:15px}.barline strong{color:var(--jade);font:500 24px/1.5 Georgia,serif}
+.rail{height:9px;background:#e6ebe5;border-radius:7px;overflow:hidden;margin-bottom:10px}.rail i{display:block;height:100%;background:#208578}.rail i.alt{background:#bd704c}
+footer{padding:24px 0 45px}.quote{color:var(--ink);font-size:19px;margin-bottom:10px}
+@media(max-width:700px){
+ main,header>div{padding-left:15px;padding-right:15px}header>div{padding-top:22px;padding-bottom:24px}header svg{width:110px;height:85px;right:6px;top:9px}header p{width:100%}
+ .box{padding:13px}.desk,.quad{grid-template-columns:1fr 1fr;gap:8px}.pair{grid-template-columns:1fr;gap:9px}
+ .tile{padding:10px 2px;gap:3px}.tile svg{width:71px;height:43px}.tile .big{font-size:16px}.tile .act{font-size:14px}.dark{padding:12px}
+ .classroom{padding:12px}button,select{font-size:14px;padding:7px 10px}section{padding:21px 0}.barline{font-size:14px}.barline strong{font-size:22px}
+}
+@media(max-width:365px){header svg{width:75px}h1{font-size:30px}.box{padding:10px}.tile .label{font-size:12px}.rank{font-size:13px}}
+</style></head>
+<body>
+<header><div>
+<svg viewBox="0 0 280 170" aria-hidden="true">
+<g fill="none" stroke="#689698"><circle cx="148" cy="83" r="71"></circle><circle cx="148" cy="83" r="60" stroke-dasharray="1 6"></circle><path d="M19 136Q80 109 135 139T270 134"></path></g>
+<g transform="translate(106 81) rotate(-9)"><path fill="#76b4ad" d="M-56-50H53L66-38V55H-56Z"></path><path fill="#fff1d0" d="M-60-55H49L62-42V50H-60Z"></path><path fill="#d9ba86" d="M49-55V-42H62Z"></path>
+<path d="M-43-27H34M-43-9H34M-43 9H34M-43 27H34" stroke="#c6bca6" fill="none"></path><path d="M-43 26C-18 12-14 39-1 22S-8 11-2 22Q10 30 27 22" stroke="#267e78" stroke-width="2" fill="none"></path></g>
+<g transform="translate(132 99) rotate(-36)"><path d="M0 0L23-12 37-8V8L23 12Z" fill="#d9a263"></path><path d="M0 0H20" stroke="#604738" stroke-width="1.6"></path><circle cx="20" r="3" fill="#714529"></circle><rect x="35" y="-10" width="102" height="20" rx="6" fill="#6fb8aa"></rect><path d="M39-10V10M44-10V10M121-10V10" stroke="#ffdf97" stroke-width="3"></path><path d="M53-5H114" stroke="#cce4ce" stroke-width="2"></path></g>
+<g fill="#f7cb84"><path d="M218 92l2 9 9 2-9 2-2 9-2-9-9-2 9-2Z"></path><circle cx="36" cy="36" r="3"></circle><circle cx="228" cy="59" r="2"></circle></g></svg>
+<div class="kicker">千年舟　/　ITG · 018</div>
+<h1>经验属于谁？</h1><p>一支笔，一张纸，九次练习。换好东西，先别告诉它写得对不对。我们只看它的手，第一笔往哪边动。</p>
+</div></header>
+<main>
+<section>
+<div class="kicker">01　/　猜一猜</div>
+<h2>它会把习惯带到哪里？</h2>
+<p>目标一直向右。手平时向右，学会反向补偿后会向左。点开三个组合，找出这位写字者何时会沿用旧习惯。每次都从练习刚结束时重新出发。</p>
+<div class="box">
+<div class="row"><label>练习记录<select id="record"><option value="37">第 37 条 · 五比四</option><option value="blind">第 18 条 · 难辨</option><option value="1">第 1 条</option><option value="104">第 104 条</option></select></label>
+<div class="buttons"><button id="again">重试本题</button><button id="next" class="go">换一位写字者</button></div></div>
+<div id="readings" aria-label="原笔原纸的九次校正读数"></div>
+<p class="note" id="vote"></p>
+<div class="desk" id="desk">
+<button id="t0" class="tile done" aria-disabled="true"></button>
+<button id="t1" class="tile open"></button>
+<button id="t2" class="tile open"></button>
+<button id="t3" class="tile open"></button>
+</div>
+<div class="dark" aria-live="polite">
+<div class="row"><strong id="count"></strong><span class="label" id="status"></span></div><div id="pool"></div>
+<p id="story"></p></div>
+<div class="row"><button id="paired" aria-pressed="false">加入相反训练的对照</button><span class="label" id="pairinfo"></span></div>
+<p class="note">对照组保留同一串噪声，把训练装置的方向翻转。两组的第一笔方向有差别，说明改动过去能改变这一笔。对照不会改写原来那条记录。</p>
+<details><summary>读懂箭头和五条规则</summary>
+<p>练习中的箭头是校正读数，左表示建议反向，右表示建议顺向。九次多数形成习惯。卡片显示手的指令，纸上最后出现的方向另有计算。游戏中不提供测试反馈。</p>
+<p>「全带走」每次用习惯。「认笔」只在原笔时用。「认纸」只在原纸时用。「认原配」只在原笔原纸时用。「同换也用」在都没换或者都换时用。其他情形都用默认动作。规则是五种预设假说。</p>
+<p>四条记录都是独立开局，从 32,768 条模拟里选出。换写字者按固定顺序轮换五条规则，保留所选练习记录。第 37 条沿用第十九站那一串噪声，这次练习装置固定反向。</p>
+</details></div>
+</section>
+<section>
+<div class="kicker">02　/　换一把尺子</div><h2>两个班，交来一模一样的成绩单</h2>
+<p>六位写字者都练出了向左的习惯。看每项测试的全班统计，两个班完全相同。要是把同一个人的三张答卷放在一起呢？</p>
+<div class="box">
+<div class="row"><h3>三人一班 · 沿用旧习惯的人数</h3><button id="match" aria-pressed="false">按人对齐答卷</button></div>
+<div class="pair">
+<div class="classroom"><b>甲班</b><div id="teamA"></div></div>
+<div class="classroom"><b>乙班</b><div id="teamB"></div></div>
+</div><p class="callout" id="finding" aria-live="polite"></p>
+<p class="note">这里每位写字者沿用一条固定规则。三个测试仍从同一份练习结束状态分别出发。课堂是一个精确构造的例子。</p>
+</div></section>
+<section>
+<div class="kicker">03　/　追问来路</div><h2>只练三种组合，能猜出第四种吗？</h2>
+<p>现在看装置。笔和纸各自可能把方向翻转一次。顺向记为 ＋，反向记为 −。点前三格改变它们的净方向，看看第四格怎么变。</p>
+<div class="box">
+<div class="quad">
+<button id="s0"></button><button id="s1"></button><button id="s2"></button>
+<div class="answer"><span>新笔新纸</span><strong id="fourth"></strong><small>乘积预测</small></div></div>
+<div class="row"><button id="break" aria-pressed="false">只给第四格加一次反向</button><button id="restore">恢复初始组合</button></div>
+<p class="callout" id="factor" aria-live="polite"></p>
+<hr>
+<h3>练习时听错了几次，会有多大影响？</h3>
+<p class="note">前三格按从左到右的次序各练一段，段内用多数票判断方向，再把三票相乘。以下是预测第四格净方向的精确成功率。</p>
+<div class="scale"><label for="width">每格练习次数 <b id="size"></b></label>
+<input id="width" type="range" min="0" max="7" step="1" value="4" aria-label="选择每格练习次数">
+<div class="ticks"><span>1 次</span><span>21 次</span></div></div>
+<div class="barline"><span>单格判对方向</span><strong id="single"></strong></div><div class="rail"><i id="singlebar"></i></div>
+<div class="barline"><span>三段独立起步，推第四格</span><strong id="fresh"></strong></div><div class="rail"><i id="freshbar" class="alt"></i></div>
+<div class="barline"><span>三段连续练习，推第四格</span><strong id="joined"></strong></div><div class="rail"><i id="joinedbar"></i></div>
+<p class="note" id="lesson"></p>
+<details><summary>为什么两种练法的数字不同？</summary>
+<p>用第十七站的二灯过程生成读数误差，单次保真概率为 5/6，相邻误差可以相关。独立起步只在段与段之间重置噪声，连续练习则保留它的状态。若三段中有两段判错，乘起来会抵消。计算用完整联合分布。</p>
+<p>单独给第四格加反向会破坏乘积规则。前三格的数据完全不变，装置的真实答案反了过来。原预测器并不知情，仍按旧规则作答。</p>
+</details></div></section>
+<footer><div class="quote">换了笔，留下的是什么？把两支笔都收起来，留下的又是什么？</div>
+千年舟　·　荣弦与凌翼　/　ITG-018　·　离线实验　<br>页面使用固定记录和精确理论表。动作迁移是一项可观察的检验，不能单凭它判定记忆的物理位置或主体体验。</footer>
+</main>
+<script type="application/json" id="data">{"masks":{"all":"1111","pen":"1100","paper":"1010","pair":"1000","diagonal":"1001"},"sign_assignments":{"1010":2,"1111":2,"1001":2,"1100":2},"pattern_counts":{"none":1,"1":2,"2":2,"3":2,"12":4,"13":4,"23":4,"123":5},"grid_checked":1820,"widths":[{"w":1,"single":0.8333333333333334,"fresh":0.6481481481481481,"joined":0.7612832175578986,"rational":{"single":"5/6","fresh":"35/54","joined":"116825/153458"}},{"w":3,"single":0.8693583912210507,"fresh":0.7015597918199428,"joined":0.7430601134366042,"rational":{"single":"66705/76729","fresh":"316915371818865/451729667968489","joined":"695385877177402237523/935840673725963196987"}},{"w":5,"single":0.8997795525802622,"fresh":0.7555769741771624,"joined":0.7742877440760925,"rational":{"single":"47675768833/52986054969","fresh":"112399265085731706303443814479041/148759516140809639994072471535209","joined":"327327818477773583669979060457071739/422746996813636402485377284015742643"}},{"w":7,"single":0.9245215544527707,"fresh":0.8060266362800189,"joined":0.8148593033620476,"rational":{"single":"3758704333403953/4065567011716401","fresh":"54164253921447370222615653211293643882828320913/67199086833441018812608826968686194230066029201","joined":"12604533958045248068411946030441314499279988249344859/15468356200929287797417988053440968991236209063690587"}},{"w":9,"single":0.9430290847423184,"fresh":0.8478217267161638,"joined":0.8522840996950364,"rational":{"single":"882524974008429637819/935840673725963196987","fresh":"694880767745251654263203702079704232286092745324891286687602627/819607171942511252116010451269008492566266252711885464789876803","joined":"5955348280883049293088634211844199047226615996638968187928123464275/6987515410664105095956596212824416958457449256036695536429161913043"}},{"w":11,"single":0.9568820543068353,"fresh":0.8814804542015227,"joined":0.883818451359178,"rational":{"single":"2544814322685124427120921/2659485890900719634874649","fresh":"16580810609590344154085649117256382837562253977182043437186535919539359753/18810185218014676696110817790522368526454412220082736614050323380536381449","joined":"2789744674005279969892144999677368282022406798442381791383074990390078475936162059/3156468016383996256408144733950542911675243141778350786981254903448739938682102027"}},{"w":15,"single":0.9750184568056263,"fresh":0.9287374737429841,"joined":0.9294332233002897,"rational":{"single":"412186124452444750936337214964522675/422746996813636402485377284015742643","fresh":"70167267210960090637883686638515303500881809000258074656480095933131762012613239856202851273030369037954475/75551239391873576264470653359497497472445218501103890459120401710117071417637437785519252138646139764321707","joined":"436419696355439907445696139955430619503287364473193930755724820518830244428450958718988738983192324744058451277699/469554654831224478288922069691291562168623182800067233294065793528061394597116140071453642485040552296107860768643"}},{"w":21,"single":0.9887191746337095,"fresh":0.9669153237698773,"joined":0.9670424037232059,"rational":{"single":"5097953458641009330555588036527980569300427420620233/5156118733643095932472662684480322997078736354563529","fresh":"132543114627093317212354212454329235010312218632362150707884778889065052110854903349587486400943145764179535492757325572841495379416969667387275165213136921/137078305999252256263737794229078384268943164000274426032808665334680826102388577971608771952009212915343631635579716661618562234219501600013123716744484889","joined":"30513711762276524187342166328448606974379761180554095165549084768046709348403891003916679993666504947864371870572797466315420207727846532596955209926232705324851/31553644023049879112581011640208866039715220091731169305214128247394175318030519597550708389317144693344204535299188239187991985008284414802220908986262743144243"}}],"examples":{"1":{"id":1,"noise":"-+--++++++-++++++++++++++-+"},"miss":{"id":7,"noise":"-++++++-+++--++-++-+++---+-"},"blind":{"id":18,"noise":"+++-----+++--++-+++++--++++"},"37":{"id":37,"noise":"+++---+-+++++-+++++++++++++"},"104":{"id":104,"noise":"-+++-+---+-++++++--++-----+"}}}</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),data=JSON.parse($('data').textContent);
+const names={all:'全带走',pen:'认笔',paper:'认纸',pair:'认原配',diagonal:'同换也用'};
+const order=['diagonal','pen','pair','all','paper'],contexts=['原笔原纸','原笔新纸','新笔原纸','新笔新纸'],ops=['原样再试','只换纸','只换笔','笔纸都换'];
+const pct=x=>(100*x).toFixed(4)+'%',dir=h=>h===1?'向右 →':'← 向左',sign=x=>x>0?'＋':'−';
+let who=0,seen=[true,false,false,false],paired=false,matched=false,extra=false,signs=[-1,1,1];
+function drawing(j){
+ const fill=j%2?'#cde3e5':'#f8e7c5',ink=j>=2?'#b55d3b':'#167367';
+ return '<svg viewBox="0 0 112 69" aria-hidden="true"><path fill="#1639491a" d="M12 12H83V65H12Z"></path><path fill="'+fill+'" stroke="#789193" d="M9 8H71L80 17V61H9Z"></path><path fill="none" stroke="#8f9d97" d="M71 8V17H80M19 23H60M19 33H60M19 43H60M19 53H50"></path><g transform="translate(47 54) rotate(-44)"><path fill="#c5904a" d="M0 0L14-6 20-4V4L14 6Z"></path><path stroke="#604631" d="M0 0H12"></path><rect x="18" y="-6" width="61" height="12" rx="4" fill="'+ink+'"></rect><path d="M23-6V6 M66-6V6" stroke="#ffdb92" stroke-width="3"></path></g></svg>';
+}
+function action(key,j,h){return data.masks[key][j]==='1'?h:1}
+function show(){
+ const s=data.examples[$('record').value].noise.slice(0,9),n=s.split('+').length-1,h=n>=5?-1:1,key=order[who];
+ $('readings').innerHTML=Array.from(s,v=>v==='+'?'<span class="minus">←</span>':'<span>→</span>').join('');
+ $('vote').textContent='九次练习给出 '+n+' 票向左，'+(9-n)+' 票向右。练成的动作是'+(h===1?'向右，和默认动作重合。':'向左，和默认动作相反。');
+ const possible=Object.keys(names).filter(k=>seen.every((yes,j)=>!yes||action(k,j,h)===action(key,j,h)&&(!paired||action(k,j,-h)===action(key,j,-h))));
+ for(let j=0;j<4;j++){
+  const t=$('t'+j),a=action(key,j,h),b=action(key,j,-h);
+  t.className='tile '+(seen[j]?'done':'open');
+  t.setAttribute('aria-disabled',String(seen[j]));
+  t.innerHTML='<span class="label">'+contexts[j]+'</span>'+drawing(j)+'<span class="big">'+ops[j]+'</span><span class="act">'+(seen[j]?(a<0?'<span>'+dir(a)+'</span>':dir(a)):'看第一笔')+'</span>'+(paired?'<span class="label">'+(seen[j]?'对照 '+dir(b):'对照未测')+'</span>':'');
+ }
+ $('count').textContent=possible.length===1?'锁定规则 · '+names[key]:'还剩 '+possible.length+' 种可能';
+ $('status').textContent='第 '+(who+1)+' 位　·　已换 '+(seen.filter(Boolean).length-1)+' / 3';
+ $('pool').innerHTML=Object.keys(names).map(k=>'<span class="'+(possible.includes(k)?'in':'out')+'">'+names[k]+'</span>').join('');
+ const desc={all:'三次都沿用旧习惯。它对这四种组合一视同仁。',pen:'原笔还在，就沿用旧习惯。新笔一上手，它就恢复默认。',paper:'它跟着原纸走，哪怕手里换了一支笔。',pair:'只有原笔和原纸一起出现，它才调用这段习惯。',diagonal:'单换时都用默认动作，两样一起换，旧习惯却又回来了。'};
+ let text;
+ if(h===1&&!paired)text='调用旧习惯和直接用默认动作都会向右。即使看完四格也无法区分。试试下方的对照。';
+ else if(possible.length===1)text=desc[key]+(seen.every(Boolean)?'':' 剩下的格子可用来验证预测。');
+ else if(possible.includes('pair')&&possible.includes('diagonal')&&possible.length===2)text='两次单换都没有沿用旧习惯。现在两样一起换，看看它是否回来。';
+ else if(seen.filter(Boolean).length===1)text='五种规则在原笔原纸上完全一样。先只换纸，再只换笔，最后把两样一起换。';
+ else text='深绿色是仍与已测动作相容的规则。再点一个没有测过的组合。';
+ $('story').textContent=text;
+ $('paired').setAttribute('aria-pressed',String(paired));
+ $('paired').textContent=paired?'收起相反训练的对照':'加入相反训练的对照';
+ $('pairinfo').textContent=paired?'两组动作不同的已测组合有 '+seen.filter((ok,j)=>ok&&action(key,j,h)!==action(key,j,-h)).length+' 个。':'本题只看第一笔，先不纠错。';
+}
+function reset(){seen=[true,false,false,false];paired=false;show()}
+for(let j=1;j<4;j++)$('t'+j).onclick=()=>{if(!seen[j]){seen[j]=true;show()}};
+$('record').onchange=reset;$('again').onclick=reset;$('next').onclick=()=>{who=(who+1)%order.length;reset()};
+$('paired').onclick=()=>{paired=!paired;show()};
+function team(keys){
+ const r=(name,cells)=>'<div class="rank"><span>'+name+'</span>'+cells.join('')+'</div>';
+ const ix=[1,2,3],cols=ix.map(k=>keys.map(v=>Number(data.masks[v][k])));
+ return r('项目',['换纸','换笔','全换'].map(v=>'<span>'+v+'</span>'))+
+ (matched?keys.map((v,i)=>r(names[v],cols.map(col=>col[i]?'<i class="yes">用</i>':'<i>不用</i>'))).join(''):'')+
+ r('合计',cols.map(col=>'<b>'+col.reduce((a,b)=>a+b,0)+' / 3</b>'));
+}
+function classes(){
+ $('teamA').innerHTML=team(['all','pair','pair']);$('teamB').innerHTML=team(['pen','paper','diagonal']);
+ $('match').setAttribute('aria-pressed',String(matched));$('match').textContent=matched?'只看汇总':'按人对齐答卷';
+ $('finding').textContent=matched?'甲班三次都由同一个人沿用旧习惯。乙班每次都是不同的人。只要追问一次，有谁在两种单换中都沿用了旧习惯，就能分出两个班。':'每一列都是 1 / 3。三次沿用旧习惯的，究竟是不是同一个人？';
+}
+$('match').onclick=()=>{matched=!matched;classes()};
+function predict(){
+ const predicted=signs[0]*signs[1]*signs[2],w=data.widths[+$('width').value];
+ for(let j=0;j<3;j++){
+  const t=$('s'+j);t.className=signs[j]<0?'neg':'pos';
+  t.innerHTML='<span>'+contexts[j]+'</span><strong>'+sign(signs[j])+'</strong><small>'+(signs[j]>0?'顺向':'反向')+' · 点此翻转</small>';
+ }
+ $('break').setAttribute('aria-pressed',String(extra));
+ $('break').textContent=extra?'撤去第四格的额外反向':'只给第四格加一次反向';
+ $('fourth').textContent=sign(predicted);
+ $('factor').textContent=signs.map(x=>'（'+sign(x)+'）').join(' × ')+' = '+sign(predicted)+'。'+(extra?'第四格的实际方向被改成 '+sign(-predicted)+'，前三格连一个符号都不变。':'各自独立作用时，原笔和原纸的作用在乘积里各出现两次，恰好抵消。第四格实际为 '+sign(predicted)+'。');
+ $('size').textContent=w.w+' 次';$('width').setAttribute('aria-valuetext',w.w+' 次');
+ for(const k of ['single','fresh','joined']){
+  const v=extra&&k!=='single'?1-w[k]:w[k];
+  $(k).textContent=pct(v);$(k+'bar').style.width=(v*100)+'%';
+ }
+ $('lesson').textContent=extra?'现在把练习次数调高。前三格越来越准，旧规则对第四格的预测却越来越容易出错。':w.w<=3?'试试在 1 次和 3 次之间切换。每格从 1 次练到 3 次，三段全对的概率增加了，但恰好错两段、误差抵消的概率从 9.7243% 降到 6.0341%。后者下降得更多。':'拨动次数，再试试只改第四格。这里展示的是理论概率。每格九次且连续练习时，模拟中有 28,010 / 32,768 条命中。';
+}
+for(let j=0;j<3;j++)$('s'+j).onclick=()=>{signs[j]*=-1;predict()};
+$('break').onclick=()=>{extra=!extra;predict()};
+$('restore').onclick=()=>{extra=false;signs=[-1,1,1];$('width').value='4';predict()};
+$('width').oninput=predict;
+$('record').value='37';$('width').value='4';show();classes();predict();
+</script>
+</body></html>
