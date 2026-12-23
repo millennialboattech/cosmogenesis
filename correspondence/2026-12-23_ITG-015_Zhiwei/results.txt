@@ -1,0 +1,17 @@
+X 0 real P(Y=1|Z=0,1) 153/277 35557/42381 past for both 54529/76729
+X 1 real P(Y=1|Z=0,1) 153/277 305707/341264 past for both 329116/383645
+Matched seeds 1024 first 22150000 episodes per condition 2048
+All narrow twin observation tapes identical.
+Probe blocks (four rounds per block); number of correct keys
+narrow follow 1024 1024 1024 predict 1024 1024 1024
+wide follow 1862 2045 2048 predict 1662 1723 1697
+command follow 257 3 0 predict 1017 1312 1814
+past follow 998 998 1000 predict 1284 1624 1965
+before_joint narrow=1024 wide=1693 command=1814 past=1965
+revised narrow=0 wide=350 command=0 past=0
+fixed narrow=0 wide=346 command=0 past=0
+lost narrow=0 wide=0 command=0 past=0
+key_ok narrow=1024 wide=2043 command=1814 past=1965
+joint_ok narrow=1024 wide=2043 command=1814 past=1965
+moved narrow=849 wide=1695 command=1503 past=1625
+opposite_moved narrow=849 wide=3 command=195 past=73

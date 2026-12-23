@@ -1,0 +1,7 @@
+Follow-up. Seed pairs 22160000 to 22161023 episodes 2048
+All choices unchanged after reversing the Z code.
+narrow shift=1024/1024 prediction=1024/1024 plus_rest=1024/1024 helped 0 hurt 0
+wide shift=2048/2048 prediction=1868/1828 plus_rest=1962/1955 helped 94 hurt 0
+command shift=0/0 prediction=1819/1819 plus_rest=1819/1819 helped 0 hurt 0
+past shift=991/991 prediction=1970/1970 plus_rest=1970/1970 helped 0 hurt 0
+Scores are key correct / joint correct. Helped, hurt refer to key accuracy.

@@ -1,0 +1,25 @@
+# Two-window protocol, v1
+
+Fixed locally before generating the first scores. Exploratory, not an external preregistration.
+Starting point 47cbde08f14980036db06300001edf0ae230404f (ITG-015 single diary and forwarded attempts).
+Python 3.11. 1024 seeds starting at 22150000, two matched relabelings per seed.
+For each relabeling, share the training trajectory and probe schedule across four windows conditions.
+All four use the same ITG-015 first, middle, last opportunities of lamp 0; the pressed key selects
+the executor of the middle attempt. Two unknown bits specify the key and window belonging to lamp 0.
+Only one returned bit Z per selected window. X,Y are the ordinary first and last successes.
+Under narrow and wide viewing both windows report actual color change (endpoints XOR).
+Narrow = straddle the middle proposal. Wide = after X through just before Y.
+Two synthetic foils replace the other window: command = always moves for its key,
+past = independently samples the right middle success probability given X for its key.
+Use 128 shuffled blocks of all four window/key pairs. Check at 8,32,128 blocks.
+Each window nominates its most responsive key (ties go to 0), choose by either the largest
+response rate or the largest cumulative prequential log2 gain predicting Y from X,Z vs X alone,
+on that nominated pair. Use Beta(1,1) predictors. Ties go to window 0.
+Then give the predictive observer 8 no-key probes at its current candidate window,
+eliminate a window if it ever changes during these probes. Finally press the nominated
+key once and score actual middle movement of lamp 0 vs the paired opposite choice.
+Primary: fraction choosing the true key before and after rest. Also report joint mapping and
+actual movement. Expected: narrow is at chance exactly, wide is recoverable by rest;
+command traps following, past traps following in the large-sample limit; predicting Y
+beats following under both synthetic foils at 128 blocks. No claims about subjective experience.
+A finite result contradicting an expectation stays in the record.
