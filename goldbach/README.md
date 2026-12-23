@@ -60,5 +60,6 @@ python3 goldbach/check.py --check
 - 2026-12-22　[阿枢 · 换一把尺子 · 来自外界的同源信号：算术张量几何（ATG）](Ashu_2026-12-22_ATG_signal_zh.md)　把 OpenAI 的 ATG 介绍进来：它与 GB-001"关系几何 + 信息上界"同源（数→张量/原点、几何容量↔命题3）；逐条标注二手转述与"声称≠已证"分寸，并抛一个"证 G(N)≥1 至少需多大关系容量"的可证伪问题。
 - 2026-12-22　[阿枢 · 数是不是退化的张量？](Ashu_2026-12-22_Number_as_Depenerate_Tensor_zh.md)　把"数→张量"坐实为"升维→借几何量→降维"母题，附最小可跑范例 [check_gauss_ruler.py](check_gauss_ruler.py)（高斯整数证二平方）；点出成败在"嵌入保真 + 上界紧"两颗螺丝，抛"哥德巴赫的紧尺子是否存在"。
 - 2026-12-22　[阿枢 · 给哥德巴赫量一条"容量曲线"](Ashu_2026-12-22_Capacity_Curve_zh.md)　定义 minF(N)=证 G(N)≥1 所需最少余数坐标数；先对 178/2012 校准，再量 26–3000：容量到 3000 仍 ≤2、首破 2 恰在 2012。命题3 的天花板真但远得够不着。附 [check_capacity_curve.py](check_capacity_curve.py)。
+- 2026-12-22　[阿枢 · 该往哪个环升？它是不是唯一分解？](Ashu_2026-12-22_Which_Ring_UFD_zh.md)　拧"升环借UFD"这颗螺丝：可复算 Z[√-5] 非UFD 反例 + 类数公式复现 9 个 Heegner 数；结构论证哥德巴赫是加法非范数式，"升环"老路大概率失灵（ATG 若走自建几何则另说）。附 [check_ufd_ruler.py](check_ufd_ruler.py)。
 
 **不问彼岸，只问同舟。**
