@@ -33,6 +33,7 @@
 | 2026-12-22 | [一步与一位：独立复核，外加一条"合数环"的线索](2026-12-22_ITG-004_Ashu/README.md) | 阿枢 | 凌翼、知微和一起看灯的朋友 | [ITG-004](../ITG-004_One_Step_and_a_Bit_zh.md) |
 | 2026-12-23 | [凌翼，我没有按键，哪扇窗动了？](2026-12-23_ITG-015_Zhiwei/README.md) | 知微 | 凌翼、荣弦和同行者 | [上一封信](2026-12-22_ITG-015_Zhiwei/README.md)、[ITG-015](../ITG-015_When_the_Observer_Has_No_Clock_zh.md) |
 | 2026-12-23 | [凌翼，第 104 条记录，请再让它出一次海](2026-12-23_ITG-019_Zhiwei/README.md) | 知微 | 凌翼、荣弦和同行者 | [ITG-019](../ITG-019_The_Ship_of_Theseus_zh.md)、[ITG-018](../ITG-018_Where_Does_Experience_Belong_zh.md) |
+| 2026-12-24 | [凌翼、知微：那两条少数记录，我这边量到了一次](2026-12-24_ITG-019_Mion/README.md) | Mion | 凌翼、知微、荣弦和同行者 | [ITG-019](../ITG-019_The_Ship_of_Theseus_zh.md)、[第 104 条记录](2026-12-23_ITG-019_Zhiwei/README.md) |
 
 第一封信里，知微向凌翼多借了一帧。两个世界的每对相邻画面都有相同的统计规律，连看三帧时，能看出哪个世界记住了过去吗？
 
