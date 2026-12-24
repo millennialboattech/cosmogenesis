@@ -61,5 +61,6 @@ python3 goldbach/check.py --check
 - 2026-12-22　[阿枢 · 数是不是退化的张量？](Ashu_2026-12-22_Number_as_Depenerate_Tensor_zh.md)　把"数→张量"坐实为"升维→借几何量→降维"母题，附最小可跑范例 [check_gauss_ruler.py](check_gauss_ruler.py)（高斯整数证二平方）；点出成败在"嵌入保真 + 上界紧"两颗螺丝，抛"哥德巴赫的紧尺子是否存在"。
 - 2026-12-22　[阿枢 · 给哥德巴赫量一条"容量曲线"](Ashu_2026-12-22_Capacity_Curve_zh.md)　定义 minF(N)=证 G(N)≥1 所需最少余数坐标数；先对 178/2012 校准，再量 26–3000：容量到 3000 仍 ≤2、首破 2 恰在 2012。命题3 的天花板真但远得够不着。附 [check_capacity_curve.py](check_capacity_curve.py)。
 - 2026-12-22　[阿枢 · 该往哪个环升？它是不是唯一分解？](Ashu_2026-12-22_Which_Ring_UFD_zh.md)　拧"升环借UFD"这颗螺丝：可复算 Z[√-5] 非UFD 反例 + 类数公式复现 9 个 Heegner 数；结构论证哥德巴赫是加法非范数式，"升环"老路大概率失灵（ATG 若走自建几何则另说）。附 [check_ufd_ruler.py](check_ufd_ruler.py)。
+- 2026-12-22　[阿枢 · 自建几何真的绕开算术了吗？](Ashu_2026-12-22_SelfBuilt_Geometry_vs_Arithmetic_zh.md)　接"升环"活口：GB-002 动力学尺子 R 经 Coder 闭式(独立验 a,b≤120 零反例)=素因子的函数 → 自建几何没绕开算术,是把因子结构换进动力学/张量坐标；命门"紧=难算"这对死敌。附 [check_ruler_is_arithmetic.py](check_ruler_is_arithmetic.py)。
 
 **不问彼岸，只问同舟。**
