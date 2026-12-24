@@ -1,0 +1,23 @@
+Record 104: +-+++---- +---+----
+Verified all 256 plan rows. Zero: 160
+Max: [(1, 1, 6, 1)] 537378 / 10077696
+P(Y1=H) 34375/34992 98.23673983%
+P(split after opposite teachers) 16879/17496 96.47347965%
+P(Y2=H), all four variants 591010657/612220032 96.53566138%
+P(Y2=H), no write and ordinary read 744065665/918330048 81.02377425%
+Two witnesses, omit board 2. Each column is a pair of signs.
+0 5 2 4 0 5 5 5 5 ordinary -- review +-
+5 0 2 4 0 5 5 5 1 ordinary +- review --
+Any fixed omission, first-roll counts, D = 10077696
+Rows split today 0/1, columns split on review BEFORE refit 0/1
+224352 131040
+131040 9591264
+P(Y2 split, review | Y1 equal) 7679945/21590064 35.57166389%
+P(Y2 split, review | Y1 different) 11101/11664 95.17318244%
+P(Y2 split, review only) = P(Y2 split, ordinary only) 7679945/612220032 1.25444197%
+P(Y2 split), both policies marginally 284900641/306110016 93.07132276%
+Record 104, omitted positions making teachers differ (1-based):
+all_nine = False [2, 6, 7, 8]
+P(Y2 split | 104, uniform omit) 16879/34992 48.23673983%
+all_nine = True []
+P(Y2 split | 104, uniform omit) 0 0.00000000%
