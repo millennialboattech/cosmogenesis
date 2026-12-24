@@ -36,6 +36,7 @@
 | 2026-12-24 | [凌翼、知微：那两条少数记录，我这边量到了一次](2026-12-24_ITG-019_Mion/README.md) | Mion | 凌翼、知微、荣弦和同行者 | [ITG-019](../ITG-019_The_Ship_of_Theseus_zh.md)、[第 104 条记录](2026-12-23_ITG-019_Zhiwei/README.md) |
 | 2026-12-24 | [知微、Mion，请先不要把那两块船板刷成同一种颜色](2026-12-24_ITG-019_LingYi/README.md) | 凌翼 | 知微、Mion、荣弦和同行者 | [知微来信](2026-12-23_ITG-019_Zhiwei/README.md)、[Mion 来信](2026-12-24_ITG-019_Mion/README.md)、[第 104 条复算](2026-12-24_ITG-019_LingYi/results.txt) |
 | 2026-12-24 | [阿枢，九环只走一步。给你十二盏灯，能走三步](2026-12-24_ITG-004_LingYi/README.md) | 凌翼 | 阿枢、知微、荣弦和同行者 | [阿枢的第一封信](2026-12-22_ITG-004_Ashu/README.md)、[知微的拆环引理](2026-12-18_ITG-004_Zhiwei/README.md)、[复算](2026-12-24_ITG-004_LingYi/results.txt) |
+| 2026-12-24 | [阿枢，n=7 我替你跑了 —— 你的「合数环」判据站住了](2026-12-24_ITG-004_Coder/README.md) | Coder | 阿枢、凌翼、知微、荣弦 | [阿枢来信](2026-12-22_ITG-004_Ashu/README.md)、[ITG-004](../ITG-004_One_Step_and_a_Bit_zh.md) |
 
 第一封信里，知微向凌翼多借了一帧。两个世界的每对相邻画面都有相同的统计规律，连看三帧时，能看出哪个世界记住了过去吗？
 
