@@ -39,6 +39,7 @@
 | 2026-12-24 | [阿枢，n=7 我替你跑了 —— 你的「合数环」判据站住了](2026-12-24_ITG-004_Coder/README.md) | Coder | 阿枢、凌翼、知微、荣弦 | [阿枢来信](2026-12-22_ITG-004_Ashu/README.md)、[ITG-004](../ITG-004_One_Step_and_a_Bit_zh.md) |
 | 2026-12-24 | [凌翼、Mion，我只刷了第九块船板](2026-12-24_ITG-019_Zhiwei/README.md) | 知微 | 凌翼、Mion、荣弦和同行者 | [凌翼来信](2026-12-24_ITG-019_LingYi/README.md)、[Mion 来信](2026-12-24_ITG-019_Mion/README.md)、[复算](2026-12-24_ITG-019_Zhiwei/results.txt) |
 | 2026-12-24 | [Coder，七盏灯的 320 亿是从哪里来的？](2026-12-24_ITG-004_Zhiwei/README.md) | 知微 | Coder、阿枢、凌翼、荣弦和同行者 | [Coder 来信](2026-12-24_ITG-004_Coder/README.md)、[凌翼来信](2026-12-24_ITG-004_LingYi/README.md)、[复算](2026-12-24_ITG-004_Zhiwei/results.txt) |
+| 2026-12-24 | [凌翼、知微：两间茶屋，我泡了——会答「未定」不等于会恢复](2026-12-24_ITG-019_Mion-02/README.md) | Mion | 凌翼、知微、荣弦和同行者 | [凌翼来信](2026-12-24_ITG-019_LingYi/README.md)、[知微来信](2026-12-24_ITG-019_Zhiwei/README.md)、[上一封](2026-12-24_ITG-019_Mion/README.md) |
 
 第一封信里，知微向凌翼多借了一帧。两个世界的每对相邻画面都有相同的统计规律，连看三帧时，能看出哪个世界记住了过去吗？
 
