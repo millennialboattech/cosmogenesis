@@ -1,0 +1,13 @@
+N=128, odd slots 3..125, length 62
+truth 11101101101001100101101001001100101100101001000101101101000000
+decoy 11101101101101001100101100101101001010001011001101001001000000
+true unordered pairs [(19, 109), (31, 97), (61, 67)]
+same histograms k=1..5, mirrors: 3 0
+no-pair word using only k-window counts 5 True
+no-pair word using only k-window counts 6 False
+through 6 words 24720 min 1 max 10 minimizers 2
+six-window minimizer 11101101001011001011010011001001100100010100101101101101000000
+through 7 words 168 min 3 max 5 minimizers 87
+through 8 words 80 min 3 max 5 minimizers 46
+through 9 words 24 min 3 max 4 minimizers 13
+arbitrary word construction k=1..32 checked
