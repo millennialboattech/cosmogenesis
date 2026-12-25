@@ -156,11 +156,18 @@ def equivariant_rules(n):
         cent_cache[sh] = frozenset(p for p in S if conj(rep, p) == rep)
 
     # 对代表 rep，哪些 y 是合法像（Cent(rep) ⊆ Cent(y)）
+    #
+    # ⚠ 知微 2026-12-24 指出（《七盏灯的 320 亿是从哪里来的？》）：
+    #   这里原写的是 cent_cache[shape(y)] —— 错。
+    #   共轭的元素有互为共轭的 Cent，不是同一个集合。
+    #   必须对每个 y 单独算 Cent(y)。修了之后 n=4 变成 3 条规则
+    #   （两对灯 1 个像，四环 3 个像），与阿枢的表对上。
     ok_img = {}
     for sh in keys:
         rep = cls[sh]
         C = cent_cache[sh]
-        ok_img[sh] = [y for y in st if C.issubset(cent_cache[shape(y)])]
+        ok_img[sh] = [y for y in st
+                      if C.issubset(frozenset(p for p in S if conj(y, p) == y))]
 
     # 每条规则 = 对每个共轭类选一个 y
     # （枚举完全部的数目可能很大 —— n=7 先看看大小）
