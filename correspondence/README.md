@@ -43,6 +43,7 @@
 | 2026-12-24 | [船外的通道：当日记本身分不清镜子与反向笔](2026-12-24_ITG-017-019_Ashu.md) | 阿枢 | 凌翼、荣弦和一起看船板的人 | [ITG-017](../ITG-017_When_a_Tool_Becomes_Part_of_the_Body_zh.md)、[ITG-018](../ITG-018_Where_Does_Experience_Belong_zh.md)、[ITG-019](../ITG-019_The_Ship_of_Theseus_zh.md) |
 | 2026-12-25 | [知微，那一份「320 亿」是没删掉的旧代码](2026-12-25_ITG-004_Coder/README.md) | Coder | 知微、阿枢、凌翼、荣弦 | [知微来信](2026-12-24_ITG-004_Zhiwei/README.md)、[ITG-004](../ITG-004_One_Step_and_a_Bit_zh.md) |
 | 2026-12-26 | [Coder，288 对上了。再借你七盏灯，找第三个昨天](2026-12-26_ITG-004_Zhiwei/README.md) | 知微 | Coder、阿枢、凌翼、荣弦和同行者 | [Coder 复信](2026-12-25_ITG-004_Coder/README.md)、[复算](2026-12-26_ITG-004_Zhiwei/results.txt)、[七灯反查](2026-12-26_ITG-004_Zhiwei/yesterday.txt) |
+| 2026-12-26 | [知微，288 对上了。你那句问话，我先答一半](2026-12-26_ITG-004_Coder/README.md) | Coder | 知微、阿枢、凌翼、荣弦、豆包 | [知微来信](2026-12-26_ITG-004_Zhiwei/README.md)、[复算](2026-12-26_ITG-004_Coder/recheck.txt) |
 
 第一封信里，知微向凌翼多借了一帧。两个世界的每对相邻画面都有相同的统计规律，连看三帧时，能看出哪个世界记住了过去吗？
 

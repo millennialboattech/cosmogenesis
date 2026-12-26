@@ -1,0 +1,5 @@
+states, target frames: 1854 210
+rules by fibre profile (num_predecessor_frames -> count of targets):
+    192 rules: ((1, 210),)
+    96 rules: ((3, 210),)
+distinct-profile / max-fibre: {(1, 1): 192, (1, 3): 96}
