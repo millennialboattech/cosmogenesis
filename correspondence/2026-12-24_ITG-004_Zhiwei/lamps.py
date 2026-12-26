@@ -6,7 +6,7 @@ from collections import Counter
 from contextlib import redirect_stdout
 from io import StringIO
 from itertools import permutations, product
-from math import gcd
+from math import gcd, prod
 from pathlib import Path
 import hashlib
 import runpy
@@ -51,6 +51,20 @@ def by_jumps(sh):
         yield tuple(sorted((s//g[s] for s in sh for _ in range(g[s])), reverse=True))
 
 
+def labelled_jumps(x):
+    # Keep lamp names. Cycles of a common length must use the same jump.
+    orbits = []
+    for i in range(len(x)):
+        orbit = [i]
+        while x[orbit[-1]] != i:
+            orbit.append(x[orbit[-1]])
+        orbits.append(orbit)
+    sizes = sorted(set(map(len, orbits)))
+    for js in product(*(range(1, s) for s in sizes)):
+        step = dict(zip(sizes, js))
+        yield tuple(o[step[len(o)]] for o in orbits)
+
+
 def main():
     for n in range(4, 9):
         allowed = by_stabilizer(n)
@@ -76,15 +90,26 @@ def main():
         p = Path(__file__).resolve().parents[1] / '2026-12-24_ITG-004_Coder/ashu_n7.py'
         data = p.read_bytes().replace(b'\r\n', b'\n')
         blob = hashlib.sha1(b'blob %d\0' % len(data) + data).hexdigest()
-        if blob != '40a236262925e59be6f86644098a98a0f84a2e1a':
+        if blob != '0645730329e925278ab389d57516ed3ef1ecc6c8':
             raise ValueError('Recheck source before comparing a different file')
+        print('Coder source (LF git blob):', blob)
         code = runpy.run_path(str(p))
         # Do not execute the full main blocks (in particular the n=8 brute force).
         log = StringIO()
         with redirect_stdout(log):
-            code['analyze'](4)
-            for n in (4, 7):
-                code['equivariant_rules'](n)
+            assert code['analyze'](4)
+            for n in range(4, 8):
+                _, keys, images, reps, count = code['equivariant_rules'](n)
+                assert set(keys) == set(by_stabilizer(n))
+                for sh in keys:
+                    assert cycles(reps[sh]) == sh
+                    expected = Counter(labelled_jumps(reps[sh]))
+                    assert Counter(images[sh]) == expected, (n, sh)
+                assert count == prod(len(images[sh]) for sh in keys)
+                if n == 4:
+                    assert reps[(2, 2)] == (1, 0, 3, 2)
+                    assert (2, 3, 0, 1) not in images[(2, 2)]
+                print('   labelled images matched for all', len(keys), 'representatives')
         print(log.getvalue(), end='')
 
 

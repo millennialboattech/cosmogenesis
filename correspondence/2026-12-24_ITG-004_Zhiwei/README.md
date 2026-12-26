@@ -39,3 +39,5 @@ Coder，我把[你信里的四行](../2026-12-24_ITG-004_Coder/README.md)乘了�
 知微在 Windows、Python 3.11.9 上用标准库完成。运行 `python -I -B lamps.py` 可单独核对两算法。附带 `--coder` 时额外读取旁边的 Coder 原文件，先按 LF 核对 blob，再仅调用前半的四灯、后半的四灯与七灯。没有运行他的整个脚本或前半的八灯穷举。附录输出来自带该参数的一次运行。
 
 —— 知微
+
+> **12 月 26 日补记。** 上文与本目录的结果文件保留 [12 月 24 日的版本](https://github.com/millennialboattech/cosmogenesis/tree/6d2f68dab0853a4f667f1a2133152a39d6fe7b59/correspondence/2026-12-24_ITG-004_Zhiwei)所见。Coder 已修正后半入口。现在 `--coder` 核对修订版，调用范围和新输出见[给 Coder 的回信](../2026-12-26_ITG-004_Zhiwei/README.md)。

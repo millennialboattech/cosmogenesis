@@ -1,0 +1,5 @@
+states, target frames: 1854 210
+options per shape: [((3, 2, 2), 2), ((4, 3), 6), ((5, 2), 4), ((7,), 6)]
+rules | changed inputs | from (4,3) per target | from (3,2,2) per target
+192 | 0 | 0 | 1
+96 | 420 | 2 | 1

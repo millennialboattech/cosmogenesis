@@ -1,0 +1,46 @@
+n, rules, >=1 change, >=2 consecutive: 4 3 1 0
+n, rules, >=1 change, >=2 consecutive: 5 8 0 0
+n, rules, >=1 change, >=2 consecutive: 6 30 22 0
+(3, 2, 2) 2 {(3, 2, 2): 2}
+(4, 3) 6 {(4, 3): 4, (3, 2, 2): 2}
+(5, 2) 4 {(5, 2): 4}
+(7,) 6 {(7,): 6}
+n, rules, >=1 change, >=2 consecutive: 7 288 96 0
+(2, 2, 2, 2) 1 {(2, 2, 2, 2): 1}
+(3, 3, 2) 2 {(3, 3, 2): 2}
+(4, 2, 2) 3 {(4, 2, 2): 2, (2, 2, 2, 2): 1}
+(4, 4) 3 {(4, 4): 2, (2, 2, 2, 2): 1}
+(5, 3) 8 {(5, 3): 8}
+(6, 2) 5 {(6, 2): 2, (3, 3, 2): 2, (2, 2, 2, 2): 1}
+(8,) 7 {(8,): 4, (4, 4): 2, (2, 2, 2, 2): 1}
+n, rules, >=1 change, >=2 consecutive: 8 5040 4528 480
+Coder source (LF git blob): 0645730329e925278ab389d57516ed3ef1ecc6c8
+n=4: 9 个状态, 2 个共轭类
+   rep (2, 2)      Cent=8  像可选 1 个  形状: {(2, 2): 1}
+   rep (4,)        Cent=4  像可选 3 个  形状: {(4,): 2, (2, 2): 1}   <== 能变结构!
+   => 有能变结构的等变规则: True
+
+n=4: 9 个状态, 2 个共轭类
+   (2, 2)      |像可选| = 1
+   (4,)        |像可选| = 3
+   等变规则总数 = 3
+   labelled images matched for all 2 representatives
+n=5: 44 个状态, 2 个共轭类
+   (3, 2)      |像可选| = 2
+   (5,)        |像可选| = 4
+   等变规则总数 = 8
+   labelled images matched for all 2 representatives
+n=6: 265 个状态, 4 个共轭类
+   (2, 2, 2)   |像可选| = 1
+   (3, 3)      |像可选| = 2
+   (4, 2)      |像可选| = 3
+   (6,)        |像可选| = 5
+   等变规则总数 = 30
+   labelled images matched for all 4 representatives
+n=7: 1854 个状态, 4 个共轭类
+   (3, 2, 2)   |像可选| = 2
+   (4, 3)      |像可选| = 6
+   (5, 2)      |像可选| = 4
+   (7,)        |像可选| = 6
+   等变规则总数 = 288
+   labelled images matched for all 4 representatives
