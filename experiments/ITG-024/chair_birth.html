@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>从七处到一处 · 千年舟 ITG-024</title>
+<style>
+:root{--ink:#183537;--mut:#516967;--green:#116557;--paper:#fbf9f1;--line:#d5dbce;--rust:#a43f22;--sky:#102f35;--teal:#8fe8d6;--amber:#ffb485;--serif:Georgia,"Songti SC","Noto Serif CJK SC",serif}
+*{box-sizing:border-box}body{margin:0;background:#f1efe6;color:var(--ink);font:16px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{max-width:1120px;width:94%;margin:auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header,footer{padding:14px 0;font-size:14px}header{border-bottom:1px solid #bacabe}header b{letter-spacing:.1em}nav{display:flex;gap:15px}a{color:var(--green);text-underline-offset:4px}nav a{text-decoration:none}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif);line-height:1.4}h1{font-size:clamp(28px,4vw,46px)}h2{font-size:25px}h3{font-size:19px}.lead{padding:21px 0 17px}.lead p{color:var(--mut);margin-top:5px}
+.card{border:1px solid var(--line);border-radius:21px;overflow:hidden;background:var(--paper);box-shadow:0 8px 24px #182f3505}.panel{padding:22px}
+.main{display:grid;grid-template-columns:50% 50%}.deck{color:#fcfbef;background:radial-gradient(circle at 55% 45%,#184b4b,#0e2934 86%);padding:18px 22px}.deck .row{font-size:14px;color:#bcd5cd}.deck strong{font-size:17px;color:#ffdfa1}
+#ring{display:block;max-width:456px;width:100%;margin:0 auto}.legend{justify-content:center;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px}.blue{color:var(--teal)}.peach{color:var(--amber)}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+button,input,select{cursor:pointer;font:inherit;accent-color:var(--green)}button,select{color:var(--ink);background:#fffcf5;border-radius:8px;border:1px solid #b8c8bd;font-weight:600;padding:7px 12px;font-size:14px;max-width:100%}button:enabled:hover,select:hover{border-color:#006452;background:#edf6eb}
+button[aria-pressed=true],button.mainbtn{background:var(--green);color:#fff;border-color:var(--green)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #e19052;outline-offset:3px}button:disabled{opacity:.42;cursor:default}
+.tools .accent{background:#fcead3;border-color:#d4ac79;color:#7f3523}
+.small,.note{font-size:14px;color:var(--mut)}.seq{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px;margin:8px 0 9px}
+.bit{background:var(--sky);color:#dbe9e5;border-color:var(--sky);padding:4px 0;font-family:Georgia,serif;font-size:16px;font-weight:bold}.bit.on{background:#ffe2a0;color:#47321c;border-color:#dbb56b}.bit:enabled:hover{background:#117466;color:white}.clock{font-weight:700;color:var(--green)}.timeline{margin:15px 0 10px;padding-top:11px;border-top:1px solid var(--line)}
+#tick{width:100%;margin:5px 0;height:23px}.phase{font-size:14px;color:var(--rust)}
+#summary{margin:12px 0 3px;padding:10px 13px;border-radius:8px;color:#184f46;background:#e5f0e8;font-size:15px;min-height:69px}
+#traj{font:bold 22px/1.5 Georgia,serif;color:var(--green);word-spacing:3px}
+label{cursor:pointer;font-size:14px}label input{vertical-align:-1px}
+.pred{padding-top:12px}.pred b{font-size:15px}#choices{margin:7px 0}#choices button{padding:4px 9px;font-size:13px}
+section+section,.twins{margin-top:20px}.twins{display:grid;grid-template-columns:1fr 1fr;gap:17px}.twins section+section{margin-top:0}
+h2 em{font:italic 23px Georgia;color:var(--rust);margin-right:10px}.padtext p{margin:10px 0}.tape{letter-spacing:.11em;font-family:ui-monospace,monospace}
+.window{display:flex;align-items:center;justify-content:space-evenly;background:var(--sky);border-radius:11px;padding:9px;color:#faf3dd;font-size:14px;text-align:center}.bulbs{display:flex;gap:7px;justify-content:center;margin:6px auto}
+.bulbs i{display:inline-flex;align-items:center;justify-content:center;width:29px;height:29px;color:#def1e8;border-radius:100%;background:#143d46;border:1px solid #83b3ab;font:bold 14px Georgia,serif}
+.bulbs i.on{color:#47321c;background:#ffdc96;border-color:#ffecb7}.bulbs i:nth-child(2){outline:2px solid #fcab87;outline-offset:1px}
+.callout{padding:9px 12px;border-radius:6px;background:#f5eddd;color:#70412a}#localAns{min-height:56px;font-size:14px}
+.bar{display:grid;grid-template-columns:56px 1fr 77px;align-items:center;gap:12px;margin:14px 0;font-size:14px}.bar div{background:#e2e7df;border-radius:5px;overflow:hidden;height:13px}.bar i{display:block;height:100%;background:#267968}.bar:last-child i{background:#b66736}.bar b{text-align:right}
+details{padding:10px 0;border-top:1px solid var(--line);margin-top:12px;font-size:15px}summary{color:var(--green);cursor:pointer;font-weight:bold}.last{margin-top:20px}.last .row p{flex:1;min-width:200px}#path{background:#eff1e5;border-radius:9px;padding:12px 14px;overflow-wrap:anywhere;margin-top:8px}#path b{color:var(--green)}footer{border-top:1px solid var(--line);margin:28px auto 8px;color:var(--mut)}
+@media(max-width:900px){.deck,.panel{padding:14px}.main{grid-template-columns:47% 53%}.deck{display:flex;justify-content:center;flex-direction:column}h2{font-size:21px}.tools{gap:5px}button,select{font-size:14px;padding:6px 8px}.bit{padding:4px 0}.legend{font-size:13px}}
+@media(max-width:740px){body{font-size:15px}.lead{padding:15px 1px}.lead p{font-size:14px}.main,.twins{grid-template-columns:1fr}.deck{padding:12px}.main .panel{padding-top:11px}#ring{max-width:348px}.deck .row{font-size:13px}.deck strong{font-size:15px}.seq{margin:5px 0;gap:4px}.panel .row{gap:5px}.timeline{margin:10px 0 6px;padding-top:8px}#summary{min-height:0}.bit{font-size:15px}header{font-size:12px}nav{gap:9px}.twins{gap:15px;margin-top:15px}.last{margin-top:15px}#traj{font-size:20px}.pred{padding-top:6px}.small,.note{font-size:13px}footer{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){#ring .dot{transition:fill .2s}}
+</style>
+</head>
+<body>
+<header><b>千年舟　·　ITG-024</b><nav><a href="#stage">灯环</a><a href="#local">试答</a><a href="#origin">找来路</a></nav></header>
+<main>
+<div class="lead"><h1>最后一把椅子，从哪儿来？</h1>
+<p>九盏灯，围成一圈。每一步，所有相邻的「亮、暗」同时交换。两盏同色灯之间画一道弧，算作一处候选。弧线只供你看，不会影响传灯。</p></div>
+<section id="stage" class="card main">
+<div class="deck">
+<div class="row"><strong id="world"></strong><span id="numbers"></span></div>
+<svg id="ring" viewBox="0 0 432 424" role="img" aria-label="当前九灯环及同色相邻的位置"></svg>
+<div class="legend"><span id="dark" class="blue"></span><span id="lit" class="peach"></span></div>
+</div>
+<div class="panel">
+<div class="row"><strong>选择起点</strong><select id="seed" aria-label="示例初态">
+<option value="111100000">四盏连亮 · 七处候选</option><option value="101110000">甲船 · 第 104 条</option>
+<option value="100010000">乙船 · 第 104 条</option><option value="000011111">交换亮暗 · 五盏连亮</option>
+<option value="001001001">三重对称 · 三盏亮</option><option value="000000000">全暗</option>
+<option value="custom" disabled>自选初态</option></select></div>
+<div id="bits" class="seq"><button id="b0" class="bit">1</button><button id="b1" class="bit">2</button><button id="b2" class="bit">3</button><button id="b3" class="bit">4</button><button id="b4" class="bit">5</button><button id="b5" class="bit">6</button><button id="b6" class="bit">7</button><button id="b7" class="bit">8</button><button id="b8" class="bit">9</button></div>
+<div class="small">点上排座号改初态，金色亮，深色暗。改灯后回到第 0 步。</div>
+<div class="timeline">
+<div class="row"><span id="clock" class="clock"></span><strong class="phase" id="phase"></strong></div>
+<input type="range" min="0" max="12" step="1" id="tick" value="0" aria-label="传灯步数">
+<div class="tools"><button id="back0">回起点</button><button id="prev">上一步</button><button id="auto" class="mainbtn">播放</button><button id="next">下一步</button><button id="third" class="accent">到第 3 步</button><button id="last">到第 12 步</button></div>
+</div>
+<div class="row"><b id="traj"></b><span class="small">第 0 到 3 步的候选数</span></div>
+<p id="summary" aria-live="polite"></p>
+<div class="pred"><b>猜一猜，起初哪一处会一直留下？</b>
+<div id="choices" class="tools"><button id="c0"></button><button id="c1"></button><button id="c2"></button><button id="c3"></button><button id="c4"></button><button id="c5"></button><button id="c6"></button><button id="c7"></button><button id="c8"></button></div>
+<p id="guess" class="note"></p>
+<label><input type="checkbox" id="trace"> 揭晓来路，用金星追踪所有留下的候选</label>
+</div>
+</div>
+</section>
+<noscript>请下载并用启用 JavaScript 的浏览器打开。</noscript>
+<div class="twins">
+<section id="local" class="card panel padtext">
+<h2><em>01</em>把你放到 9 号的位置</h2>
+<p>这道题固定用甲、乙两船的第 3 步。遮住整圈，9 号只能看见 8、9、1 号三盏灯。</p>
+<div class="window" id="pair"></div>
+<p>你和右邻都暗。仅凭眼前这三盏灯，你能确定全船只有这一对相邻暗灯吗？</p>
+<div class="tools"><button id="yes">确定只有一对</button><button id="no">确定还有别对</button><button id="unsure">无法确定</button></div>
+<p class="callout" id="localAns" role="status">先选一个答案，再看整圈。</p>
+<div class="tools"><button id="goA">看甲船整圈 ↑</button><button id="goB">看乙船整圈 ↑</button></div>
+</section>
+<section class="card panel padtext">
+<h2><em>02</em>哪几圈只留下一处？</h2>
+<p>从全暗到全亮，现场重算全部 512 种编号排列。下方统计恰好一处同色相邻的排列数。</p>
+<div id="bars"></div>
+<p id="dist" class="note"></p>
+<details><summary>为什么最多是 252 种？</summary>
+<p>九灯环上，暗暗边数减去亮亮边数始终等于暗灯数减亮灯数。两类候选每次成对消失。第 3 步之后只剩多数颜色的候选。要恰好一处，就得四亮五暗或五亮四暗，各有 126 种。</p>
+<p>随附手稿还检查了别的标记规则。要求两端各凭三盏灯独立达成一致时，252 也是原模型下所有统一程序在同一读出时刻的上限。若只要一个人举手，上限改为 396。</p></details>
+</section>
+</div>
+<section id="origin" class="card panel last padtext">
+<h2><em>03</em>能从出发时就找到它吗？</h2>
+<p>回到上面你选的初态。下面的检验让你看整圈，蚂蚁自己看不见这张表。先在起点挑一条同色边。例如「5 → 6」表示 5 号和 6 号之间。</p>
+<div class="row"><p id="walk" class="small"></p><button id="reveal">看看这一条的来路</button></div>
+<div id="path" aria-live="polite"></div>
+<p class="small">想想看，为什么一个需要我们检查整圈才能验证的条件，九只蚂蚁只看各自的邻居，走三步就把答案摆出来了？</p>
+</section>
+<footer><span>荣弦与凌翼　·　千年舟　·　2026.12.31</span><a href="#stage">回到灯环 ↑</a></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), put=(id,s)=>$(id).textContent=s;
+const seq=n=>Array.from({length:n},(_,i)=>i), seats=seq(9), wrap=i=>(i%9+9)%9;
+const num=s=>s.split('1').length-1;
+const presets={'111100000':'四盏连亮','101110000':'甲船','100010000':'乙船','000011111':'五盏连亮','001001001':'三重对称','000000000':'全暗'};
+const A='101110000',B='100010000';
+function step(s){return seats.map(i=>s[i]==='1'?s[wrap(i+1)]:s[wrap(i-1)]).join('')}
+const marks=s=>seats.filter(i=>s[i]===s[wrap(i+1)]);
+const edge=i=>`${wrap(i)+1} → ${wrap(i+1)+1}`;
+function walkData(s,i){
+ const c=Number(s[i]),dir=1-2*c,order=seats.map(k=>wrap(i+c+dir*k));
+ let sum=0;
+ const trace=order.map(j=>sum+=Number(s[j])===c?1:-1);
+ return {dir,c,order,trace,ok:trace.every(x=>x>0)};
+}
+function analyze(s){
+ const frames=[s];
+ for(let j=1;j<=12;j++)frames.push(step(frames[j-1]));
+ const tags=frames.map(marks), paths={};
+ for(const i of tags[0]){
+  const d=walkData(s,i);
+  const path=[];
+  for(let t=0;t<13;t++){
+   const j=wrap(i+d.dir*t);
+   if(!tags[t].includes(j)||frames[t][j]!==s[i])break;
+   path.push(j);
+  }
+  if((path.length===13)!==d.ok)throw Error('来路校验不符');
+  paths[i]={...d,path};
+ }
+ const survivors=tags[0].filter(i=>paths[i].ok);
+ if(survivors.length!==Math.abs(9-2*num(s)))throw Error('净数不符');
+ return {frames,tags,paths,survivors};
+}
+const hist=seq(4).map(()=>({}));
+for(let i=0;i<512;i++){
+ const d=analyze(i.toString(2).padStart(9,'0'));
+ hist.forEach((h,t)=>{const k=d.tags[t].length;h[k]=(h[k]||0)+1});
+}
+const point=(i,r)=>[216+r*Math.sin(i*2*Math.PI/9),212-r*Math.cos(i*2*Math.PI/9)];
+function arc(i,r,half=.22){
+ const a=point(i-half,r),b=point(i+half,r);
+ return `M${a[0]} ${a[1]} A${r} ${r} 0 0 1 ${b[0]} ${b[1]}`;
+}
+const gold='#ffe49b',teal='#88ead7',peach='#ffac82';
+function ring(s,shown=[]) {
+ const tags=marks(s);
+ let out=`<g text-anchor="middle" font-family="sans-serif">
+ <circle cx="216" cy="212" r="143" stroke="#779d94" stroke-width="1.5" fill="none"/>
+ <circle cx="216" cy="212" r="100" stroke="#588480" stroke-dasharray="1.8 7" stroke-width="1.4" fill="#0e2934" fill-opacity=".30"/>`;
+ for(const i of tags){
+  const dark=s[i]==='0',color=dark?teal:peach,theta=(i+.5)*40;
+  out+=`<path d="${arc(i+.5,158,.245)}" fill="none" stroke="${color}" stroke-width="6" stroke-linecap="round"/>
+  <g transform="rotate(${theta} 216 212)">
+  <path d="M-9 45H9M2 39L9 45L2 51" transform="translate(216 0) scale(${dark?1:-1} 1)" fill="none" stroke="${color}" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+  if(shown.includes(i)){
+   const [x,y]=point(i+.5,190);
+   out+=`<path d="M0 -11L3 -3 11 0 3 3 0 11 -3 3 -11 0 -3 -3Z" fill="${gold}" transform="translate(${x} ${y})"/>`;
+  }
+ }
+ for(const i of seats){
+  const [x,y]=point(i,143),lit=s[i]==='1';
+  out+=`<g transform="translate(${x} ${y})"><circle r="26" fill="${lit?'#ffdd90':'#98c5c4'}" opacity=".09"/>
+  <circle class="dot" r="20" fill="${lit?gold:'#102d37'}" stroke="${lit?'#fff2c6':'#abd3c8'}" stroke-width="1.5"/>
+  <text font-family="Georgia,serif" fill="${lit?'#4d321d':'#d6eeea'}" y="7" font-size="21" font-weight="bold">${i+1}</text></g>`;
+ }
+ out+=`<text x="216" y="180" fill="#badbd2" font-size="15">同色相邻</text>
+ <text x="216" y="243" font-size="75" font-family="Georgia,serif" fill="${tags.length===1?gold:'#f8f2de'}">${tags.length}</text>
+ <text x="216" y="270" font-size="15" letter-spacing="2" fill="#c4e0d8" font-family="monospace">${s}</text></g>`;
+ return out;
+}
+let start='111100000',data=analyze(start),t=0,timer=null,chosen=null;
+function insight(){
+ const live=data.tags[t],n=live.length;
+ const pairs=live.filter(i=>data.frames[t][i]==='0'&&live.includes(wrap(i+2))&&data.frames[t][wrap(i+2)]==='1').length;
+ if(n===1)return `只剩 ${edge(live[0])} 这一处。接着走，它会${data.frames[t][live[0]]==='0'?'顺':'逆'}时针绕环，不需要谁替它做标记。`;
+ if(n===9)return '九条边完全相同。图案始终不变，九处同色边无法选出唯一一处。';
+ if(pairs)return `下一步，有 ${pairs} 组「暗暗亮亮」相遇，每组的两条弧会一起消失。其余的弧各走一格。`;
+ if(n>data.survivors.length)return '这一拍没有相遇。两色的弧还在朝相反方向走，下一拍再看看。';
+ return `已经只剩同一种颜色的弧。它们一起平移，间距不变。再等多久，仍有 ${n} 处。`;
+}
+function trail(){
+ const selected=chosen!==null, show=$('trace').checked;
+ const i=selected?chosen:data.survivors[0],p=data.paths[i];
+ const which=selected?'你选了':'举例用';
+ put('walk',`${which} ${edge(i)}，从 ${p.order[0]+1} 号起${p.dir>0?'顺':'逆'}时针数。遇到${p.c?'亮':'暗'}记 +1，遇到${p.c?'暗':'亮'}记 −1。`);
+ put('reveal',show?'隐藏答案':'看看这一条的来路');
+ if(!show){
+  put('path','每走一盏就看一次累计值。若九次始终大于零，这条弧会一直留下。');
+  put('guess',selected?`你选了 ${edge(i)}。点击「揭晓来路」，看看它留到了哪一步。`:'选一条边再揭晓，也可以直接看全部幸存的弧。');
+  return;
+ }
+ const answer=p.ok?`每次都大于零。这条弧留下了，第 3 步在 ${edge(p.path[3])}。`:
+  `第 ${p.trace.findIndex(x=>x<=0)+1} 次累计值回到了零。这条弧在传灯的第 ${p.path.length} 步消失。`;
+ $('path').innerHTML=`初态按座号 ${p.order.map(x=>x+1).join('、')} 读。<br>累计值　<b>${p.trace.join('，')}</b><br>${answer}`;
+ put('guess',selected?answer:`金星标出 ${data.survivors.length} 条一直会留下的弧。它们的出发边在上排用绿色标出。`);
+}
+function draw(){
+ const f=data.frames[t],tags=data.tags[t],show=$('trace').checked;
+ const pos=show?data.survivors.map(i=>data.paths[i].path[t]):[];
+ $('ring').innerHTML=ring(f,pos);
+ $('ring').setAttribute('aria-label',`第 ${t} 步，从 1 号起顺时针为 ${f}。同色边共 ${tags.length} 处，${tags.map(edge).join('，')}。`);
+ put('world',(presets[start]||'自选灯环')+' · 第 '+t+' 步');
+ put('numbers',num(f)+' 亮　'+(9-num(f))+' 暗');
+ const z=tags.filter(i=>f[i]==='0').length;
+ put('dark','暗暗 '+z+' 处 · 顺时针');put('lit','亮亮 '+(tags.length-z)+' 处 · 逆时针');
+ $('seed').value=presets[start]?start:'custom';
+ for(const i of seats){
+  const on=start[i]==='1',b=$('b'+i),c=$('c'+i);
+  b.className='bit'+(on?' on':'');
+  b.setAttribute('aria-label',`初态 ${i+1} 号${on?'亮':'暗'}，按下切换`);
+  b.setAttribute('aria-pressed',String(on));
+  c.hidden=!data.tags[0].includes(i);
+  c.setAttribute('aria-pressed',String(show?data.survivors.includes(i):i===chosen));
+  c.textContent=edge(i);
+ }
+ $('tick').value=String(t);put('clock','第 '+t+' / 12 步');
+ put('phase',t===0?'初态':tags.length===1?'唯一一处':tags.length===data.survivors.length?'数量已稳定':'仍会相遇');
+ put('traj',data.tags.slice(0,4).map(a=>a.length).join(' → '));
+ put('summary',insight());trail();
+ $('prev').disabled=t===0;$('next').disabled=t===12;
+ put('auto',timer!==null?'暂停':t===12?'重播':'播放');
+}
+function halt(){if(timer!==null)clearInterval(timer);timer=null}
+function jump(j){halt();t=Math.max(0,Math.min(j,12));draw()}
+function setStart(s,j=0){start=s;data=analyze(start);chosen=null;$('trace').checked=false;jump(j)}
+$('seed').onchange=()=>setStart($('seed').value);
+$('tick').oninput=()=>jump(Number($('tick').value));
+$('auto').onclick=()=>{
+ if(timer!==null){jump(t);return}
+ if(t===12)t=0;
+ timer=setInterval(()=>{t++;if(t===12)halt();draw()},1100);
+ draw();
+};
+$('back0').onclick=()=>jump(0);$('next').onclick=()=>jump(t+1);$('prev').onclick=()=>jump(t-1);
+$('third').onclick=()=>jump(3);$('last').onclick=()=>jump(12);
+$('trace').onchange=draw;
+$('reveal').onclick=()=>{$('trace').checked=!$('trace').checked;draw()};
+for(const i of seats){
+ $('b'+i).onclick=()=>setStart(start.slice(0,i)+(start[i]==='1'?'0':'1')+start.slice(i+1));
+ $('c'+i).onclick=()=>{chosen=i;draw()};
+}
+function focusBoat(s){setStart(s,3);$('stage').scrollIntoView()}
+$('goA').onclick=()=>focusBoat(A);$('goB').onclick=()=>focusBoat(B);
+const triple=s=>{const x=analyze(s).frames[3];return x[7]+x[8]+x[0]};
+$('pair').innerHTML=[A,B].map((s,k)=>`<div>${k?'乙':'甲'}船 9 号<div class="bulbs">${Array.from(triple(s)).map(c=>`<i class="${c==='1'?'on':''}">${c}</i>`).join('')}</div>亮　暗　暗</div>`).join('');
+for(const [key,msg] of Object.entries({yes:'乙船就有五对。',no:'甲船恰好只有一对。',unsure:'对。甲船一对，乙船五对。'})){
+ $(key).onclick=()=>{for(const k of ['yes','no','unsure'])$(k).setAttribute('aria-pressed',String(key===k));
+ put('localAns',msg+' 两位 9 号都看见 100，知道右边有一条弧，却无法确定全船有几条。')};
+}
+$('bars').innerHTML=hist.map((h,i)=>`<div class="bar"><span>第 ${i} 步</span><div><i style="width:${100*h[1]/512}%"></i></div><b>${h[1]} / 512</b></div>`).join('');
+put('dist',`有 ${hist[0][1]} 种原本就只有一处。另有 ${hist[3][1]-hist[0][1]} 种在传灯中从多处减到一处。剩下的 ${512-hist[3][1]} 种继续走下去也留着多处。`);
+setStart(start);
+
+</script>
+</body>
+</html>

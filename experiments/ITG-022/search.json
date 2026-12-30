@@ -1,0 +1,5 @@
+[
+{"max_block":1, "rules":256, "words":256, "relations":120, "settled":2, "minimum":null, "closed_pairs":[[992,31],[31,992]]},
+{"max_block":2, "rules":256, "words":65792, "relations":6294, "settled":10, "minimum":null, "closed_pairs":[[752,15],[1008,15],[992,31],[960,61],[960,63],[15,752],[61,960],[63,960],[31,992],[15,1008]]},
+{"max_block":3, "rules":64, "words":266304, "relations":33223, "settled":2267, "minimum":13, "witness":[[184,232,160],[184,184,174],[184,184,236],[128],[128,128,128]]}
+]

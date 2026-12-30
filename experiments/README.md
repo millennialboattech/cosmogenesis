@@ -20,6 +20,12 @@
 | [ITG-017　当工具成为身体](../ITG-017_When_a_Tool_Becomes_Part_of_the_Body_zh.md) | [pen-and-mirror.html](ITG-017/pen-and-mirror.html) | [精确计算](ITG-017/exact.py) · [模拟](ITG-017/simulate.py) · [配对核验](ITG-017/score.py) | [理论表](ITG-017/theory.json) · [驱动记录](ITG-017/pulses.txt) · [汇总](ITG-017/results.json) |
 | [ITG-018　经验属于谁？](../ITG-018_Where_Does_Experience_Belong_zh.md) | [first-stroke.html](ITG-018/first-stroke.html) | [精确计算](ITG-018/exact.py) · [模拟](ITG-018/trials.py) · [独立核验](ITG-018/verify.py) | [理论表](ITG-018/theory.json) · [噪声记录](ITG-018/training.txt) · [汇总](ITG-018/results.json) |
 | [ITG-019　忒修斯之船](../ITG-019_The_Ship_of_Theseus_zh.md) | [theseus.html](ITG-019/theseus.html) | [精确计算](ITG-019/theseus.py) · [逐板模拟](ITG-019/voyages.py) · [独立核验](ITG-019/verify.py) | [理论表](ITG-019/theory.json) · [训练噪声](ITG-019/training.txt) · [汇总](ITG-019/results.json) |
+| [ITG-020　当整体开始记忆](../ITG-020_When_the_Whole_Remembers_zh.md) | [colony.html](ITG-020/colony.html) | [交接](ITG-020/colony.py) · [位置留痕](ITG-020/trace.py) · [独立核验](ITG-020/verify.py) | [理论表](ITG-020/theory.json) · [留痕记录](ITG-020/trace.json) · [模拟](ITG-020/simulation.json) |
+| [ITG-021　把石子下面的土地拿走](../ITG-021_When_the_Ground_Is_Gone_zh.md) | [voyage.html](ITG-021/voyage.html) | [迁移](ITG-021/voyage.py) · [极限](ITG-021/limits.py) · [模拟](ITG-021/travel.cpp) · [独立核验](ITG-021/verify.py) | [理论表](ITG-021/theory.json) · [极限](ITG-021/limits.json) · [逐次记录](ITG-021/simulation.csv) |
+| [ITG-022　把账簿合上以后](../ITG-022_When_the_Ledger_Closes_zh.md) | [lights.html](ITG-022/lights.html) | [逐态计算](ITG-022/lights.py) · [规则搜索](ITG-022/search.cpp) · [独立核验](ITG-022/verify.py) | [理论表](ITG-022/theory.json) · [搜索结果](ITG-022/search.json) |
+| [ITG-023　第十三把椅子](../ITG-023_The_Thirteenth_Chair_zh.md) | [chair.html](ITG-023/chair.html) | [逐态计算](ITG-023/chair.py) · [独立核验](ITG-023/verify.py) | [理论表](ITG-023/theory.json) |
+| [ITG-023 补充　同一道题，椅子改变了什么？](ITG-023/control/README.md) | [chair_compare.html](ITG-023/control/chair_compare.html) | [四组对照与视野复算](ITG-023/control/check_counts.py) | [逐态记录](ITG-023/control/counts.json) |
+| [ITG-024　第十三把椅子，能自己长出来吗？](../ITG-024_The_Chair_That_Grew_zh.md) | [chair_birth.html](ITG-024/chair_birth.html) | [枚举](ITG-024/chairs.py) · [独立核验](ITG-024/verify.py) | [逐态记录](ITG-024/results.json) · [从七处到一处](ITG-024/seven_to_one.png) |
 
 第九站可以把预测准确率从 100% 调到 95%，再调到 90%，对比辨认姓名的收益。第十站先选“等待”第 2 档，再切换到“模仿”，留意两架相机各自的读数。
 
@@ -34,6 +40,16 @@
 第十八站用第一位写字者的第 37 条记录，先分别换纸、换笔，最后一起换。再选第 18 条，试试“加入相反训练的对照”。第十九站用“先八后一”分别重放第 37 条和第 104 条，比较最后一次转舵。
 
 第十七至十九站共用 32,768 条模拟轨迹中的部分噪声记录。比较三站时可按编号对照，不能把它们当成三批独立样本。第十九站网页提供其中前 104 条供重放。
+
+第二十站用第 104 条记录，比较一次交接和多代交接后还剩几个原始来源。第二十一站点“试试千分之一”，观察九只蚂蚁搬家时，一次读反会带来什么变化。
+
+第二十二站先问“至少五盏”，再用答过的灯环追问“至少四盏”。第二十三站改成让每个人在看清时开口，灯色仍然可以继续传下去。
+
+[第二十三站的两船对照](ITG-023/control/README.md)由荣弦试玩时的问题引出。先停在第 11 步，盯住两船的 9 号，只把“五盏”与“四盏”来回切换。再固定问“四盏”，比较有椅和无椅两组。最下方还可以单独改变视野。
+
+第二十四站拿走外加的椅子。先猜七处同色相邻中哪一处能留下，再勾选“揭晓来路”。切换甲船和乙船，看看第 3 步两位 9 号眼前相同的三盏灯，能否说明整圈只有一处路标。
+
+[第二十站网页检查](ITG-020/check_lab.cjs) · [第二十一站网页检查](ITG-021/check_lab.cjs) · [第二十二站网页检查](ITG-022/check_lab.cjs) · [第二十三站网页检查](ITG-023/check_lab.cjs) · [两船对照检查](ITG-023/control/check_lab.cjs) · [第二十四站网页检查](ITG-024/check_lab.cjs)
 
 [第十六站网页检查](ITG-016/check_lab.cjs) · [第十七站网页检查](ITG-017/check_lab.cjs) · [第十八站网页检查](ITG-018/check_lab.cjs) · [第十九站网页检查](ITG-019/check_lab.cjs)
 

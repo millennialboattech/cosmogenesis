@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>第十三把椅子 · ITG-023</title>
+<style>
+
+:root{--paper:#f5f2e9;--ink:#163635;--muted:#4f6864;--green:#076861;--blue:#10373a;--rust:#a14a2c;--rule:#d4dbcf;--mint:#c6eee1;--gold:#ffd18d;--bright:#ff987b;--white:#fffef9;--serif:Georgia,"Noto Serif CJK SC","Songti SC",SimSun,serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.68 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(1120px,92%);margin:auto}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{padding:19px 0 14px;border-bottom:1px solid #bbc8bf;font-size:14px}
+.brand{display:flex;align-items:center;gap:10px;letter-spacing:.09em;font-weight:bold}
+nav{display:flex;gap:20px}
+a{color:var(--green);text-underline-offset:5px}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--serif);line-height:1.27}
+h1{font-size:clamp(36px,4.5vw,55px);letter-spacing:.04em}
+h2{font-size:clamp(25px,3vw,34px)}
+h3{font-size:23px}
+p{max-width:52em}
+.lead{padding:30px 0 24px}
+.lead p,.sub{color:var(--muted);margin-top:10px}
+.number{font:italic 1.08em Georgia;color:var(--rust);padding-right:.5em}
+.label{font-size:13px;letter-spacing:.075em;font-weight:700;color:var(--rust)}
+section{scroll-margin-top:20px}
+.lab{background:var(--white);border:1px solid var(--rule);border-radius:20px;overflow:hidden;box-shadow:0 9px 28px #253c3507}
+button,select,input{font:inherit;cursor:pointer;color:inherit}
+button,select{border-radius:8px;background:var(--white);border:1px solid #b8cac3;padding:8px 14px;font-size:15px;font-weight:550}
+button.main{background:var(--green);color:white;border-color:var(--green)}
+button:hover:enabled{box-shadow:inset 0 0 0 2px #4ba292}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ce7239;outline-offset:3px}
+button:disabled{opacity:.45;cursor:default}
+button.quiet{border:none;text-decoration:underline;text-underline-offset:4px;color:var(--green);padding:5px}
+.gap{margin-top:14px}
+details{padding:14px 0;color:var(--muted);font-size:15px}
+summary{cursor:pointer;font-weight:bold;color:var(--green)}
+details p{margin:8px 0}
+.block{padding:42px 0 0}
+.card{padding:25px 30px;margin-top:19px}
+input[type=range]{width:100%;margin:0;accent-color:var(--green);height:32px;min-width:0}
+output{font:bold 24px var(--serif);color:var(--green);min-width:4em;text-align:right}
+footer{margin-top:36px;padding:22px 0 36px;border-top:1px solid #bbc8bf;color:var(--muted);font-size:14px}
+body{background:#f5f1e6}
+main,header,footer{width:min(1060px,94%)}
+header{padding:15px 0}
+header b{letter-spacing:.09em}nav{gap:14px}
+.lead{padding:23px 0 21px}
+h1{font-size:clamp(34px,4.7vw,52px)}
+h2{font-size:clamp(23px,3.2vw,33px)}
+.lead p{font-size:17px;max-width:55em}
+.kicker{font-size:13px;color:var(--rust);letter-spacing:.11em;font-weight:700}
+#box{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#849c97}
+.sea{min-width:0;padding:16px 24px 18px;background:radial-gradient(ellipse at 50% 40%,#245356,#102e37 78%);color:#eefaef}
+.sea:last-child{background:radial-gradient(ellipse at 50% 40%,#254b5b,#152d40 78%)}
+.sea b{font-size:19px;color:#f9dcac;font-family:var(--serif)}
+.sea .row{font-size:14px;color:#bde1d7}
+.sea svg{display:block;width:100%;max-width:325px;height:auto;margin:auto}
+.sea svg text{font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+.sea svg .count{font-family:Georgia,serif}
+.foot{font-size:14px;color:#d3e8e1;text-align:center;min-height:26px}
+.report{display:flex;align-items:center;justify-content:center;gap:6px;margin:4px auto 9px}
+.report span{width:28px;border:1px solid #618485;font-weight:600;font-size:14px;line-height:1.7;color:#9fc1bc;border-radius:5px;text-align:center}
+.report .yes,.report .no{background:#fdd48b;border-color:#fdd48b;color:#51361e}
+.report .no{background:#b4e4d8;border-color:#b4e4d8;color:#103935}
+.shelf{padding:17px 25px}
+.line{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#phase{font:600 21px/1.4 var(--serif)}
+#clock{font-size:16px;font-weight:bold;white-space:nowrap}
+#bar{width:100%;margin:6px 0}
+.note{font-size:14px;color:#486661}
+#cue{margin:10px 0 3px;color:#28544e}
+#legend{border-top:1px solid #dbe4dc;padding:10px 0 0;margin-top:10px}
+#nextQ{padding:25px 28px}
+#nextQ p{font-size:15px;margin:10px 0}
+#nextQ select{min-width:160px}
+#nextQ .confirm{margin-top:14px}
+#table{display:flex;gap:6px;margin:8px 0 12px}
+#table button{flex:1;padding:7px 0;font-size:15px;min-width:0}
+#table button span{display:block;font-size:13px}
+#table button[aria-pressed=true]{background:var(--green);color:white}
+#custom[hidden],button[hidden],#table[hidden]{display:none}
+.tabs{padding:13px 22px;background:#fcf8ec;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;border-bottom:1px solid #e0d9cb}
+#question{font:600 19px var(--serif)}
+#stage{font-size:14px;color:var(--rust);font-weight:700}
+.gap{margin-top:14px}
+#log{display:grid;gap:6px;margin-top:16px}
+.entry{display:grid;grid-template-columns:3em minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:10px 14px;background:#e6f1eb;border-radius:8px;font-size:14px}
+.entry strong{font-family:var(--serif)}
+.entry i{color:#6c481e;font-style:normal}
+#answer{font-weight:bold;color:var(--green)}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:16px}
+.paper{padding:22px;border-radius:12px;background:#fefcf5;border:1px solid #d6dacf}
+.paper h3{font-size:21px;margin-bottom:9px}
+.paper p{font-size:15px}
+.paper strong{color:var(--rust)}
+.paper .sample{font:600 20px/1.55 ui-monospace,monospace;letter-spacing:.15em;color:#06645c}
+.tag{border:1px solid #c3d6cc;display:inline-block;margin:6px 3px 6px 0;padding:1px 6px;border-radius:5px;background:white;font-family:ui-monospace,monospace}
+#endnote{font:600 23px/1.65 var(--serif);text-align:center;margin:28px auto 0}
+button.warm{color:#853c27;border-color:#c89971;background:#fff1d7}
+#nextQ summary{padding-top:6px}
+@media(max-width:720px){body{font-size:15px}.lead{padding:17px 0}.lead p{font-size:15px}.compare{grid-template-columns:1fr}header{padding:11px 0 9px;gap:5px;font-size:13px}nav{font-size:13px}.sea{padding:11px 5px 12px}.sea .row{justify-content:center;gap:2px 8px;font-size:12px}.sea b{font-size:16px}.sea svg{min-width:0}.report{gap:2px;margin-top:3px}.report span{font-size:12px;line-height:1.5;border:none;width:16px}.foot{font-size:12px;min-height:20px}.tabs{padding:10px 13px}#question{font-size:17px}#phase{font-size:17px}#clock{font-size:14px}.shelf,#nextQ,.paper{padding:14px}.block{padding-top:23px}button,select{font-size:14px;padding:7px 10px}.entry{font-size:13px;grid-template-columns:2.2em minmax(0,1fr) auto auto;gap:6px;padding:8px}.note{font-size:13px}#endnote{font-size:19px}#table{gap:3px}}
+</style>
+</head>
+<body>
+<header><b>千年舟　/　COSMOGENESIS</b><nav><a href="#ring">听第一问</a><a href="#ask">接着追问</a><a href="#why">为什么</a></nav></header>
+<main>
+<section class="lead"><div class="kicker">ITG–023　·　离线实验</div>
+<h1>第十三把椅子</h1>
+<p>九只蚂蚁，九盏灯。今天允许轮流回答。先看第一圈的两只蚂蚁开口，再把答案传遍全船。等它们答完，你可以临时改主意，问另一件事。</p>
+</section>
+<section id="ring" class="lab">
+<div class="tabs"><span id="stage"></span><span id="question"></span></div>
+<div id="box">
+<div class="sea"><div class="row"><b>甲船</b><span id="startA"></span></div><svg id="a" viewBox="0 0 360 360" role="img" aria-label="甲船灯环"></svg><div class="report" id="ra"></div><div class="foot" id="fa"></div></div>
+<div class="sea"><div class="row"><b>乙船</b><span id="startB"></span></div><svg id="b" viewBox="0 0 360 360" role="img" aria-label="乙船灯环"></svg><div class="report" id="rb"></div><div class="foot" id="fb"></div></div>
+</div>
+<div class="shelf">
+<div class="row"><label id="phase" for="bar"></label><span id="clock"></span></div>
+<input id="bar" type="range" min="0" max="10" value="3">
+<div class="line">
+<button id="prev">上一步</button><button id="auto" class="main">播放</button><button id="next">下一步</button>
+<button id="stop">到首次开口</button><button id="last">到本轮终点</button><button id="another" class="warm">追问 ↓</button>
+</div>
+<p id="cue" aria-live="polite"></p>
+<p id="legend" class="note">灯内 1 是亮、0 是暗。外圈数字为座位，从上方顺时针数。珊瑚色圈标出此刻开口的蚂蚁。下排九格记下每一位说过的答案，横线表示还没开口。只有你看得见这份记录。</p>
+</div>
+</section>
+<section id="ask" class="block">
+<h2><span class="number">02</span>你还想问什么？</h2>
+<div class="lab card" id="nextQ">
+<p id="answer"></p>
+<p>现在，请把那把空椅子放在九号和一号之间。它标出一条可以暂时关闭的边。重新通行以后，椅子还能跟着灯一起走。它自己没有灯。</p>
+<div class="line"><label for="pattern">问出发时的亮灯数</label><select id="pattern"><option value="threshold">至少有几盏？</option><option value="odd">是奇数吗？</option><option value="exact">恰好有几盏？</option><option value="choose">自己勾选所有答「是」的灯数</option></select><select id="threshold" aria-label="选择亮灯数"></select></div>
+<div id="custom" hidden><div id="table"><button id="q0" aria-label="亮灯数是 0 时是否答是">0</button><button id="q1" aria-label="亮灯数是 1 时是否答是">1</button><button id="q2" aria-label="亮灯数是 2 时是否答是">2</button><button id="q3" aria-label="亮灯数是 3 时是否答是">3</button><button id="q4" aria-label="亮灯数是 4 时是否答是">4</button><button id="q5" aria-label="亮灯数是 5 时是否答是">5</button><button id="q6" aria-label="亮灯数是 6 时是否答是">6</button><button id="q7" aria-label="亮灯数是 7 时是否答是">7</button><button id="q8" aria-label="亮灯数是 8 时是否答是">8</button><button id="q9" aria-label="亮灯数是 9 时是否答是">9</button></div><small>绿色为「是」，白色为「否」。十个开关组成一道是非题。</small></div>
+<div class="line confirm"><button id="apply" class="main">带上椅子，接着问</button><button id="reset">重开两船</button></div>
+<p class="note" id="plan"></p>
+<div id="log" aria-live="polite"></div>
+<details><summary>两艘船有没有偷偷回到出发时？</summary><p>按「接着问」会先走完正在回放的这一轮，再从两船的终态开始。每轮先做八次有边界的相邻交换。上一轮的回答、座次号、屏幕上的统计都没有传给规则。每次追问开始前，椅子都放回初始位置。只有「重开两船」会取回两份原样。</p><p>为了方便观察，回放条可以倒着拖，旧画面只供你看。网页在本机计算，不会把答案发到网上。</p></details>
+</div>
+</section>
+<section class="block" id="why">
+<h2><span class="number">03</span>没有椅子，为什么读不出四盏？</h2>
+<p class="sub">请让甲船的四盏和乙船的两盏换一种坐法。每个人只能看左、己、右三盏灯。</p>
+<div class="compare">
+<div class="paper"><h3>甲船 · 四盏亮</h3><div class="sample" id="low4"></div><div id="views4"></div><p>每一只蚂蚁眼前的三盏灯，在乙船上都能找到一模一样的一组。</p></div>
+<div class="paper"><h3>乙船 · 两盏亮</h3><div class="sample" id="low2"></div><div id="views2"></div><p>两船的亮灯都互不相邻。这里允许的五种无标记更新只能让这样的画面平移或不动。</p></div>
+</div>
+<div class="line gap"><button id="shift">两船一起走一步</button><span class="note" id="cnt"></span></div>
+<p class="sub">若甲船上有人根据眼前的三盏灯说「至少四盏」，同一时刻乙船也会有人这样说。想保证每一声都正确，甲船就只能沉默。</p>
+<details><summary>条件和代价</summary>
+<p>每次问答时，九人座次固定。所有人同步按同一程序更新，无标记时每条更新对所有配置都要保数。只读当前三盏和公共节拍，没有私人的计数器。答话不参与下一步，也不要求每个人记住答过什么。</p>
+<p>空椅子提供一条能辨认、能开闭、能移动的边。它的位置和动作由预排的程序决定，不能根据灯数改变。通用读法会由开口时刻暴露精确灯数。它不能恢复最初是谁点的灯。</p>
+</details>
+</section>
+<p id="endnote">一盏也没有多点，能问的问题却多了。</p>
+</main>
+<footer><span>千年舟　·　荣弦 × 凌翼　/　2026.12.30</span><a href="#ring">回到灯圈 ↑</a></footer>
+<script>
+'use strict';
+const $=k=>document.getElementById(k), set=(k,s)=>$(k).textContent=s;
+const range=n=>Array.from({length:n},(_,i)=>i), lamps=s=>s.split('1').length-1;
+const bright='是',dark='否';
+const val=k=>Number(k)?bright:dark;
+const initial=['101110000','100010000'];
+const shift=s=>s[8]+s.slice(0,8);
+const near=(s,i)=>s[(i+8)%9]+s[i]+s[(i+1)%9];
+function move(s,cut=false){
+ return range(9).map(i=>{
+   let a=cut&&i===0?'0':s[(i+8)%9],b=cut&&i===8?'1':s[(i+1)%9];
+   return s[i]==='0'?a:b;
+ }).join('');
+}
+function script(s,q){
+ let arr=[],heard=Array(9).fill('-'),mark=-1;
+ function shot(phase,actors=[],result=null,j=-1){
+   const now=actors.map(i=>[i,result===null?val(s[i]):val(result)]);
+   for(const [i,v] of now)heard[i]=v;
+   arr.push({s,mark,now,heard:heard.slice(),phase,j});
+ }
+ if(q.type==='plain'){
+   for(let t=0;t<=10;t++){
+     if(t)s=move(s);
+     const speakers=t<3?[]:range(9).filter(i=>near(s,i)[0]===s[i]||near(s,i)[2]===s[i]);
+     shot(t<3?'warm':'listen',speakers);
+   }
+   return arr;
+ }
+ mark=8;shot('prepare');
+ for(let i=1;i<=8;i++){s=move(s,true);shot('sort')}
+ if(q.type==='threshold'){
+   for(let t=1;t<q.k;t++){s=shift(s);shot('turn')}
+   arr.pop();shot('pass',[mark]);
+   for(let j=1;j<9;j++){s=shift(s);mark=(mark+1)%9;shot('pass',[mark])}
+ }else{
+   arr.pop();
+   for(let j=0;j<9;j++){
+     if(j)s=shift(s);
+     for(let l=0;l<9;l++){
+       if(l){s=shift(s);mark=(mark+1)%9}
+       const edge=s[mark]+s[(mark+1)%9];
+       const seen=j===0?(edge==='00'?0:edge==='11'?9:-1):(edge==='01'?j:-1);
+       shot('scan',seen<0?[]:[mark],seen<0?null:q.bits[seen],j);
+     }
+   }
+ }
+ return arr;
+}
+const place=(i,r)=>[180+r*Math.sin(i*2*Math.PI/9),180-r*Math.cos(i*2*Math.PI/9)];
+const circle=(x,y,r,f,s='none',w=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="'+s+'" stroke-width="'+w+'"/>';
+const text=(x,y,v,c,z,k='')=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+z+'" fill="'+c+'" class="'+k+'">'+v+'</text>';
+function ring(f,id){
+ const h=lamps(f.s),done=f.heard.filter(x=>x!=='-').length;
+ let g=circle(180,180,123,'none','#71a39f',1.4)+circle(180,180,89,'none','#4a7775',1);
+ for(let i=0;i<9;i++){
+   const [x,y]=place(i,123),[l,w]=place(i,161),on=f.s[i]==='1',say=f.now.some(([n])=>n===i);
+   if(on)g+=circle(x,y,28,'#ffce72','none',0).replace('/>',' opacity="0.12"/>');
+   if(say)g+=circle(x,y,26,'none','#ff9274',4);
+   g+=circle(x,y,20,on?'#ffda90':'#14333e',on?'#ffedbd':'#96bdbb',1.6)+text(x,y+7,f.s[i],on?'#5b3716':'#c8e5df',22,'count')+text(l,w+6,i+1,'#e0eeed',17);
+ }
+ if(f.mark>=0){
+   const [x,y]=place(f.mark+.5,125);
+   g+='<g transform="translate('+x+' '+y+')">'+circle(0,0,17,'#ffc3a7','#ffeaca',1.5)+'<path d="M-7 -9V2H7V-9M-7 -5H7M-6 2V9M6 2V9M-8 2H8" fill="none" stroke="#642d24" stroke-width="2.4" stroke-linecap="round"/></g>';
+ }
+ g+=text(180,145,'亮灯数','#c8e4e0',17)+text(180,202,h,'#ffe0a2',58,'count')+text(180,232,done+' / 9 已开口','#d7eee5',17);
+ $(id).innerHTML=g;$(id).setAttribute('aria-label',(id==='a'?'甲船':'乙船')+'亮灯 '+h+' 盏，'+done+' 位已开口');
+ $('r'+id).innerHTML=f.heard.map(v=>'<span class="'+(v==='-'?'':v===bright?'yes':'no')+'">'+v+'</span>').join('');
+ set('f'+id,f.now.length?(f.now.length>3?f.now.length+' 位':f.now.map(([n])=>n+1).join('、')+' 号')+'说「'+f.now[0][1]+'」':'此刻无人开口');
+}
+let rounds=[],t=3,timer=null;
+const current=()=>rounds[rounds.length-1],last=()=>current().ships[0].length-1;
+const endWord=a=>a[a.length-1].s;
+function add(q){
+ const source=rounds.length?current().ships.map(endWord):initial.slice();
+ rounds.push({q,source,ships:source.map(s=>script(s,q))});
+}
+const tips={
+ warm:['先只传灯','所有相邻的 10 一起变成 01。前三步没走完，还不能凭两盏相同的灯判断多数。'],
+ listen:['同色相邻，才开口','相邻两盏同色，两端就能报出这个颜色。甲船上那一对暗灯在移动，看哪两位正好轮到。'],
+ prepare:['摆下空椅子','椅子放在九号与一号之间。从上一轮结束的灯色出发，这一次亮灯过不了这条边。'],
+ sort:['在椅子前排队','只交换没有跨过椅子的 10。走完八步，两船的亮灯都紧挨着椅子排在队尾。'],
+ turn:['挪灯，椅子暂时不动','重新打开边界，每一步全体把灯色交给顺时针的下一位。要问至少四盏，就把倒数第四盏送到椅子前。'],
+ pass:['让每个人遇见答案','椅子和整排灯每步一起顺时针挪一格。椅子前的那一位报出自己的灯色，亮就是「是」。'],
+ scan:['检查椅子两侧','灯和椅子一起转一圈，再把灯单独挪一格。每个相对位置对应一种候选灯数。']
+};
+function stop(){
+ if(timer!==null)clearInterval(timer);timer=null;set('auto','播放');
+}
+function play(){
+ if(timer!==null){stop();return}
+ if(t===last())t=0;
+ set('auto','暂停');render();
+ timer=setInterval(()=>{t++;render();if(t>=last())stop()},last()>30?240:630);
+}
+function go(k){stop();t=Math.max(0,Math.min(last(),k));render()}
+function render(){
+ const c=current(),f=c.ships[0][t];
+ ring(f,'a');ring(c.ships[1][t],'b');
+ set('startA','本轮起点 '+lamps(c.source[0])+' 盏亮');set('startB','本轮起点 '+lamps(c.source[1])+' 盏亮');
+ set('stage','第 '+rounds.length+' 问 · '+(c.q.type==='plain'?'无标记':'带一把空椅子'));
+ set('question',c.q.label);
+ let [title,cue]=tips[f.phase];
+ if(f.phase==='turn')cue='打开边界，让灯顺时针移 '+(c.q.k-1)+' 格。把倒数第 '+c.q.k+' 盏灯送到椅子前。';
+ if(f.phase==='scan'){
+  title='检查 '+(f.j===0?'全暗或全亮':f.j+' 盏亮');
+  cue=f.j===0?'初始一圈只查全暗或全亮。排好队的灯若两端相同，就全都相同。':'现在只寻找椅子前暗、椅子后亮的 01。若找到了，出发时恰有 '+f.j+' 盏亮。按题目作答，没找到就等。';
+ }
+ if(t===last())cue='这一问结束。甲船回答「'+f.heard[0]+'」，乙船回答「'+c.ships[1][t].heard[0]+'」。两船仍亮着 '+lamps(f.s)+' 盏和 '+lamps(c.ships[1][t].s)+' 盏。';
+ set('phase',title);set('cue',cue);set('clock',t+' / '+last()+' 步');
+ $('bar').max=last();$('bar').value=t;$('next').disabled=t===last();$('prev').disabled=t===0;
+ $('stop').disabled=!c.ships[0].some((x,i)=>i>t&&(x.now.length||c.ships[1][i].now.length));
+ set('stop',t===0?'首次开口':'下一次开口');
+ set('answer',t===last()?'两船都已答完。下一问直接取用此刻的灯。':'当前回放到第 '+t+' 步。继续追问会自动走完本轮。');
+ $('log').innerHTML=rounds.map(({q,ships},i)=>{
+   const done=i<rounds.length-1||t===last();
+   const reply=ships.map(z=>done?z[z.length-1].heard[0]:'…');
+   return '<div class="entry"><i>#'+(i+1)+'</i><strong>'+q.label+'</strong><span>甲 '+reply[0]+'</span><span>乙 '+reply[1]+'</span></div>';
+ }).reverse().join('');
+}
+let bits=range(10).map(h=>Number(h===2||h===4||h===7));
+function options(){
+ const type=$('pattern').value;
+ $('threshold').hidden=!['threshold','exact'].includes(type);
+ $('custom').hidden=type!=='choose';
+ for(let j=0;j<10;j++)$('q'+j).setAttribute('aria-pressed',String(!!bits[j]));
+ const k=+$('threshold').value;
+ set('plan',type==='threshold'?'本题用 '+(15+k)+' 步。8 步排队，挪灯 '+(k-1)+' 步，再让椅子跟灯走 8 步。':'本题用 88 步通用读法。9 圈各看 9 次，可以跳到下一次有人开口的时刻。');
+}
+function mode(){
+ const type=$('pattern').value;
+ const old=+$('threshold').value||4;
+ $('threshold').innerHTML=range(10).filter(h=>type==='exact'||h!==0).map(h=>'<option value="'+h+'">'+h+' 盏</option>').join('');
+ $('threshold').value=old;options();
+}
+function ask(){
+ const type=$('pattern').value,k=+$('threshold').value;
+ const b=type==='odd'?range(10).map(i=>i%2):type==='exact'?range(10).map(i=>Number(i===k)):bits.slice();
+ const setB=range(10).filter(i=>b[i]);
+ const label=type==='threshold'?'至少 '+k+' 盏亮吗？':type==='odd'?'亮灯数是奇数吗？':type==='exact'?'恰好 '+k+' 盏亮吗？':setB.length?'亮灯数在 '+setB.join('、')+' 里吗？':'任意灯数都答否';
+ stop();add({type,k,bits:b,label});go(0);$('ring').scrollIntoView({block:'start'});
+}
+function reset(){
+ stop();rounds=[];add({type:'plain',label:'至少五盏亮吗？'});$('pattern').value='threshold';mode();$('threshold').value=4;options();go(3);
+}
+$('auto').onclick=play;$('prev').onclick=()=>go(t-1);$('next').onclick=()=>go(t+1);
+$('last').onclick=()=>go(last());$('bar').oninput=()=>go(+$('bar').value);
+$('stop').onclick=()=>{let c=current();for(let i=t+1;i<=last();i++)if(c.ships.some(ship=>ship[i].now.length)){go(i);break}};
+$('another').onclick=()=>{stop();$('ask').scrollIntoView({block:'start'})};
+$('reset').onclick=()=>{reset();$('ring').scrollIntoView({block:'start'})};
+$('apply').onclick=ask;$('pattern').onchange=mode;$('threshold').onchange=options;
+for(let j=0;j<10;j++)$('q'+j).onclick=()=>{bits[j]=1-bits[j];options()};
+let small=['001010101','101000000'],d=0;
+function showLow(){
+ small.forEach((s,i)=>{
+  const j=i?2:4;set('low'+j,s);
+  $('views'+j).innerHTML=Array.from(new Set(range(9).map(k=>near(s,k)))).sort().map(tr=>'<span class="tag">'+tr+'</span>').join('');
+ });
+ set('cnt','当前走了 '+d+' 步');
+}
+$('shift').onclick=()=>{small=small.map(s=>move(s));d++;showLow()};
+reset();showLow();
+
+</script>
+</body></html>

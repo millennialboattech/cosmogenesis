@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>九盏灯 · 把账簿合上以后 · ITG-022</title>
+<style>
+:root{--paper:#f5f2e9;--ink:#163635;--muted:#4f6864;--green:#076861;--blue:#10373a;--rust:#a14a2c;--rule:#d4dbcf;--mint:#c6eee1;--gold:#ffd18d;--bright:#ff987b;--white:#fffef9;--serif:Georgia,"Noto Serif CJK SC","Songti SC",SimSun,serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.68 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(1120px,92%);margin:auto}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{padding:19px 0 14px;border-bottom:1px solid #bbc8bf;font-size:14px}
+.brand{display:flex;align-items:center;gap:10px;letter-spacing:.09em;font-weight:bold}
+nav{display:flex;gap:20px}
+a{color:var(--green);text-underline-offset:5px}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--serif);line-height:1.27}
+h1{font-size:clamp(36px,4.5vw,55px);letter-spacing:.04em}
+h2{font-size:clamp(25px,3vw,34px)}
+h3{font-size:23px}
+p{max-width:52em}
+.lead{padding:30px 0 24px}
+.lead p,.sub{color:var(--muted);margin-top:10px}
+.number{font:italic 1.08em Georgia;color:var(--rust);padding-right:.5em}
+.label{font-size:13px;letter-spacing:.075em;font-weight:700;color:var(--rust)}
+section{scroll-margin-top:20px}
+.lab{background:var(--white);border:1px solid var(--rule);border-radius:20px;overflow:hidden;box-shadow:0 9px 28px #253c3507}
+.stage{background:radial-gradient(ellipse at 46% 42%,#1d5453,#0d3033 78%);color:white;padding:17px 19px;display:flex;flex-direction:column;justify-content:space-between}
+.stage .row{font-size:14px;color:#d6eee4}
+#ring{width:100%;max-width:475px;display:block;margin:auto;overflow:visible}
+.play{padding:26px 30px;align-self:center;min-width:0}
+.play p,.note{font-size:15px;color:var(--muted)}
+.step{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+button,select,input{font:inherit;cursor:pointer;color:inherit}
+button,select{border-radius:8px;background:var(--white);border:1px solid #b8cac3;padding:8px 14px;font-size:15px;font-weight:550}
+button.main{background:var(--green);color:white;border-color:var(--green)}
+button:hover:enabled{box-shadow:inset 0 0 0 2px #4ba292}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ce7239;outline-offset:3px}
+button:disabled{opacity:.45;cursor:default}
+button.quiet{border:none;text-decoration:underline;text-underline-offset:4px;color:var(--green);padding:5px}
+table{border-collapse:collapse;width:100%;font-size:15px;text-align:right}
+.call{background:#eef5ef;border-left:3px solid #529084;border-radius:3px 9px 9px 3px;padding:12px 15px;margin:12px 0 14px}
+.call strong{display:block;font-size:18px;color:var(--ink);margin-bottom:3px}
+.call.split{background:#fff1db;border-color:#c47a3d}
+.gap{margin-top:14px}
+details{padding:14px 0;color:var(--muted);font-size:15px}
+summary{cursor:pointer;font-weight:bold;color:var(--green)}
+details p{margin:8px 0}
+.block{padding:42px 0 0}
+.card{padding:25px 30px;margin-top:19px}
+.track{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:15px}
+input[type=range]{width:100%;margin:0;accent-color:var(--green);height:32px;min-width:0}
+output{font:bold 24px var(--serif);color:var(--green);min-width:4em;text-align:right}
+footer{margin-top:36px;padding:22px 0 36px;border-top:1px solid #bbc8bf;color:var(--muted);font-size:14px}
+body{background:#f6f3eb}
+main,header,footer{width:min(1080px,92%)}
+header{color:#165652}
+.lead h1{font-size:clamp(31px,4.8vw,54px);letter-spacing:.045em}
+.lead p{max-width:60em}
+.stage{background:radial-gradient(ellipse at 50% 45%,#1d484b,#0d2836 80%);padding:19px 22px 21px}
+.screen{display:grid;grid-template-columns:45% 1fr}
+.screen>*{min-width:0}
+#ring{max-width:405px}
+#ring text,#curve text{font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+#ring .big{font-family:Georgia,serif}
+.under{color:#c2e5dc;text-align:center;font-size:14px}
+.dots,.rail{display:flex;align-items:center;gap:6px}
+.dots{margin:8px 0 15px}
+.dots button{min-width:0;flex:1;padding:5px 0;font:bold 17px/1.5 Georgia;color:#516965;background:#edf2ef;border-color:#d4dfdb}
+.dots button[aria-pressed=true]{background:#ffe1a2;color:#734012;border-color:#dbab53}
+.rail{margin:16px 0 10px}
+.rail button{padding:7px 0;flex:1;font-size:13px;border:1px solid #dce5de;color:#4b6763}
+.rail b{display:block;font:600 22px/1.2 Georgia}
+.rail button[aria-current=true]{background:#163e40;color:#ffda94;border-color:#163e40}
+.kicker{font-size:14px;color:#55736c}
+.call{min-height:109px}
+.call p{font-size:15px}
+.call.split{background:#fff2db}
+button[aria-pressed=true]{color:#fff;background:#116a60;border-color:#116a60}
+.select{margin-bottom:14px}
+.select button{font-size:14px;padding:7px 12px}
+#legend{color:#bfe4dc}
+#rule{min-height:1.7em;color:#21594d}
+#detail{padding:12px 22px;background:#fafbf6;border-top:1px solid #d4e0da}
+.bitrail{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin:10px 0}
+.bitrail div{background:#e3eee9;color:#195448;text-align:center;border-radius:6px;padding:4px 0;font-size:15px}
+.bitrail div b,.bitrail div small{display:block}
+.bitrail div b{font-size:17px}
+.bitrail div.on{background:#fee1ad;color:#803f15}
+.splitgrid{display:grid;grid-template-columns:1.18fr 1fr;align-items:center;gap:28px}
+#curve{display:block;width:100%;height:auto}
+.figure{font-size:clamp(30px,4vw,44px);font-family:Georgia;color:#10665e;line-height:1.3}
+.note{color:var(--muted);font-size:14px}
+#likelihood{margin:8px 0}
+#chance .track{margin-top:12px}
+#nextq{border-top:1px solid #d3dfd8;padding:16px 0 0;margin-top:15px}
+.boats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 15px}
+.boat{background:#14363f;color:#effaf5;padding:18px 20px;border-radius:13px}
+.boat h3{font-size:20px}
+.boat p{color:#c5e5e1;font-size:15px}
+.cabin{display:flex;align-items:center;gap:clamp(4px,.6vw,8px);margin:20px 0;min-height:26px}
+.cabin span{flex:1;max-width:31px;min-width:0;aspect-ratio:1;border:1px solid #8aadaa;border-radius:50%;color:#afd5d1;text-align:center;font:15px/1 Georgia;display:flex;align-items:center;justify-content:center}
+.cabin span.on{background:#ffda8b;color:#603814;border-color:#ffe2a7;box-shadow:0 0 11px #fcd67537}
+.cabin span.extra{outline:2px solid #83dbbf;outline-offset:2px}
+#how{margin:14px 0 0;font-size:15px;color:#335e55}
+.end{margin:34px 0 3px;text-align:center;font-family:var(--serif);font-size:clamp(20px,2.2vw,27px)}
+#counter{font-size:15px}
+#pause{margin-left:auto}
+footer{gap:7px}
+@media(max-width:885px){.play{padding:20px}.screen{grid-template-columns:41% 1fr}.stage{padding:15px}.rail{gap:4px}.rail button{font-size:12px}.splitgrid{gap:15px}.boat{padding:14px}.card{padding:20px}button{padding:7px 10px}}
+@media(max-width:740px){body{font-size:15px}.screen,.splitgrid,.boats{grid-template-columns:1fr}.lead{padding:20px 0}.block{padding-top:29px}.lead p{font-size:14px}.brand{font-size:13px}nav{gap:12px;font-size:13px}header{gap:6px;padding:12px 0}#ring{max-width:310px}.card,.play{padding:16px}.stage{padding:12px 15px}.call{min-height:0}.rail{margin-top:12px}.track{gap:8px}.track output{font-size:19px}.select button,button,select{font-size:14px}.under,.stage .row{font-size:13px}.cabin span{font-size:13px}.cabin{gap:5px}#detail{padding:11px 15px}.rail button{white-space:nowrap}#how{font-size:14px}.bitrail div small{font-size:11px}}
+@media(max-width:380px){main,header,footer{width:94%}.play,.card{padding:12px}.rail button{letter-spacing:-.04em}.dots{gap:4px}.select button,button{padding:7px 8px}.cabin span{font-size:11px}.boat{padding:12px}.cabin{gap:4px}}
+</style>
+</head>
+<body>
+<header><div class="brand">千年舟　/　COSMOGENESIS</div><nav><a href="#read">九盏灯</a><a href="#chance">等多久</a><a href="#query">再问一次</a></nav></header>
+<main>
+<section class="lead" id="read">
+<div class="label">ITG–022　·　关系与记忆　/　离线实验</div>
+<h1>把账簿合上以后</h1>
+<p>九位旅人，每人只有一盏灯。甲船出发时四盏亮、五盏暗。请在第九步停一停，猜猜他们最后会怎样回答「出发时，亮灯占多数吗？」</p>
+</section>
+<section class="lab">
+<div class="screen">
+<div class="stage">
+<div class="row"><span id="scene"></span><span id="legend"></span></div>
+<svg id="ring" role="img" aria-label="临时圆环上的九位旅人" viewBox="0 0 400 400"></svg>
+<p class="under" id="under"></p>
+</div>
+<div class="play">
+<div class="step select"><button id="reader" aria-pressed="true">十三步读出</button><button id="store" aria-pressed="false">只传递，每步换座</button><button id="reset" class="quiet">重放甲船</button></div>
+<div class="row"><b>出发的九盏灯</b><span class="kicker" id="source"></span></div>
+<div class="dots"><button id="b0" aria-label="切换第 1 位旅人的初态"></button><button id="b1" aria-label="切换第 2 位旅人的初态"></button><button id="b2" aria-label="切换第 3 位旅人的初态"></button><button id="b3" aria-label="切换第 4 位旅人的初态"></button><button id="b4" aria-label="切换第 5 位旅人的初态"></button><button id="b5" aria-label="切换第 6 位旅人的初态"></button><button id="b6" aria-label="切换第 7 位旅人的初态"></button><button id="b7" aria-label="切换第 8 位旅人的初态"></button><button id="b8" aria-label="切换第 9 位旅人的初态"></button></div>
+<div class="track"><label for="when">进度</label><input type="range" id="when" min="0" max="13" value="0" step="1"><output id="counter" for="when">0 / 13</output></div>
+<div class="step"><button id="back">上一步</button><button id="next" class="main">下一步 →</button><button id="pause">停在第九步</button><button id="end">到终点</button></div>
+<div id="rail" class="rail"><button id="j0"></button><button id="j1"></button><button id="j2"></button><button id="j3"></button><button id="j4"></button><button id="j5"></button></div>
+<p class="note" id="railNote"></p>
+<div class="call" id="call" aria-live="polite"><strong id="short"></strong><p id="takeaway"></p></div>
+<div class="row"><span class="kicker" id="seating"></span><button id="roll">换一套座次</button></div>
+</div>
+</div>
+<details id="detail" open>
+<summary>逐座核对这一步</summary>
+<p id="rule"></p>
+<div class="bitrail" id="cells"></div>
+<p class="note">从正上方顺时针读，每格上方依次是左邻、自己、右邻的旧灯色，下方是自己更新后的灯色。右邻在顺时针方向。圆环上的编号跟着旅人走。编号、计数和历史只给你看，更新只用三盏旧灯和公共规则。</p>
+</details>
+</section>
+<section class="block" id="chance">
+<h2><span class="number">02</span>如果只能做两步邻居</h2>
+<p class="sub">每次重新随机围成一圈。第一步，亮灯向右听，暗灯向左听。第二步，跟随三人中的多数。把滑块停在你愿意等待的那一次相遇。</p>
+<div class="lab card">
+<div class="splitgrid">
+<div>
+<svg id="curve" role="img" aria-label="相遇次数与全体读完概率" viewBox="0 0 490 256"></svg>
+<div class="track"><label for="meet">相遇次数</label><input type="range" id="meet" min="0" max="16" value="4"><output for="meet" id="times">4 次</output></div>
+</div>
+<div>
+<div class="step"><label for="start">出发时</label><select id="start"><option value="4">四比五</option><option value="3">三比六</option><option value="2">二比七</option><option value="1">一比八</option><option value="0">零比九</option></select></div>
+<div id="likelihood" aria-live="polite"><div id="prob" class="figure"></div><b>全体已经读完的概率</b></div>
+<p class="note" id="wait"></p>
+<p id="nextq">四盏灯连在一起时，有一种座次能让两步恰好复原。若每次都这样排，永远读不完。</p>
+</div>
+</div>
+<details><summary>这些数字怎样算出来？</summary>
+<p>最初有四盏亮时，一共 126 种摆法。一次相遇结束，63 种剩四盏，63 种剩三盏。对每种灯数分别穷举，再用独立均匀换座的概率逐次递推。图上每个点都是一次完整相遇后的结果，连线只帮助阅读。</p>
+<p>这里的随机性只来自换座。这个两步方案没有固定期限保证。上面的十三步方案需要的相遇长度依次为 3、3、3、1、3，可以承受任意换座。</p>
+</details>
+</div>
+</section>
+<section class="block" id="query">
+<h2><span class="number">03</span>答对以后，还能再问吗？</h2>
+<p class="sub">第 104 条记录，甲船亮四盏，乙船亮两盏。切换实验会重新准备两艘船。给每船加两位亮灯旅人，十一人中至少六盏亮，就意味着原来至少四盏亮。</p>
+<div class="lab card">
+<div class="step select"><button id="five">先问 ≥ 5</button><button id="four">用原样问 ≥ 4</button><button id="spent">答完 ≥ 5 再问 ≥ 4</button></div>
+<div class="boats"><div class="boat"><div class="row"><h3>甲船</h3><span>最初 4 盏亮</span></div><div id="boatA" class="cabin"></div><p id="outA"></p></div><div class="boat"><div class="row"><h3>乙船</h3><span>最初 2 盏亮</span></div><div id="boatB" class="cabin"></div><p id="outB"></p></div></div>
+<div class="track"><label for="qstep">读出进度</label><input type="range" id="qstep" min="0" max="7" value="7"><output for="qstep" id="qtime">7 / 7</output></div>
+<div class="step"><button id="qhome">从头看</button><button id="qnext">下一步 →</button><button id="qend" class="main">看回答</button><span class="kicker" id="qphase"></span></div>
+<div id="how" aria-live="polite"></div>
+<p class="note gap">这一组采用固定圆环。九人先传递三步，再按三人多数走四步。十一人先传递四步，再按多数走五步。青色外圈标出两位后来加入的旅人。</p>
+</div>
+</section>
+<p class="end">给明天还没问出的问题，留一份原样。</p>
+</main>
+<footer><span>千年舟　·　荣弦 × 凌翼　/　2026.12.26</span><a href="#read">回到九盏灯 ↑</a></footer>
+<script type="application/json" id="data">{"orders":[[1,2,3,4,5,6,7,8,9],[1,2,3,4,5,6,7,8,9],[1,2,7,8,3,4,5,9,6],[1,2,3,4,5,6,7,8,9],[1,2,3,4,5,6,7,8,9]],"plan":[[184,232,160],[184,184,174],[184,184,236],[128],[128,128,128]],"tails":[[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[1.0,0.5,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[1.0,0.9642857142857143,0.3673469387755102,0.07871720116618076,0.016867971678467306,0.0036145653596715652,0.0007745497199296212,0.0001659749399849188,3.556605856819689e-05,7.621298264613619e-06,1.6331353424172041e-06,3.499575733751152e-07,7.499090858038182e-08,1.606948041008182e-08,3.4434600878746754e-09,7.378843045445734e-10,1.5811806525955142e-10,3.3882442555618165e-11,7.26052340477532e-12,1.5558264438804258e-12,3.333913808315198e-13,7.144101017818282e-14,1.530878789532489e-14,3.2804545489981907e-15,7.02954546213898e-16,1.506331170458353e-16,3.2278525081250416e-17,6.916826803125089e-18,1.4821771720982334e-18,3.1760939402105006e-19,6.805915586165358e-20,1.4584104827497194e-20,3.1251653201779704e-21],[1.0,1.0,0.9821428571428571,0.6747448979591837,0.3767310495626822,0.19679951062057477,0.10020703799012316,0.05049079385502639,0.025328384397505656,0.012681975228036926,0.00634479826315077,0.0031732156992465934,0.0015867828284099844,0.0007934289096592824,0.0003967224895698462,0.00019836296651496704,9.91818521996358e-05,4.9591005158850526e-05,2.4795519520646543e-05,1.2397763390584973e-05,6.198882473205708e-06,3.0994414032985447e-06,1.5497207373697774e-06,7.748603763392827e-07,3.874301898098686e-07,1.9371509525641158e-07,9.685754770352234e-08,4.842877386790044e-08,2.421438693740863e-08,1.2107193469445405e-08,6.053596734881507e-09,3.026798367474783e-09,1.5133991837446835e-09]],"means":[0.0,1.0,1.5,2.4318181818181817,4.431818181818182]}</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), setText=(id,value)=>$(id).textContent=value;
+const D=JSON.parse($('data').textContent), A='101110000',B='100010000';
+const count=s=>s.split('1').length-1, seq=n=>Array.from({length:n},(_,i)=>i);
+const triple=(s,i)=>s[(i+s.length-1)%s.length]+s[i]+s[(i+1)%s.length];
+const apply=(s,r)=>seq(s.length).map(i=>(r >> parseInt(triple(s,i),2))&1).join('');
+const lamps=s=>count(s)+' 盏亮，'+(s.length-count(s))+' 盏暗';
+const lab={184:'亮灯听右邻，暗灯听左邻',232:'三盏中至少两盏亮',160:'两位邻居都亮',174:'右邻亮，或自己亮且左邻暗',236:'自己亮，或两位邻居都亮',128:'三盏全亮'};
+const makeOrder=(seed,j)=>{
+ let x=(Math.imul(seed+1,2246822519)+Math.imul(3266489917,j+1))>>>0;
+ let o=seq(9);
+ for(let i=8;i>0;i--){
+   x=(Math.imul(1664525,x)+1013904223)>>>0;
+   const t=Math.floor((x/4294967296)*(i+1));
+   [o[t],o[i]]=[o[i],o[t]];
+ }
+ return o;
+};
+function replay(s,store,seed){
+ let ids=seq(9), a=[{s,ids,group:0}], program=store?seq(16).map(()=>[184]):D.plan;
+ program.forEach((block,j)=>{
+   const o=(!store && seed===0)?D.orders[j].map(k=>k-1):makeOrder(seed,j);
+   ids=o.map(i=>ids[i]);s=o.map(i=>s[i]).join('');
+   block.forEach((r,k)=>{
+     let old=s;s=apply(s,r);
+     a.push({s,ids,r,old,group:j+1,first:k===0});
+   });
+ });
+ return a;
+}
+const pos=(i,r)=>[200+r*Math.sin(i*2*Math.PI/9),200-r*Math.cos(i*2*Math.PI/9)];
+function text(x,y,s,c='#c4dedb',size=16,cls=''){
+ return '<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+c+'" font-size="'+size+'" class="'+cls+'">'+s+'</text>';
+}
+function disk(x,y,r,fill,stroke='none',w=1){
+ return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'"/>';
+}
+function ring(f){
+ const h=count(f.s);
+ let svg='<defs><radialGradient id="halo"><stop stop-color="#ffdc87" stop-opacity=".34"/><stop offset="1" stop-color="#ffce6c" stop-opacity="0"/></radialGradient></defs>';
+ svg+=disk(200,200,141,'none','#6a9996',1.3)+disk(200,200,107,'none','#4d7776',0.8);
+ for(let i=0;i<90;i++){
+   const [x,y]=pos(i/10,111);svg+=disk(x,y,i%10?0.7:1.9,i%10?'#527978':'#9cccc1');
+ }
+ for(let i=0;i<9;i++){
+   const [x,y]=pos(i,141),[a,b]=pos(i,181),on=f.s[i]==='1';
+   if(on)svg+=disk(x,y,50,'url(#halo)');
+   svg+=disk(x,y,22,on?'#ffda88':'#12303c',on?'#fff0be':'#82aca8',1.5);
+   svg+=text(x,y+7,f.s[i],on?'#633a19':'#c7e0d9',21,'big')+text(a,b+5,'#'+(1+f.ids[i]),'#d2e7e1',15);
+ }
+ svg+=text(200,157,'此刻亮灯','#baddd5',15)+text(200,225,h,'#ffe1a2',72,'big')+text(200,257,'出发时亮 '+count(source)+' 盏','#e2f0ed',16);
+ $('ring').innerHTML=svg;
+ $('ring').setAttribute('aria-label',lamps(f.s)+'，从上往下顺时针为 '+f.s);
+}
+let source=A,store=false,seed=0,g=0,frames,marks;
+function update(){
+ const f=frames[g],h=count(f.s),n=count(source),last=frames.length-1;
+ ring(f);
+ setText('scene',g?'第 '+g+' 步　/　第 '+f.group+' 次相遇':'出发前　/　原座次');
+ setText('legend',g?'规则 '+f.r:'编号跟人走');
+ setText('under',g?(f.first?'本步开始一次新相遇':'继续与同一圈邻居相处'):'从正上方开始，沿顺时针读灯');
+ setText('source',n+' 盏亮 · 点按可改');
+ for(let i=0;i<9;i++){
+    const b=$('b'+i);b.textContent=source[i];
+    b.setAttribute('aria-pressed',String(source[i]==='1'));
+ }
+ $('reader').setAttribute('aria-pressed',String(!store));$('store').setAttribute('aria-pressed',String(store));
+ $('when').max=last;$('when').value=g; setText('counter',g+' / '+last);
+ $('next').disabled=g===last;$('back').disabled=g===0;$('end').disabled=g===last;
+ setText('pause',store?'走到第八步':'停在第九步');
+ marks.forEach((t,i)=>{
+   const b=$('j'+i);
+   b.innerHTML=(t?'第 '+t+' 步':'出发')+'<b>'+count(frames[t].s)+'</b>';
+   b.setAttribute('aria-current',String(t===g));
+ });
+ setText('railNote',store?'各时刻的亮灯总数。每一步都重新排座。':'相遇结束时的亮灯数。点击跳到那一刻。');
+ const flipped=(n>=5)!==(h>=5);
+ let title='',p='';
+ if(store){
+   title='总数守住了，还是 '+n+' 盏亮。';
+   p='每个相邻的 10 同时变成 01。注意旅人的编号，同一位旅人手里的灯色可以改变。';
+ }else if(g===0){
+   title='现在问的是出发时的多数。';
+   p='按「停在第九步」，先看此刻哪一边占多数。再走完最后四步。';
+ }else if(g===13){
+   title='全体回答「'+(h?'是':'否')+'」。';
+   p='出发时'+lamps(source)+'。九盏灯都给出了正确答案。把初态改掉，或换一套座次再试一次。';
+ }else if(g===9){
+   title=h===9?'九盏全亮，出发时亮灯占多数。':h+' 盏亮，出发时却是暗灯占多数。';
+   if(h<=4)title='暗灯还在，出发时暗灯占多数。';
+   p='此时，最初亮灯占多数的船已经全亮。其余船至少有两盏暗灯。接下来每盏暗灯都能让两位邻居变暗。';
+ }else if(g>=10){
+   title=h===9?'全亮会保持下去。':'暗灯正在向两边扩展。';
+   p='三盏都亮，自己才能继续亮。第十步后允许再换一次座，最后三步将完成读出。';
+ }else{
+   title=flipped?'眼前的多数已经翻转。':'这一步只用三盏旧灯。';
+   p=[null,'第一段结束，最初暗灯占多数的船最多亮两盏，另一类至少亮三盏。','第二段结束，两类船会分开到至多四盏与至少六盏。','第三段将把最初亮灯占多数的船推到全亮。看一看另一类船能亮到几盏。'][f.group];
+ }
+ $('call').className='call'+(flipped&&!store?' split':'');setText('short',title);setText('takeaway',p);
+ setText('seating',store||seed?'可重放座次 · '+(seed+1):'论文座次 · 第 6 步后换座');
+ setText('rule',g?'规则 '+f.r+'　'+lab[f.r]+'。':'这里显示初态。再走一步，就能检查新灯色从哪里来。');
+ $('cells').innerHTML=seq(9).map(i=>'<div class="'+(f.s[i]==='1'?'on':'')+'"><small>'+(g?triple(f.old,i):'#'+(i+1))+'</small><b>'+f.s[i]+'</b></div>').join('');
+}
+function jump(t){g=Math.max(0,Math.min(frames.length-1,t));update()}
+function rebuild(t){
+ frames=replay(source,store,seed);marks=store?[0,1,2,4,8,16]:[0,3,6,9,10,13];jump(t);
+}
+for(let i=0;i<9;i++)$('b'+i).onclick=()=>{source=source.slice(0,i)+(1-Number(source[i]))+source.slice(i+1);rebuild(0)};
+for(let i=0;i<6;i++)$('j'+i).onclick=()=>jump(marks[i]);
+$('when').oninput=()=>jump(+$('when').value);
+$('next').onclick=()=>jump(g+1);$('back').onclick=()=>jump(g-1);$('end').onclick=()=>jump(frames.length-1);
+$('pause').onclick=()=>jump(store?8:9);$('roll').onclick=()=>{seed++;rebuild(g)};
+$('reset').onclick=()=>{source=A;seed=0;store=false;rebuild(0)};
+$('reader').onclick=()=>{store=false;rebuild(0)};$('store').onclick=()=>{store=true;rebuild(0)};
+rebuild(0);
+
+function odds(){
+ const k=+$('start').value,t=+$('meet').value,ps=D.tails[k].slice(0,17).map(v=>1-v);
+ const X=i=>59+25*i,Y=p=>211-183*p;
+ const fmt=x=>(100*x).toFixed(4).replace(/\.?0+$/,'')+'%';
+ let svg='';
+ for(let p of [0,.25,.5,.75,1]){
+  svg+='<path d="M59 '+Y(p)+'h400" stroke="#d1ded7" fill="none"/>'+text(28,Y(p)+5,(100*p)+'%','#45645c',14);
+ }
+ for(let j=0;j<=16;j+=2)svg+=text(X(j),237,j,'#45645c',15);
+ const path=ps.map((v,i)=>(i?'L':'M')+X(i)+' '+Y(v)).join(' ');
+ svg+='<path d="'+path+'L459 211H59Z" fill="#c2e3d7" opacity=".5"/><path d="'+path+'" fill="none" stroke="#11655d" stroke-width="2.6"/>';
+ svg+='<path d="M'+X(t)+' 22V211" stroke="#ad502d" stroke-dasharray="5 5"/>';
+ ps.forEach((v,i)=>svg+=disk(X(i),Y(v),i===t?7:3.5,i===t?'#b2522a':'#15695f','#fffefa',1.5));
+ $('curve').innerHTML=svg;setText('prob',fmt(ps[t]));setText('times',t+' 次');
+ setText('wait','仍未读完的概率为 '+fmt(1-ps[t])+'。从出发算起，平均相遇 '+D.means[k].toFixed(3)+' 次读完。');
+ setText('nextq',k===4?'四盏灯连在一起时，有一种座次能让两步恰好复原。若每次都这样排，永远读不完。':k<3?'这个初态的少数灯数很少。最多 '+k+' 次相遇就能读完，换座不影响这个上限。':'三盏亮灯有 84 种摆法。其中 18 种在一次相遇后仍亮三盏。');
+}
+$('start').value=4;$('meet').value=4;$('start').onchange=odds;$('meet').oninput=odds;odds();
+
+function query(s,mode){
+ let q=[{s,label:'原样'}];
+ function read(n){
+   for(let i=1;i<=n*2-1;i++){
+    const r=i<n?184:232;
+    s=apply(s,r);q.push({s,label:(2*n+1)+' 人 · 规则 '+r});
+   }
+ }
+ if(mode!=='four')read(4);
+ if(mode!=='five'){s+='11';q.push({s,label:'加入两盏亮灯'});read(5)}
+ return q;
+}
+let mode='five',at=0,qa,qb;
+function show(t){
+ const last=qa.length-1;at=Math.min(last,Math.max(0,t));
+ for(const [name,arr] of [['A',qa],['B',qb]]){
+   const s=arr[at].s;
+   $('boat'+name).innerHTML=seq(s.length).map(i=>'<span class="'+(s[i]==='1'?'on':'')+(i>=9?' extra':'')+'">'+s[i]+'</span>').join('');
+   setText('out'+name,lamps(s)+(at===last?'　·　回答「'+(count(s)?'是':'否')+'」':''));
+ }
+ setText('qphase',qa[at].label);setText('qtime',at+' / '+last);
+ $('qstep').max=last;$('qstep').value=at;$('qnext').disabled=at===last;$('qhome').disabled=at===0;
+ setText('how',mode==='spent'&&at===7?'停在这里看一看。两艘船刚才都答对了，现在只留下了完全相同的九盏暗灯。':
+   mode==='five'?'两艘船都没有五盏亮灯。两船都应答「否」。完成这次读出，四和二的区别也随之消失。':
+   mode==='four'?'这次从两份未读过的原样开始。甲船加灯后有六盏亮，乙船只有四盏亮，所以两船的回答不同。':
+   '先让九人答完，再加两位亮灯旅人。第 7 步后两船已经一模一样，第二问无法恢复原来的区别。');
+}
+function ask(m){
+ mode=m;
+ for(const id of ['five','four','spent'])$(id).setAttribute('aria-pressed',String(m===id));
+ qa=query(A,m);qb=query(B,m);show(qa.length-1);
+}
+for(const m of ['five','four','spent'])$(m).onclick=()=>ask(m);
+$('qstep').oninput=()=>show(+$('qstep').value);$('qhome').onclick=()=>show(0);
+$('qnext').onclick=()=>show(at+1);$('qend').onclick=()=>show(qa.length-1);
+ask('five');
+
+</script>
+</body>
+</html>
