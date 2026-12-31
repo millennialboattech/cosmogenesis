@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>第七眼 · 千年舟 ITG-025</title>
+<style>
+:root{--ink:#17363b;--mut:#506665;--sea:#103239;--green:#006957;--line:#d4d9cb;--paper:#fffdf6;--serif:Georgia,"Songti SC","Noto Serif CJK SC",serif}
+*{box-sizing:border-box}body{background:#f2f0e6;color:var(--ink);margin:0;font:16px/1.66 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:94%;max-width:1030px;margin:auto}header,footer,.row,nav,.tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header{font-size:14px;padding:14px 0;border-bottom:1px solid #bac7bd}header b{letter-spacing:.1em}a,summary{color:var(--green);cursor:pointer}nav a{text-decoration:none}nav{gap:18px}h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--serif);line-height:1.4}h1{font-size:clamp(30px,4.5vw,47px)}h2{font-size:25px}h3{font-size:18px}.lead{padding:23px 0 18px}.lead p{color:var(--mut);margin-top:5px}.small,footer{font-size:14px;color:var(--mut)}.lead b{color:#944122}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:19px;overflow:hidden;box-shadow:0 6px 17px #142b2d05}
+.pad{padding:20px 23px}.tools{justify-content:flex-start;gap:7px}.bar{padding:13px 20px}label{font-size:15px;cursor:pointer}button,input,select{font:inherit;cursor:pointer;accent-color:var(--green)}button,select{color:var(--ink);background:#fffdf6;border:1px solid #b5c6bb;padding:7px 12px;border-radius:8px;font-size:15px;font-weight:600;max-width:100%}
+button:enabled:hover,select:hover{border-color:#177969;background:#ecf5ef}button.mainbtn,button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #db894a;outline-offset:3px}
+.deck{background:linear-gradient(119deg,#102e3b,#164642);color:#fbf9ed;padding:15px 22px}
+.kicker{color:#b5d7ce;font-size:14px}.kicker b{color:#ffe4a6;font-size:16px}
+.frames,.boat{display:grid;grid-template-columns:76px repeat(7,minmax(0,1fr));gap:8px;align-items:center;text-align:center}.frames{margin:13px 0 4px;color:#c4ded7;font-size:13px}.frames .current{color:#ffe3a3;font-weight:bold}.boat{padding:6px 0}
+.boat strong{font-family:var(--serif);font-size:19px}.shot{border:1px solid #73989145;border-radius:10px;background:#ffffff07;padding:12px 3px 7px;position:relative;overflow:hidden}.shot.now{background:#285250;border-color:#b6ddcb}.shot.key{border-color:#ffc57c;background:#574633}
+.shot.hidden{border:1px dashed #a8c0b651;color:#b0cdc8;background:#0e242c21}.shot small{font-size:14px;letter-spacing:.14em;font-family:ui-monospace,monospace;display:block;margin-top:6px}.shot .triple{display:flex;align-items:center;justify-content:center;gap:6%;height:23px}
+.triple i{display:block;width:min(23%,22px);aspect-ratio:1;background:#102932;border-radius:100%;border:1.5px solid #aac9c1}
+.triple i.on{background:#ffe19e;border-color:#fff2c9;box-shadow:0 0 10px #ffcf772e}.shot .out{box-shadow:inset 0 -3px #72d8c3}.shot .both{box-shadow:inset 0 -3px #ffae79}.shot.credited{border-bottom:3px solid #86e7d8;padding-bottom:5px}
+.deck .note{margin:8px 0 0;font-size:13px;color:#bedbd6}.strip{display:flex;align-items:center;gap:14px;margin:10px 0}.strip input{width:100%;min-width:0;height:25px;margin:0}.strip b{min-width:84px}#hint,#msg,.callout{padding:10px 14px;border-radius:8px;background:#f6ecd8;color:#754027;font-size:15px}
+.readouts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.read{background:#e8f1eb;border:1px solid #d8e3d9;padding:10px 14px;border-radius:11px}.read strong{color:#075c4d}.value{font:600 17px/1.4 system-ui,sans-serif}
+.read .small{margin-top:3px}.tag{font-size:14px;color:#5c4020}#worlds{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}#worlds[hidden]{display:none}.circle{background:var(--sea);padding:8px;color:#f8f2df;text-align:center;border-radius:13px}.circle svg{width:100%;max-width:263px;display:block;margin:auto}.circle b{font-size:15px}
+section+section{margin-top:20px}.pad>p,.pad>details{margin-top:11px}.index{font:italic 22px Georgia;color:#a24f2a;margin-right:10px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+.box{padding:13px;border:1px solid var(--line);border-radius:11px;background:#f6f6ed}.box p{margin-top:6px;font-size:15px}
+table{width:100%;border-collapse:collapse;text-align:center;margin:12px 0 6px;font-size:14px}td,th{border-bottom:1px solid #dce2d9;padding:6px 3px}th{color:#47645e}th:first-child,td:first-child{text-align:left}.marked{background:#dfefe6;font-weight:bold}
+#traceLine{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin:12px 0}.digit{text-align:center;min-width:0;border-radius:6px;padding:5px 0;background:#eff0e5;font-size:13px;color:#54605a}.digit b{display:block;font:600 19px Georgia;color:#16594d}.digit.end{background:#164641;color:#f7e1a2}.end b{color:white}
+#rec{font-size:14px}.mono{font-family:ui-monospace,monospace;color:#8a4021;overflow-wrap:anywhere}#autolog{max-height:300px;overflow:auto}#autolog table{margin-top:3px}.btns{margin:14px 0}
+summary{font-size:15px;font-weight:600}details p{margin-top:8px;color:var(--mut);font-size:15px}footer{border-top:1px solid var(--line);margin-top:22px;padding:15px 0 26px}
+@media(max-width:770px){.frames,.boat{grid-template-columns:45px repeat(7,minmax(0,1fr));gap:4px}.deck{padding:11px 9px}.pad,.bar{padding:13px}.boat strong{font-size:16px}.shot{padding:8px 1px 6px}.shot.credited{padding-bottom:4px}.shot .triple{height:17px}.shot small{font-size:12px}.read .small{font-size:13px}.read{padding:9px}.cols{grid-template-columns:1fr}.readouts{gap:6px}.lead{padding:14px 0}.lead p{font-size:14px}button,select,label{font-size:14px}button,select{padding:7px 9px}h2{font-size:22px}section+section{margin-top:15px}}
+@media(max-width:520px){body{font-size:15px}header{font-size:12px}nav{gap:7px}.frames,.boat{grid-template-columns:30px repeat(7,minmax(0,1fr));gap:3px}.deck{padding:10px 6px}.boat strong{font-size:13px}.frames{font-size:12px}.shot{border-radius:6px}.shot small{letter-spacing:0;font-size:12px;margin-top:4px}.shot .triple{height:12px}.triple i{border-width:1px;width:26%}.deck .note{font-size:12px}.kicker{font-size:12px}.kicker b{font-size:13px}.bar .row{gap:6px}.tools{gap:5px}.tools button{padding:6px 8px}.read strong,.value{font-size:15px}.read .row{gap:3px}.read .small{font-size:12px}#hint,#msg,.callout{padding:9px 10px;font-size:14px}td,th{font-size:12px;padding:6px 2px}.digit{font-size:11px}.digit b{font-size:16px}#traceLine{gap:2px}.circle{padding:4px}.circle b{font-size:13px}.small{font-size:13px}.box p{font-size:14px}}
+#stats,#rules{overflow-x:auto}.read .value{font-size:15px}.triple i{box-sizing:border-box}
+@media(max-width:440px){.boat,.frames{gap:2px;grid-template-columns:28px repeat(7,minmax(0,1fr))}.read .row{display:block}.read strong{display:block}.read{padding:7px}.read .value{font-size:14px}.kicker{gap:2px}.tools button{padding:6px;font-size:13px}#rules th{font-size:11px}.read .small{overflow-wrap:anywhere}}
+</style>
+</head>
+<body>
+<header><b>千年舟　·　ITG-025</b><nav><a href="#watch">观察</a><a href="#memory">记忆</a><a href="#free">不报时</a></nav></header>
+<main>
+<div class="lead"><h1>第七眼</h1><p>坐在 9 号的位置。左右各看一盏，加上自己。<b>整圈恰好只有一对同色相邻的灯吗？</b> 先别揭开整圈，试着凭眼前的记录作答。</p></div>
+<section class="card" id="watch">
+<div class="bar row">
+<div class="tools"><label for="pair">和甲船比较</label><select id="pair"><option value="C">丙船 · 新对照</option><option value="B">乙船 · 上一站</option><option value="D">丁船 · 反色</option></select></div>
+<label><input type="checkbox" id="show"> 揭开两艘船的整圈</label>
+</div>
+<div class="deck">
+<div class="row kicker"><b id="seatTitle">9 号的两段观察</b><span>每格从左到右为左邻、自己、右邻</span></div>
+<div class="frames" id="head"></div><div class="boat" id="a"></div><div class="boat" id="b"></div>
+<p class="note">金色为亮，深色为暗。数字 1 表示亮，0 表示暗。下沿青线标出这一拍计入的同色边。屏幕保留的整排记录只供你复盘。</p>
+</div>
+<div class="bar">
+<div class="strip"><b id="clock"></b><input type="range" min="1" max="7" value="6" id="bar" aria-label="观察拍数"></div>
+<div class="row">
+<div class="tools"><button id="start">第一拍</button><button id="prev">退一拍</button><button id="next" class="mainbtn">再看一拍</button><button id="reset">回到关键一幕</button></div>
+<div class="tools"><label for="seat">座位</label><select id="seat"><option value="0">1 号</option><option value="1">2 号</option><option value="2">3 号</option><option value="3">4 号</option><option value="4">5 号</option><option value="5">6 号</option><option value="6">7 号</option><option value="7">8 号</option><option value="8">9 号</option></select></div>
+</div>
+<div class="readouts"><div class="read" id="aInfo"></div><div class="read" id="bInfo"></div></div>
+<p id="hint" role="status"></p>
+<div id="worlds" hidden><div id="fullA" class="circle"></div><div id="fullB" class="circle"></div></div>
+<details><summary>从哪一拍开始？这里说的「知道」是什么意思？</summary>
+<p>九盏灯按同一方向传递，所有 10 同时换成 01。先传三步，少数颜色已经互相隔开。第 3 步的画面记作观察第 1 拍，第 7 拍即原来的第 9 步。甲、乙取自第 24 站。丙是新加的三亮对照，丁取甲的逐位反色。可以在任意稳定画面开始观察。</p>
+<p>每个人都知道规则和环长，看不到船名、座号、他人记忆或其他灯。界面列出所有与完整经历相容的同色边数。一种经历若在答案相反的两圈都可能出现，就还不能确定。另列的三个记忆状态只够完成这次是非判断，没有存下全部经历。</p></details>
+</div>
+</section>
+<noscript>请下载本页，用启用 JavaScript 的浏览器打开。</noscript>
+<section class="card pad" id="memory">
+<h2><span class="index">01</span>只记零、一、至少二</h2>
+<p>同色的弧总会绕过你。前六拍只数即将离开的那一侧，最后一拍把两侧都数进去。一旦记到两处，余下的数字可以忘掉。</p>
+<div class="cols">
+<div class="box"><h3>前六拍，每拍只数离开的一侧</h3><p>暗暗向顺时针走，看自己和右邻是否都暗。亮亮向逆时针走，看左邻和自己是否都亮。两者满足其一就加一。</p></div>
+<div class="box"><h3>第七拍，补上眼前另一条边</h3><p>七拍合起来检查了八条不同的边。环上同色边的总数一定是奇数。八条中至多一处同色，就能断定全环恰好一处。否则至少有三处。</p></div>
+</div>
+<details open><summary>还有多少种排列无法判定？</summary><div id="stats"></div>
+<p>从 512 种编号初态分别传三步，再在同一座位观察。表中按初态计数，不合并后来相同的画面。第二行保留完整经历，第三行只看眼前三盏。点击上方的「再看一拍」可同步切换高亮。</p></details>
+</section>
+<section class="card pad">
+<h2><span class="index">02</span>如果只准记一个比特</h2>
+<p>只剩 0 和 1 两种状态，允许公共时钟每拍指定一行新规则。下面用同一个座位，重放所选船只的十二拍实验。第十二拍的结果才用来回答。</p>
+<div class="tools btns"><label for="chosen">重放</label><select id="chosen"><option value="A">甲船</option><option value="C">丙船</option><option value="B">乙船</option><option value="D">丁船</option></select><span id="which" class="small"></span></div>
+<div id="traceLine"></div><p id="msg"></p>
+<details><summary>展开一比特的十二行规则</summary><div id="rules"></div><p>按眼前三灯找到列。格中两位数字分别表示旧记忆为 0、1 时应写入的新值。初值是 0。换行依靠公共节拍。第十二行写入 1 代表唯一，0 代表不唯一。随附的复算程序也检查了为什么十一拍不够。</p></details>
+</section>
+<section class="card pad" id="free">
+<h2><span class="index">03</span>把报时人也请回船舱</h2>
+<p>仍重放上方所选的船与座位。保证已经进入稳定阶段，但不告诉蚂蚁现在是第几拍。它只在「等待、0、1、2、3」之间切换。第一次有把握时开口，然后停止。五个等待状态是一种可行方案。</p>
+<div class="tools btns"><label for="phase">推迟几拍才睁眼</label><select id="phase"><option value="0">0 拍</option><option value="1">1 拍</option><option value="2">2 拍</option><option value="3">3 拍</option><option value="4">4 拍</option><option value="5">5 拍</option><option value="6">6 拍</option><option value="7">7 拍</option><option value="8">8 拍</option></select><span id="pLabel" class="small"></span></div>
+<div id="autolog"></div><p id="rec" class="callout"></p>
+<details><summary>为什么数 010 有用？</summary>
+<p>稳定后同色弧之间隔着奇数格。遇到 000 或 111，立即知道有多处。其余时候等第一条弧离开。看到 100 时从 0 起数，看到 110 时从 1 起数，这是为了对齐两种移动方向。以后每遇到 010 就加一。</p>
+<p>若先到 4，就有足够长的交替区间，可以报唯一。若先看见下一条弧进入，即看到 001 或 011，就报不唯一。在九盏灯上，多处弧的间距至多七格，独一处的弧要走九格才回来。表中的拍数是给读者核对的，蚂蚁用不到它。</p></details>
+</section>
+<section class="card pad">
+<h2><span class="index">04</span>如果连九盏这个数都不知道</h2>
+<p>试把甲船的灯色首尾相接抄三遍，组成二十七盏灯的环。相应座位的三灯经历会永远相同。九灯环有一条弧，二十七灯环却有三条。</p>
+<p><b>这一次，再多的记忆也等不到两段经历分开的那一拍。</b></p>
+</section>
+<footer><span>千年舟 · 荣弦与凌翼 · 2026.12.31</span><a href="#watch">回到第七眼 ↑</a></footer>
+</main><script>
+'use strict';
+const $=id=>document.getElementById(id),put=(id,x)=>$(id).textContent=x;
+const seq=n=>Array.from({length:n},(_,i)=>i),wrap=i=>(i+9)%9,idx=seq(9);
+const boats={A:['甲船','010101010'],C:['丙船','000101010'],B:['乙船','000100010'],D:['丁船','101010101']};
+const rules=[["00", "10", "10", "00", "10", "10", "00", "10"], ["01", "00", "11", "01", "01", "10", "11", "00"], ["10", "10", "01", "01", "01", "10", "01", "01"], ["10", "01", "01", "01", "00", "10", "01", "01"], ["10", "10", "10", "01", "10", "10", "10", "00"], ["00", "10", "10", "01", "01", "01", "10", "00"], ["00", "10", "01", "10", "10", "01", "01", "00"], ["00", "10", "10", "01", "10", "10", "01", "11"], ["00", "01", "01", "10", "10", "10", "01", "00"], ["00", "10", "01", "10", "01", "10", "10", "00"], ["00", "10", "01", "01", "10", "01", "01", "00"], ["00", "01", "10", "10", "01", "01", "01", "00"]];
+function step(s){return idx.map(i=>s[i]==='0'?s[wrap(i-1)]:s[wrap(i+1)]).join('')}
+const view=(s,i)=>s[wrap(i-1)]+s[i]+s[wrap(i+1)],bonds=s=>idx.filter(i=>s[i]===s[wrap(i+1)]);
+function journey(s,i,m){
+ const list=[];
+ for(let j=0;j<m;j++){list.push({s,v:view(s,i)});s=step(s)}
+ return list;
+}
+const depart=v=>Number(v.endsWith('00')||v.startsWith('11'));
+const enter=v=>Number(v.startsWith('00')||v.endsWith('11'));
+function scan(h){
+ let c=0;
+ return h.map(({v},i)=>{
+  const change=depart(v)+(i===6?enter(v):0),before=c;
+  c=Math.min(2,c+change);
+  return {before,change,after:c};
+ });
+}
+function runBit(h){
+ let b=0;
+ return rules.map((row,j)=>{b=Number(row[parseInt(h[j].v,2)][b]);return b});
+}
+function local(h){
+ let c='等待';const timeline=[];
+ for(const {v} of h){
+  let why='',answer=null,before=c;
+  if(v==='000'||v==='111'){answer=false;why='同时看见两条弧'}
+  else if(depart(v)){c=v==='100'?0:1;why='弧刚离开，开始数'}
+  else if(c==='等待'){why='等第一条弧离开'}
+  else if(enter(v)){answer=false;why='下一条弧先到了'}
+  else if(v==='010'){c++;why='看见 010，加一';if(c===4){answer=true;why='计到 4，间隔足够长'}}
+  else why='保持';
+  timeline.push({v,before,after:answer===null?c:answer?'唯一':'多处',why});
+  if(answer!==null)return {answer,timeline};
+ }
+ throw Error('缺少回答');
+}
+const keyOf=h=>h.map(v=>v.v).join('');
+const possible=seq(7).map(()=>new Map()), all=[], raw=new Set();
+for(let w=0;w<512;w++){
+ let s=w.toString(2).padStart(9,'0');
+ for(let t=0;t<3;t++)s=step(s);
+ const h=journey(s,8,16),q=bonds(s).length;
+ raw.add(s);all.push({h,q});
+ for(let j=0;j<7;j++){
+  const key=keyOf(h.slice(0,j+1)),p=possible[j];
+  if(!p.has(key))p.set(key,new Set());
+  p.get(key).add(q);
+ }
+ if((scan(h.slice(0,7))[6].after<2)!==(q===1) || runBit(h)[11]!==Number(q===1)||local(h).answer!==(q===1))throw Error('交叉核对失败');
+}
+const unclear=p=>p.has(1)&&p.size>1;
+const stats=seq(7).map(j=>[
+ all.filter(({h})=>unclear(possible[j].get(keyOf(h.slice(0,j+1))))).length,
+ all.filter(({h})=>unclear(possible[0].get(h[j].v))).length
+]);
+function lampText(v){return [...v].map(x=>x==='1'?'亮':'暗').join('、')}
+let k=6,seat=8;
+function drawRow(code,id){
+ const [name,s]=boats[code],h=journey(s,seat,7),counter=scan(h),p=possible[k-1].get(keyOf(h.slice(0,k)));
+ const content=h.map(({v},j)=>{
+  if(j>=k)return '<div class="shot hidden"><div class="triple">?</div><small>···</small></div>';
+  const bulbs=[...v].map(c=>'<i class="'+(c==='1'?'on':'')+'"></i>').join('');
+  return `<div class="shot ${j===k-1?'now':''} ${j===6?'key':''} ${counter[j].change?'credited':''}" title="第 ${j+1} 拍 · ${lampText(v)} · 计入 ${counter[j].change} 处"><div class="triple">${bulbs}</div><small>${v}</small></div>`;
+ }).join('');
+ $(id).innerHTML='<strong>'+name+'</strong>'+content;
+ const decision=unclear(p)?'还不能确定':p.has(1)?'确定唯一':'确定有多处';
+ const c=counter[k-1],txt=x=>x===2?'至少 2':String(x);
+ $(id+'Info').innerHTML=`<div class="row"><strong>${name}</strong><b class="value">${decision}</b></div><div class="small">相容的同色边数　${[...p].sort().join('、')}</div><div class="small">${k===7?'末拍结算':'三态记忆'}　${txt(c.before)} + ${c.change} → ${txt(c.after)}</div>`;
+ return {s:h[k-1].s,h,key:keyOf(h.slice(0,k))};
+}
+const point=(i,r)=>[136+r*Math.sin(2*Math.PI*i/9),136-r*Math.cos(2*Math.PI*i/9)];
+function circle(s,i){
+ const qs=bonds(s);
+ let g='<svg viewBox="0 0 272 272" role="img" aria-label="从一号起 '+s+'"><circle cx="136" cy="136" r="91" stroke="#73928d" fill="none"/>';
+ for(const j of qs){
+  const a=point(j+.24,108),b=point(j+.76,108);
+  g+=`<path d="M${a.join(' ')}A108 108 0 0 1 ${b.join(' ')}" fill="none" stroke="${s[j]==='0'?'#81e7d8':'#ffad7d'}" stroke-width="5" stroke-linecap="round"/>`;
+ }
+ for(const j of idx){
+  const [x,y]=point(j,91),lit=s[j]==='1',seen=[i,wrap(i-1),wrap(i+1)].includes(j);
+  g+=`<circle cx="${x}" cy="${y}" r="15" fill="${lit?'#ffdf95':'#102932'}" stroke="${j===i?'#ff916d':seen?'#78f5dc':'#a6bcb5'}" stroke-width="${seen?3:1}"/>
+  <text x="${x}" y="${y+5}" font-size="15" text-anchor="middle" fill="${lit?'#56351d':'#e2f0e9'}">${j+1}</text>`;
+ }
+ return g+`<g text-anchor="middle" fill="#f7f2d9"><text x="136" y="133" font-size="29">${qs.length} 处</text><text x="136" y="156" font-size="15" font-family="monospace">${s}</text></g></svg>`;
+}
+function draw(){
+ const code=$('pair').value,other=boats[code][0],a=drawRow('A','a'),b=drawRow(code,'b');
+ $('bar').value=String(k);$('prev').disabled=k===1;$('next').disabled=k===7;
+ put('clock','第 '+k+' / 7 拍');put('seatTitle',(seat+1)+' 号的两段观察');
+ $('head').innerHTML='<span>拍数</span>'+seq(7).map(i=>`<span class="${i===k-1?'current':''}">${i+1}</span>`).join('');
+ let msg;
+ if(code==='C'&&seat===8&&k===7) msg='甲船是 101，丙船是 001。丙船新出现的 00 在左边。连同第一拍右边见过的 00，已经找到两处，因而排除了唯一。';
+ else if(a.key===b.key) msg='到这一拍，两位观察者看见的每一格都相同。'+(code==='C'&&seat===8&&k===6?'如果必须现在作答，两人就得说同一句话。请点「再看一拍」。':'相容的总数也相同。');
+ else msg='第一处分歧发生在第 '+(a.h.findIndex((x,j)=>x.v!==b.h[j].v)+1)+' 拍。分清这两艘船，还要检查其他可能的船是否给出相反答案。';
+ put('hint',msg);
+ $('worlds').hidden=!$('show').checked;
+ $('fullA').innerHTML='<b>甲船 · 第 '+k+' 拍</b>'+circle(a.s,seat);
+ $('fullB').innerHTML='<b>'+other+' · 第 '+k+' 拍</b>'+circle(b.s,seat);
+ $('stats').innerHTML='<table>'+['观察拍数','保留经历','只看当下'].map((label,j)=>'<tr><th>'+label+'</th>'+stats.map((p,i)=>'<td class="'+(i===k-1?'marked':'')+'">'+(j?p[j-1]:i+1)+'</td>').join('')+'</tr>').join('')+'</table>';
+ drawMore();
+}
+function drawMore(){
+ const [name,s]=boats[$('chosen').value],delay=Number($('phase').value),h=journey(s,seat,25);
+ const bits=runBit(h),u=local(h.slice(delay));
+ put('which',name+' · '+(seat+1)+' 号');
+ $('traceLine').innerHTML=bits.map((b,j)=>`<div class="digit ${j===11?'end':''}" title="第 ${j+1} 拍，看到 ${h[j].v}，写入 ${b}">${j+1}<b>${b}</b></div>`).join('');
+ put('msg',`上排是拍数，下排是每次写入的比特。第十二拍得到 ${bits[11]}，所以${bits[11]?'恰有一处':'有多处'}。中途的 0 和 1 还不能这样解释。`);
+ put('pLabel',name+' · '+(seat+1)+' 号 · 自己看了 '+u.timeline.length+' 拍');
+ $('autolog').innerHTML='<table><thead><tr><th>观察</th><th>三灯</th><th>本地状态</th><th>依据</th></tr></thead><tbody>'+u.timeline.map((v,j)=>`<tr class="${j===u.timeline.length-1?'marked':''}"><td>${j+1}</td><td class="mono">${v.v}</td><td>${v.before} → ${v.after}</td><td>${v.why}</td></tr>`).join('')+'</tbody></table>';
+ put('rec','从睁眼起，第 '+u.timeline.length+' 拍开口。'+(u.answer?'恰好一处。':'至少三处。')+' 试着调整睁眼时间，看看要等多久。');
+}
+$('rules').innerHTML='<table><tr><th>拍</th>'+seq(8).map(i=>'<th>'+i.toString(2).padStart(3,'0')+'</th>').join('')+'</tr>'+rules.map((r,i)=>'<tr><td>'+(i+1)+'</td>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>';
+function jump(j){k=Math.min(7,Math.max(1,j));draw()}
+function reset(){seat=8;$('seat').value='8';$('pair').value='C';$('chosen').value='A';$('phase').value='0';$('show').checked=false;jump(6)}
+$('bar').oninput=()=>jump(Number($('bar').value));
+$('start').onclick=()=>jump(1);$('prev').onclick=()=>jump(k-1);$('next').onclick=()=>jump(k+1);$('reset').onclick=reset;
+$('pair').onchange=draw;$('show').onchange=draw;
+$('seat').onchange=()=>{seat=Number($('seat').value);draw()};
+$('phase').onchange=drawMore;$('chosen').onchange=drawMore;
+reset();
+
+</script></body></html>

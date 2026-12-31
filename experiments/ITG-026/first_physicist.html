@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>第一位物理学家 · 千年舟 ITG-026</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#163b3f;--dark:#112f39;--pine:#12655e;--soft:#56716e;--gold:#ffd68a;--line:#d3ded5;--rust:#9b4227;--paper:#fffdf6}
+body{margin:0;color:var(--ink);background:#f2f2e9;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(1020px,94%);margin:0 auto 35px}
+header,.row,.controls,.scenario,.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{padding:26px 0 18px}
+small,.meta,.eyebrow,footer{font-size:13px;letter-spacing:.035em;color:var(--soft)}
+.eyebrow{font-weight:700;letter-spacing:.12em;color:var(--pine)}
+h1,h2,h3,p{margin:0}
+h1,h2,.verdict{font-family:"Noto Serif CJK SC","Songti SC",SimSun,serif;font-weight:700}
+h1{font-size:clamp(1.85rem,5vw,2.6rem);letter-spacing:.03em;line-height:1.35;margin:4px 0}
+h2{font-size:1.32rem}h3{font-size:1rem}
+button,select,summary,input{cursor:pointer}
+button,select{font:inherit;font-size:15px;font-weight:600;min-height:42px;border-radius:10px;border:1px solid #b6c9c2;padding:8px 14px;color:var(--ink);background:var(--paper);max-width:100%}
+button:hover:not(:disabled),select:hover{border-color:var(--pine);box-shadow:0 1px 0 var(--pine)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #dd9840;outline-offset:3px}
+button:disabled{opacity:.45;cursor:default}button[aria-pressed=true]{color:white;background:var(--pine);border-color:var(--pine)}
+button.cta{color:#172f36;background:var(--gold);border-color:var(--gold);min-width:172px}
+.scenario{justify-content:flex-start;margin-bottom:14px;gap:8px}
+.scenario button{flex:0 1 auto}
+.scenario #reset{margin-left:auto}
+.deck,.panel,details{background:var(--paper);border:1px solid var(--line);border-radius:18px;margin:12px 0}
+.deck{overflow:hidden;box-shadow:0 10px 26px #14362c09}
+.night{background:radial-gradient(ellipse at 70% 15%,#20494e,transparent 60%),var(--dark);padding:20px clamp(14px,3vw,30px);color:#f8fcf2}
+.night .meta{color:#bbd7d2}
+.night .row{border-bottom:1px solid #456567;padding-bottom:15px}
+#clock{color:var(--gold);font:bold 17px ui-monospace,monospace}
+.twins{display:grid;grid-template-columns:1fr 1fr;text-align:center;margin:20px 0}
+.window:first-child{border-right:1px solid #416165}
+.window h3{font-weight:500;color:#e8f4e7}
+.triple{display:flex;justify-content:center;gap:clamp(10px,2vw,24px);margin:18px 0 0}
+.light{display:grid;justify-items:center;gap:4px;color:#c7dbd8;font-size:.81rem}
+.bulb{width:clamp(29px,6vw,50px);aspect-ratio:1;border:2px solid #87aaa9;background:#0d252e;border-radius:50%;display:grid;place-items:center;font:600 clamp(15px,2.6vw,22px) monospace;color:#d5e5e1}
+.on{background:#ffdf96;color:#46311a;border-color:#fff0bd;box-shadow:0 0 23px #ffcb5955}
+.unknown{background:transparent;border-style:dashed;color:#bbd7d2}
+.controls{justify-content:center}
+.bar{padding-top:14px;flex-wrap:nowrap}.bar input{flex:1;min-width:40px;accent-color:var(--gold)}
+.night button:not(.cta){background:transparent;color:#e0eee8;border:1px solid #729592}
+.night button:hover:not(:disabled){border-color:white;box-shadow:none}
+.note,.panel,details{padding:18px clamp(14px,3vw,30px)}
+.note{display:grid;grid-template-columns:1.15fr 1fr;align-items:start;gap:22px}
+.verdict{font-size:1.23rem;margin:4px 0}
+#badge{display:inline-block;color:var(--pine);font-weight:700;font-size:14px}
+#badge.miss{color:var(--rust)}
+#story{font-size:15px}
+code,.mono,td{font-family:ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
+.tokens{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+.tokens span{font:600 15px ui-monospace,monospace;background:#e9efe8;padding:5px 9px;border-radius:6px}
+.tokens .best{background:var(--pine);color:white}.tokens .gone{background:#f8e6d9;text-decoration:line-through;color:var(--rust)}
+summary{font-weight:700;list-style-position:outside;margin-left:18px}
+details[open] summary{margin-bottom:14px}
+details p+p,.panel p+p{margin-top:9px}
+#trace{padding:9px 0;font-size:14px;display:flex;gap:6px;flex-wrap:wrap}
+#trace span{border-radius:6px;padding:4px 6px;border:1px solid var(--line)}
+#trace .now{background:#ffe8b9;border-color:#e9cc87}
+.seats{display:flex;gap:4px;flex-wrap:wrap;padding:8px 0}
+.seat{font:600 12px monospace;color:var(--ink);display:inline-grid;place-items:center;border-radius:50%;width:24px;height:24px;border:1px solid #8ca6a2}
+.seat.lit{background:var(--gold);border-color:#c59b4e}.seat.player{outline:2px solid var(--pine);outline-offset:0}
+#truth{border-left:4px solid #81a59a;padding:10px 14px;background:#edf2ed;border-radius:4px;margin-top:15px}
+[hidden]{display:none!important}
+.selectors{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:12px 0}
+.selectors label{font-size:14px;color:var(--soft);display:grid;gap:4px}
+label input{accent-color:var(--pine);width:18px;height:18px;vertical-align:middle}
+.scroll{overflow:auto}table{border-collapse:collapse;text-align:center;width:100%;font-size:14px;white-space:nowrap;margin:10px 0}
+td,th{padding:6px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:500;color:var(--soft)}
+tr.mark{background:#fceac1}tr.focus{background:#dbeee8}
+td:first-child{text-align:left;font-family:inherit}
+footer{text-align:center;padding:12px}
+#why{margin-top:7px}
+@media(max-width:670px){
+ header{padding-top:15px}.note{grid-template-columns:1fr;gap:12px}.controls{gap:6px}
+ button,select{font-size:14px;padding:7px 10px}
+ .window h3{font-size:14px}.scenario #reset{margin-left:0}
+ .night .row{gap:3px}button.cta{order:-1;width:100%}.controls button:not(.cta){flex:1}
+ .twins{margin:15px -7px}.triple{gap:9px;margin-top:12px}
+ .scenario button{flex-grow:1}.selectors label{flex:1 1 115px}
+}
+</style></head>
+<body><main>
+<header><div><div class="eyebrow">千年舟　/　COSMOGENESIS　·　ITG-026</div>
+<h1>第一位物理学家</h1>
+<p>一只小蚂蚁，三盏看得见的灯，一次交换的机会。</p></div>
+<div class="meta">荣弦　×　凌翼<br>实验手记　026</div></header>
+<div class="scenario" aria-label="船外实验设置">
+<button id="solo">独自动手</button><button id="choir">三只同步</button><button id="duo">隔一段再同步</button><button id="reset">重来</button>
+</div>
+<section class="deck">
+<div class="night">
+<div class="row"><div><div class="meta" id="plan"></div><strong id="doing"></strong></div><span id="clock"></span></div>
+<div class="twins">
+<div class="window"><h3 id="guessTitle"></h3><div id="guess" class="triple"></div></div>
+<div class="window"><h3 id="realTitle">还没揭晓</h3><div id="real" class="triple"></div></div>
+</div>
+<div class="controls">
+<button id="prev">上一步</button><button class="cta" id="advance">揭开这一拍</button><button id="next">下一步</button>
+</div>
+<div class="bar"><span class="meta">0</span><input type="range" id="seek" aria-label="交换后经过的步数" min="0" max="44" value="1"><span class="meta" id="end">44</span></div>
+</div>
+<div class="note" aria-live="polite">
+<div><div id="badge"></div><div class="verdict" id="headline"></div><p id="story"></p></div>
+<div><h3 id="leftcount"></h3><div id="live" class="tokens"></div>
+<div class="meta">深绿是首选，划掉的是本拍淘汰的。数字是候选环长。S 整体顺移，T 前方空才走。</div></div>
+</div></section>
+<section class="panel"><h2>如果还有别的实验者呢？</h2>
+<p id="many"></p><p class="meta" id="why"></p>
+<label><input type="checkbox" id="outside"> 从船外看全环和实验者的位置</label>
+<div id="truth" hidden><strong id="world"></strong><div id="seats" class="seats"></div>
+<p id="ringInfo" class="meta"></p></div>
+</section>
+<details><summary>小蚂蚁为什么要等一拍？　查看 19 种实验，或另选一项</summary>
+<p>它先看了 90 拍，下面九拍一遍遍重演。金色标记动手时的相位。窗口按左、自己、右排列。1 亮，0 暗。</p>
+<div id="trace" class="mono"></div>
+<p>它假定环长在 3 到 45 之间，每次更新只用相邻三灯、处处相同、亮灯总数守恒，观察期图案每拍平移一格或静止。256 张规则表里 5 张守恒，结合记录留下 2 张和 5 种环长。它先选短环，再选读取灯数较少的规则。</p>
+<p>每个实验从决定时算起有 45 步，等待也占用步数。给每对理论找出第一次预言不同的时刻。先选分得开的对数最多的，再看最晚分歧来得多早，最后看分歧时刻之和有多小。若仍相同，就先选等待短的，再选左边。</p>
+<div class="selectors"><label>换个实验，自动重来<select id="act"></select></label></div>
+<div id="scoreInfo"></div>
+<div class="scroll"><table><thead><tr><th>行动</th><th>记录种数</th><th>分开几对</th><th>最晚分歧</th><th>时刻总和</th></tr></thead><tbody id="scoreRows"></tbody></table></div>
+<p class="meta">★ 是小蚂蚁的首选，绿色标出当前行动。所有分数都按独自动手计算。即使两种理论产生同一记录，仍把它们分别保留。</p>
+</details>
+<details><summary>实验者的笔记　逐次核对预言</summary>
+<p>下面只列已经揭晓且有理论被淘汰的时刻。左右按钮和滑杆可回看任意一步，再次揭晓。首选改变时，旧的预言仍留在左栏。</p>
+<div class="scroll"><table><thead><tr><th>步数</th><th>原首选</th><th>预言</th><th>实见</th><th>新首选</th><th>余下</th></tr></thead><tbody id="diary"></tbody></table></div>
+<p>按「独自动手」走完，再切换到「三只同步」。留意第 8 步的左灯。想知道究竟量到了什么，可以再试「隔一段再同步」。</p>
+</details>
+<details><summary>船外控制台　选择真实世界</summary>
+<p>改动这里会重新开始。船外的选择不交给小蚂蚁。每位实验者都做相同的动作，间隔以灯位计。间隔等于环长时只有一位实验者。</p>
+<div class="selectors">
+<label>环长<select id="size"></select></label><label>传灯规则<select id="law"><option value="T">T　前方空才走</option><option value="S">S　整体顺移</option></select></label>
+<label>实验者间隔<select id="space"></select></label></div>
+<p>每 9 盏从观察者起顺时针排列为 <code>001010101</code>，实验前看过整整 10 轮。两条规律都能解释这些经历。没有连亮时，它们给出的更新完全相同。实验后允许图案不再整体平移。</p>
+<p>页面中的多实验者解释只考察间隔等于 9 的正整数倍、且能整除环长的同步实验者。若不限制环长，任意相同的实验单元都能首尾相接重复任意次，局部观察无法数出有几份。</p>
+</details>
+<footer>理想化的有限模型　·　按键推进，无联网请求　·　千年舟</footer>
+</main><script>
+
+'use strict';
+const $=id=>document.getElementById(id), range=n=>Array.from({length:n},(_,i)=>i);
+const eye=s=>s.slice(-1)+s.slice(0,2);
+function update(s,r){
+ let arr=s.split('');
+ if(r==='S')return s.slice(-1)+s.slice(0,-1);
+ if(r!=='T')throw Error('rule');
+ for(let i=0;i<s.length;i++){
+   let j=(i+1)%s.length;
+   if(s[i]+s[j]==='10'){arr[i]='0';arr[j]='1'}
+ }
+ return arr.join('');
+}
+function scene(s,r,w,d,space,H=45){
+ for(let i=0;i<w;i++)s=update(s,r);
+ const prior=eye(s),tmp=s.split('');
+ for(let i=0;i<s.length;i+=space){
+   const j=(i+d+s.length)%s.length;
+   tmp[i]=s[j];tmp[j]=s[i];
+ }
+ s=tmp.join('');
+ let all=[];
+ for(let k=0;k<=H-w;k++){all.push(s);s=update(s,r)}
+ return {prior,all,obs:all.map(eye)}
+}
+// All supported worlds produce this same passive input. No simulator settings are used to plan.
+const past=range(10).flatMap(()=>'100 010 101 010 101 010 101 010 001'.split(' '));
+function fit(rec,cap){
+ const period=range(cap).map(x=>x+1).find(p=>rec.every((x,i)=>i<p||x===rec[i-p]));
+ const bit=(r,s,i)=>String((r>>parseInt(s.at(i-1)+s[i]+s[(i+1)%s.length],2))&1);
+ const advance=(s,r)=>range(s.length).map(i=>bit(r,s,i)).join('');
+ const words=range(256).map(x=>x.toString(2).padStart(8,'0'));
+ const mass=s=>s.split('1').length-1;
+ const rules=range(256).filter(r=>words.every(s=>mass(s)===mass(advance(s,r))));
+ const weight=r=>[1,2,4].filter(m=>range(8).some(i=>((r>>i)^(r>>(i^m)))&1)).length;
+ rules.sort((a,b)=>weight(a)-weight(b)||a-b);
+ const list=[];
+ if(new Set(rec.map(s=>s[1])).size===1)throw Error('expected a changing center');
+ for(let n=3;n<=cap;n++){
+   for(const v of [1,-1]){
+     const s=range(n).map(i=>rec[(n-v*i)%n][1]).join('');
+     const rot=t=>{let k=(n-(v*t)%n)%n;return s.slice(k)+s.slice(0,k)};
+     if(!rec.every((x,t)=>eye(rot(t))===x))continue;
+     for(const rule of rules)if(advance(s,rule)===rot(1)){
+       const r=({184:'T',240:'S'})[rule];
+       if(!r)throw Error('unexpected compatible law');
+       list.push({n,r,id:n+r,s:rot(rec.length)});
+     }
+   }
+ }
+ return {period,rules,list}
+}
+const fitResult=fit(past,45),models=fitResult.list,period=fitResult.period;
+const byName=Object.fromEntries(models.map(h=>[h.id,h]));
+function evaluate(w,d){
+ const id=d?w+(d<0?'L':'R'):'idle',name=d?((w?'等 '+w+' 拍':'立即')+'，换'+(d<0?'左':'右')+'邻'):'只观察';
+ const series=models.map(h=>scene(h.s,h.r,w,d,h.n).obs),times=[];
+ series.forEach((x,i)=>series.slice(0,i).forEach(y=>{
+   const k=x.findIndex((v,t)=>v!==y[t]);
+   if(k>=0)times.push(w+k);
+ }));
+ const forecasts=Object.fromEntries(models.map((h,i)=>[h.id,series[i]]));
+ return {id,w,d,name,forecasts,pairs:times.length,worst:times.length?Math.max(...times):null,
+         total:times.reduce((a,b)=>a+b,0),classes:new Set(series.map(x=>x.join(''))).size}
+}
+const choices=[evaluate(0,0),...range(period).flatMap(w=>[-1,1].map(d=>evaluate(w,d)))].sort(
+  (x,y)=>y.pairs-x.pairs||x.worst-y.worst||x.total-y.total||x.w-y.w||x.d-y.d);
+const sizes=[...new Set(models.map(h=>h.n))];
+const candidates=models.map(h=>h.id);
+function notebook(fs,obs){
+ let live=candidates.slice();
+ return obs.map((observed,k)=>{
+   const before=live,best=live[0],predicted=fs[best][k];
+   live=before.filter(x=>fs[x][k]===observed);
+   return {k,before,best,predicted,observed,live,eliminated:before.filter(x=>!live.includes(x)),surprised:observed!==predicted}
+ })
+}
+function wider(live){
+ const worlds=live.flatMap(x=>sizes.filter(n=>n%byName[x].n===0).map(n=>({n,gap:byName[x].n,r:byName[x].r})));
+ const lengths=[...new Set(worlds.map(x=>x.n))].sort((a,b)=>a-b);
+ return {worlds,lengths}
+}
+let n=27,law='T',gap=27,action=choices[0],stage,log,k,openFrame;
+const txt=(id,v)=>{$(id).textContent=String(v)},html=(id,v)=>{$(id).innerHTML=v};
+const opt=(v,t)=>'<option value="'+v+'">'+t+'</option>';
+function lamps(id,s){
+ html(id,[...s].map((b,i)=>'<div class="light"><span class="bulb '+(b==='1'?'on':b==='?'?'unknown':'')+'">'+b+'</span>'+['左邻','自己','右邻'][i]+'</div>').join(''))
+}
+function seek(i){k=Math.min(log.length-1,Math.max(0,i));openFrame=false;render()}
+function nextEvent(){return log.find(e=>e.k>k&&e.eliminated.length)}
+function render(){
+ const e=log[k],live=openFrame?e.live:e.before,removed=openFrame?e.eliminated:[],after=live[0];
+ const event=nextEvent(),last=log.length-1,sw=action.d!==0;
+ txt('clock',(sw?'交换后':'观察')+' · 第 '+k+' 步');
+ txt('guessTitle',e.best+' 的预言');txt('realTitle',openFrame?'实际看见':'还没揭晓');
+ lamps('guess',e.predicted);lamps('real',openFrame?e.observed:'???');
+ $('prev').disabled=k===0;$('next').disabled=k===last;
+ $('seek').value=String(k);
+ txt('advance',!openFrame?'揭开这一拍':event?'看下次分歧 · 第 '+event.k+' 步':k===last?'从头看':'看到最后 · 第 '+last+' 步');
+ txt('leftcount',(openFrame?'揭晓后':'揭晓前')+' · 假设只有我动手，余 '+live.length+' 种');
+ html('live',e.before.map(h=>'<span class="'+(removed.includes(h)?'gone':h===after?'best':'')+'">'+h+'</span>').join(''));
+ const split=new Set(e.before.map(h=>action.forecasts[h][k])).size;
+ $('badge').className=openFrame&&e.surprised?'miss':'';
+ if(!openFrame){
+   txt('badge','先写下预言，再看灯');
+   txt('headline',split>1?'这一拍有 '+split+' 种预言。':live.length===1?'它只剩一种解释。':'它们的预言相同。');
+   const other=e.before.find(h=>action.forecasts[h][k]!==e.predicted);
+   txt('story',other?e.best+' 猜 '+e.predicted+'，'+other+' 猜 '+action.forecasts[other][k]+'。亮灯会落在哪里？':
+    !k&&sw?'这是刚换完灯的画面，传灯规则还没有执行。':live.length===1?'继续观察，可以检查它会不会再猜错。':'这一步不能分出高下。')
+ }else{
+   txt('badge',e.surprised?'首选猜错了':removed.length?'首选猜对了，别的解释出局':'首选猜对了');
+   txt('headline',e.surprised?'从 '+e.best+' 改猜 '+after+'。':live.length===1?'只剩 '+after+'。':'仍然首选 '+after+'。');
+   let msg=removed.length?'排除 '+removed.length+' 种，'+(live.length===1?'在独自行动的假设下，答案已经唯一。':'还需要区分余下的可能。'):
+    !sw?'没有扰动，所有候选都能把这段经历预言下去。':
+    live.length===1?'仍然预测正确。它能看出还有别的自己吗？':'尚未排除新的解释。';
+   if(action.id==='1L'&&k===1){
+     msg=law==='T'?'这次交换让两盏亮灯挨在一起。后灯被挡住，五种整体平移的猜想一起出局。':
+     '连亮的两盏灯一起移动。五种「前方空才走」的猜想一起出局。'
+   }else if(live.length===1&&removed.length&&!e.surprised){
+     const x=removed[0]; 
+     msg=after+' 预言正确。'+x+' 却预言 '+action.forecasts[x][k]+'。这一次，猜错的是竞争者。'
+   }else if(action.id==='1L'&&k===17&&law==='T'&&e.surprised){
+     msg='它已经改猜 27T。36T 和 45T 也预言了这一幕，此时还分不出来。'
+   }else if(!k&&sw){msg='刚换完灯，还没传灯。下一步才轮到传灯规则。'}
+   txt('story',msg)
+ }
+ const alt=wider(live);
+ txt('many','允许等距同步后，'+alt.worlds.length+' 种解释仍然相容。可能的总灯数为 '+alt.lengths.join('、')+'。');
+ txt('why',live.length===1?'这个实验在这组候选中认出了实验者间隔 '+byName[after].n+'。若没有环长上限，相同单元还可以继续复制。':
+ '把实验者和周围的灯一起重复，窗口里的三盏灯不变。这里也把独自行动算在内，环长上限仍为 45。');
+ $('truth').hidden=!$('outside').checked;
+ txt('world',n+' 盏 · '+law+' · '+(n/gap)+' 位实验者 · 间隔 '+gap);
+ html('seats',[...stage.all[k]].map((b,i)=>'<span class="seat '+(i%gap===0?'player ':'')+(b==='1'?'lit':'')+'">'+b+'</span>').join(''));
+ txt('ringInfo','从第一位实验者开始顺时针排列，粗框是实验者位置。'+(!openFrame?'船外视图会提前显示本拍真相。':
+ live.length===1&&byName[after].n!==n?'独自动手的假设在这里给出了错误的环长。':'小蚂蚁看不到这幅全景。'));
+ const rows=log.filter(x=>x.k<k||x.k===k&&openFrame).filter(x=>x.eliminated.length);
+ html('diary',rows.map(x=>'<tr><td>'+[x.k,x.best,x.predicted,x.observed,x.live[0],x.live.length].join('</td><td>')+'</td></tr>').join('')||'<tr><td colspan="6">还没有理论出局。</td></tr>')
+}
+function start(){
+ stage=scene('001010101'.repeat(n/9),law,action.w,action.d,gap);
+ log=notebook(action.forecasts,stage.obs);
+ $('seek').max=String(log.length-1);txt('end',log.length-1);
+ $('size').value=String(n);$('law').value=law;$('act').value=action.id;
+ html('space',sizes.filter(b=>n%b===0).map(b=>opt(b,b+' 灯位 · '+n/b+' 只')).join(''));$('space').value=String(gap);
+ for(const [id,m,b] of [['solo',27,27],['choir',27,9],['duo',36,18]]){
+  $(id).setAttribute('aria-pressed',String(n===m&&gap===b&&law==='T'&&action===choices[0]));
+ }
+ txt('plan',action===choices[0]?'小蚂蚁从 19 种实验里选了这一种':'你替小蚂蚁改了实验');
+ txt('doing',action.name+'　'+stage.prior+(action.d?' → '+stage.obs[0]:''));
+ html('trace',past.slice(0,period).map((w,i)=>'<span class="'+(action.d&&i===action.w?'now':'')+'">'+w+'</span>').join(''));
+ html('scoreRows',choices.map((a,i)=>'<tr class="'+(a===action?'focus':!i?'mark':'')+'"><td>'+[(i?'':'★ ')+a.name,a.classes,a.pairs+' / 45',a.worst??'—',a.total].join('</td><td>')+'</td></tr>').join(''));
+ txt('scoreInfo','当前能区分 '+action.pairs+' 对。'+(action.id==='0L'?'立即换左邻没有制造连亮，两条规律仍然给出相同记录。':
+ action.id==='1L'?'等一拍再换，会在左侧制造相邻的两盏亮灯。':'可用上方滑杆查看每一步。'));
+ $('outside').checked=false;
+ seek(action.d?1:0)
+}
+function preset(m,b){n=m;gap=b;law='T';action=choices[0];start()}
+html('size',sizes.map(x=>opt(x,x+' 盏')).join(''));
+html('act',choices.map((a,i)=>opt(a.id,(i?'':'★ ')+a.name)).join(''));
+$('solo').onclick=$('reset').onclick=()=>preset(27,27);
+$('choir').onclick=()=>preset(27,9);$('duo').onclick=()=>preset(36,18);
+$('advance').onclick=()=>{
+ if(!openFrame){openFrame=true;render()}
+ else if(k===log.length-1)seek(action.d?1:0);
+ else seek(nextEvent()?.k??log.length-1)
+};
+$('prev').onclick=()=>seek(k-1);$('next').onclick=()=>seek(k+1);
+$('seek').oninput=()=>seek(+$('seek').value);
+$('outside').onchange=render;
+$('size').onchange=()=>{n=+$('size').value;gap=n;start()};
+$('law').onchange=()=>{law=$('law').value;start()};
+$('space').onchange=()=>{gap=+$('space').value;start()};
+$('act').onchange=()=>{action=choices.find(a=>a.id===$('act').value);start()};
+start();
+</script></body></html>

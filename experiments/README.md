@@ -26,6 +26,9 @@
 | [ITG-023　第十三把椅子](../ITG-023_The_Thirteenth_Chair_zh.md) | [chair.html](ITG-023/chair.html) | [逐态计算](ITG-023/chair.py) · [独立核验](ITG-023/verify.py) | [理论表](ITG-023/theory.json) |
 | [ITG-023 补充　同一道题，椅子改变了什么？](ITG-023/control/README.md) | [chair_compare.html](ITG-023/control/chair_compare.html) | [四组对照与视野复算](ITG-023/control/check_counts.py) | [逐态记录](ITG-023/control/counts.json) |
 | [ITG-024　第十三把椅子，能自己长出来吗？](../ITG-024_The_Chair_That_Grew_zh.md) | [chair_birth.html](ITG-024/chair_birth.html) | [枚举](ITG-024/chairs.py) · [独立核验](ITG-024/verify.py) | [逐态记录](ITG-024/results.json) · [从七处到一处](ITG-024/seven_to_one.png) |
+| [ITG-025　第七眼](../ITG-025_When_a_Landmark_Is_Known_zh.md) | [seven_frames.html](ITG-025/seven_frames.html) | [逐态计算](ITG-025/observer.py) · [一比特下界](ITG-025/one_bit.py) · [独立核验](ITG-025/verify.py) | [结果](ITG-025/results.json) · [矛盾证书](ITG-025/certificate.json) · [第七拍对照](ITG-025/seventh_look.png) |
+| [ITG-026　第一位物理学家](../ITG-026_The_First_Physicist_zh.md) | [first_physicist.html](ITG-026/first_physicist.html) | [实验选择与预测](ITG-026/physicist.py) · [独立核验](ITG-026/verify.py) | [逐步记录](ITG-026/records.json) · [四次分歧](ITG-026/step_26.png) |
+| [ITG-027　当物理学家第一次拥有自己的硬币](../ITG-027_A_Coin_of_Ones_Own_zh.md) | [coin_lab.html](ITG-027/coin_lab.html) | [掷币与回信](ITG-027/coins.py) · [独立核验](ITG-027/verify.py) | [逐步记录](ITG-027/records.json) · [乙的回信](ITG-027/the_reply.png) |
 
 第九站可以把预测准确率从 100% 调到 95%，再调到 90%，对比辨认姓名的收益。第十站先选“等待”第 2 档，再切换到“模仿”，留意两架相机各自的读数。
 
@@ -48,6 +51,12 @@
 [第二十三站的两船对照](ITG-023/control/README.md)由荣弦试玩时的问题引出。先停在第 11 步，盯住两船的 9 号，只把“五盏”与“四盏”来回切换。再固定问“四盏”，比较有椅和无椅两组。最下方还可以单独改变视野。
 
 第二十四站拿走外加的椅子。先猜七处同色相邻中哪一处能留下，再勾选“揭晓来路”。切换甲船和乙船，看看第 3 步两位 9 号眼前相同的三盏灯，能否说明整圈只有一处路标。
+
+第二十五站停在第六拍，比较两位 9 号看过的整段记录，再点“再看一拍”。第二十六站先试“独自动手”，再试“三只同步”，留意第 8 步的左灯。
+
+第二十七站保持默认的“甲换、乙等、丙等”。第 8 步看乙，第 17 步看甲，对照允许回信与不回信时的右灯。再试试“各掷一枚”和“共用一枚”。
+
+[第二十五站网页检查](ITG-025/check_lab.cjs) · [第二十六站网页检查](ITG-026/check_lab.cjs) · [第二十七站网页检查](ITG-027/check_lab.cjs)
 
 [第二十站网页检查](ITG-020/check_lab.cjs) · [第二十一站网页检查](ITG-021/check_lab.cjs) · [第二十二站网页检查](ITG-022/check_lab.cjs) · [第二十三站网页检查](ITG-023/check_lab.cjs) · [两船对照检查](ITG-023/control/check_lab.cjs) · [第二十四站网页检查](ITG-024/check_lab.cjs)
 

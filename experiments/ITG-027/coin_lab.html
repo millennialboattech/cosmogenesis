@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>当物理学家第一次拥有自己的硬币 · ITG-027</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#fffef8;--pine:#12665f;--navy:#0b2932;--ink:#173f41;--muted:#53706e;--line:#d1dfd8;--gold:#ffda8d;--mint:#80ebcf}
+body{margin:0;color:var(--ink);background:#f3f3ea;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1030px;width:94%;margin:auto;padding-bottom:35px}
+header{padding:26px 0 12px}
+h1,h2,p{margin:0}
+h1,h2,.serif{font-family:"Songti SC","Noto Serif CJK SC",SimSun,serif;font-weight:700}
+h1{font-size:clamp(1.7rem,4vw,2.32rem);margin:4px 0 8px;line-height:1.4}
+h2{font-size:1.3rem}
+.small,footer,.mini{font-size:.875rem;color:var(--muted)}
+.kicker{color:var(--pine);font-size:.8rem;font-weight:700;letter-spacing:.13em}
+.mono,code,.step,.count{font:600 1em ui-monospace,Consolas,monospace;letter-spacing:.05em}
+.flex,.pick,.buttons,.range{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.flex{justify-content:space-between}
+button,select{min-height:42px;max-width:100%;line-height:1.32;font-family:inherit;font-size:15px;font-weight:600;background:var(--paper);border:1px solid #adc6be;color:var(--ink);border-radius:10px;cursor:pointer;padding:9px 14px}
+button:hover:not(:disabled),select:hover{border-color:var(--pine);box-shadow:0 1px 0 var(--pine)}
+button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #db9440;outline-offset:4px}
+button:disabled{opacity:.45;cursor:default}
+button.main,button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:white}
+.panel,details,.deck{border:1px solid var(--line);background:var(--paper);border-radius:18px;margin:14px 0;overflow:hidden}
+.panel,details,.inner{padding:18px clamp(15px,3vw,28px)}
+.pick{gap:8px}.pick button{display:flex;gap:9px;align-items:center}
+.medal{display:inline-grid;place-items:center;border:1px dashed #87a79e;border-radius:50%;width:28px;height:28px;background:#e4f1e9;color:var(--pine)}
+[aria-pressed=true] .medal{border-color:#ebaa4b;background:var(--gold);color:#5b3c1c}
+.space{margin-top:12px}
+.night{background:radial-gradient(ellipse at 85% 15%,#1d4b50,transparent 67%),var(--navy);color:#edf8f3;padding:19px clamp(15px,3vw,28px)}
+.night .small,.night .mini{color:#bad7d2}.night .kicker{color:#acd6ca}
+.night button{background:transparent;border-color:#658b8a;color:white}
+.night button[aria-pressed=true]{background:#dfefe6;border-color:#dfefe6;color:var(--ink)}
+.night button:hover:not(:disabled){border-color:#fff}
+.night .accent{background:var(--gold);border-color:var(--gold);color:#362b1f;min-width:166px}
+.twins{display:grid;grid-template-columns:1fr 1fr;text-align:center;margin:19px 0 14px;border-top:1px solid #46676a;padding-top:17px}
+.twin:first-child{border-right:1px solid #46676a}
+.twin b{font-size:1.05rem}
+.lamps{display:flex;justify-content:center;gap:clamp(11px,2.2vw,25px);padding:17px 0 11px}
+.lamp{display:grid;gap:5px;justify-items:center}
+.bulb{border:2px solid #93b5b5;background:#0b2530;border-radius:50%;display:grid;place-items:center;width:clamp(31px,6vw,51px);aspect-ratio:1;color:#d0e7e2;font:600 clamp(16px,2vw,22px) monospace}
+.glow{color:#4c3017;background:#ffdc8a;border-color:#fff1bc;box-shadow:0 0 28px #fdcf6144}
+.diff{outline:2px solid var(--mint);outline-offset:4px}
+.tag{display:inline-block;border-radius:7px;font-weight:600;background:#ffffff15;padding:4px 11px;color:#c5e0db}
+.tag.ok{background:#276461;color:#bcffed}
+#explain{font-size:.94rem;line-height:1.7;padding:12px 16px;border-radius:10px;background:#061f2666;min-height:70px}
+.range{flex-wrap:nowrap;margin:17px 0 12px;font-size:.9rem;color:#c2dcd7}
+input[type=range]{min-width:32px;flex:1;accent-color:var(--gold);cursor:pointer}
+.step{color:var(--gold);font-size:1.28rem}
+.buttons{justify-content:center}
+.lists{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.list{background:#edf2ea;padding:12px 14px;border-radius:12px}
+.count{font-size:1.1rem;color:#16675b}
+.line{display:flex;gap:5px;align-items:center;justify-content:space-between;margin:5px 0}
+.dash{color:#70837e}.yes{color:#075a50;font-weight:600}
+.flow{display:flex;gap:3px;justify-content:flex-start;flex-wrap:wrap;margin:15px 0}
+.dot{display:grid;place-items:center;border-radius:6px;min-width:22px;width:calc((100% - 78px)/27);font:600 14px/1.85 monospace;color:#496865;background:#e3ebe5}
+.dot.shine{background:#ffe1a0;color:#65471b}.dot.flip{outline:2px solid #0d907d;outline-offset:-2px}
+.dot.seat{border-bottom:4px solid #99613f}
+summary{cursor:pointer;font-size:1.03rem;font-weight:700}
+details[open] summary{margin-bottom:10px}
+details p+p,.inner p+p,.panel p+p{margin-top:8px}
+table{border-collapse:collapse;white-space:nowrap;text-align:center;width:100%;margin:10px 0;font-size:.94rem}
+td,th{border-bottom:1px solid var(--line);padding:7px 12px}
+th{color:var(--muted);font-weight:500}.current{background:#e1f1e8}
+.scroll{overflow:auto}
+.side{display:flex;gap:6px;flex-wrap:wrap}
+footer{text-align:center}
+@media(max-width:650px){
+ header{padding:13px 0 5px}.flex,.buttons{gap:7px}
+ button,select{font-size:.88rem;padding:8px 9px}
+ .pick{width:100%;gap:6px}.pick button{flex:auto;justify-content:center;gap:6px}
+ .twins{margin:14px -6px 12px}.tag{font-size:.86rem;padding:3px 6px}
+ .lists{gap:7px}.list{padding:10px;font-size:.89rem}
+ .mini{font-size:.79rem}.buttons button{flex:1}.night .accent{flex:2;min-width:140px}
+ .dot{width:calc((100% - 24px)/9)}.side{flex-grow:1}.side button{flex:1}
+ .night .flex .side{flex-grow:0}
+}
+</style></head>
+<body><main>
+<header><div class="kicker">千年舟　/　COSMOGENESIS　·　ITG-027</div>
+<h1>当物理学家第一次拥有自己的硬币</h1>
+<p>三只蚂蚁，三枚硬币。谁能只凭眼前的三盏灯，证明还有别的实验者？</p>
+</header>
+<section class="panel">
+<div class="flex"><b>船外设置　·　点击硬币可翻面</b>
+<select id="law" aria-label="传灯规律"><option value="T">T　前方空才走</option><option value="S">S　整体顺移</option></select></div>
+<div class="flex space"><div class="pick"><button id="c0"></button><button id="c1"></button><button id="c2"></button></div>
+<div class="side"><button id="roll" class="main">各掷一枚</button><button id="shared">共用一枚</button><button id="reset">重来</button></div></div>
+<p class="small space" id="choice"></p>
+</section>
+<section class="deck">
+<div class="night">
+<div class="flex"><div class="side"><button id="v0">看甲</button><button id="v1">看乙</button><button id="v2">看丙</button></div><div class="step" id="clock"></div></div>
+<div class="twins">
+<div class="twin"><b>只观察，不回信</b><div class="lamps" id="quiet"></div><span id="qa" class="tag"></span></div>
+<div class="twin"><b>允许回信</b><div class="lamps" id="reply"></div><span id="ra" class="tag"></span></div>
+</div>
+<div id="explain" aria-live="polite"></div>
+<div class="range"><span>0</span><input type="range" min="0" max="28" value="8" id="slider" aria-label="轮内步数"><span>28</span></div>
+<div class="buttons"><button id="prev">上一步</button><button id="jump" class="accent">下一幕</button><button id="next">下一步</button></div>
+</div>
+<div class="inner">
+<div class="flex"><h2>谁已经排除了独处？</h2><span class="small">看两种安排下的首次证据</span></div>
+<div class="lists space"><div class="list" id="qList"></div><div class="list" id="rList"></div></div>
+<p class="small space" id="caption"></p>
+<p class="small">薄荷色圈出两次实验读数不同的灯。暂时相容时，只能说证据还不够。即使一只都没发现同伴，也不能断定身边无人。</p>
+</div>
+</section>
+<details><summary>从船外核对 27 盏灯</summary>
+<p>甲、乙、丙位于 0、9、18 号。深色底线标出位置，金色为亮，绿框标出两次实验的差异。第 0 步读的是开局动作之后的画面，回信发生在当步读完之后。</p>
+<div class="space"><b>不回信</b><div id="qRing" class="flow"></div><b>允许回信</b><div id="rRing" class="flow"></div></div>
+<p class="small" id="answer"></p>
+</details>
+<section class="panel">
+<div class="flex"><h2>碰巧掷得一样，还能重来吗？</h2><span class="small">连续运行 · 允许回信</span></div>
+<p class="space">这里沿用上面选的规律。让三只先全部等待，再全部换灯，最后只有甲换。看看它们能不能靠传灯和自己的动作，把上一轮的末态直接交给下一轮。</p>
+<div class="side space"><button id="example" class="main">试 000 → 111 → 100</button><button id="chain">连续独立掷三轮</button><button id="common">连续共用三轮</button></div>
+<div class="scroll"><table><thead><tr><th>起点</th><th>掷币</th><th>三只接下来的动作</th><th>到达</th></tr></thead><tbody id="chainRows"></tbody></table></div>
+<p class="small" id="chainText"></p>
+</section>
+<details><summary>八种结果逐一核对</summary>
+<p>每一格按甲、乙、丙的顺序给出首次排除独处的步数。「—」表示即使继续观察本轮也无法排除。点击掷币结果可以把它送到上方实验台。</p>
+<div class="scroll"><table><thead><tr><th>掷币</th><th>不回信</th><th>允许回信</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p>三枚独立公平硬币下，三只全部发现同伴的概率从 3/8 提高到 6/8。共用一枚时只会出现 000 或 111，两种情况都与九灯单人世界相容。</p>
+</details>
+<details><summary>它们知道什么，又怎样回信？</summary>
+<p>每九盏灯按顺时针从实验者开始写为 <code>100101010</code>。开局选择 1 就跟左邻换，0 就等待。之后，所有灯同时按 T 或 S 更新。每只只读左邻、自己、右邻，只知道自己的选择。</p>
+<p>它们把当前记录与自己的十种单人预测比较。候选环长为 9、18、27、36、45，规则为 T 或 S。只要全都排除，就得到模型内的证据。到第 28 步为止，更长的重复环不会增加单人预测。在此假设中没有噪声，只有实验者能额外换灯。</p>
+<p>回信只给开局等待、且在第 8 步读到 000 的那一只。从第 9 至 11 步，第一次见到「左暗、自己亮」便跟左邻换一次。回信者在行动前就有了证据。三只都不知道别人的掷币结果或所在位置。</p>
+<p>独立公平硬币是数学设定。网页用本地伪随机数演示，概率按八种结果等权穷举。连续实验是另一个可重放的实例，不会改动上方的掷币设置。</p>
+</details>
+<footer>荣弦 × 凌翼　·　离线实验手记 027</footer>
+</main><script>
+
+'use strict';
+const $=id=>document.getElementById(id),html=(id,s)=>$(id).innerHTML=s,txt=(id,s)=>$(id).textContent=s;
+const ABC=['甲','乙','丙'],base='100101010',seats=[0,9,18],patterns=Array.from({length:8},(_,i)=>i.toString(2).padStart(3,'0'));
+function step(s,R){
+ if(R==='S')return s.slice(-1)+s.slice(0,-1);
+ const a=[...s];
+ for(let i=0;i<s.length;i++){
+  const j=(i+1)%s.length;
+  if(s[i]+s[j]==='10'){a[i]='0';a[j]='1'}
+ }
+ return a.join('')
+}
+function swap(s,at){
+ const a=[...s];
+ for(const i of at){let j=(i+s.length-1)%s.length;a[i]=s[j];a[j]=s[i]}
+ return a.join('')
+}
+function see(s,i){return s[(s.length+i-1)%s.length]+s[i]+s[(i+1)%s.length]}
+function solo(b){
+ const refs={};
+ for(let d=1;d<=5;d++)for(const r of 'TS'){
+  let s=base.repeat(d);
+  if(b==='1')s=swap(s,[0]);
+  let v=[];
+  for(let k=0;k<=28;k++){v.push(see(s,0));s=step(s,r)}
+  refs[9*d+r]=v;
+ }
+ return refs
+}
+const refs={'0':solo('0'),'1':solo('1')};
+function read(bit,history){
+ const fs=refs[bit];let live=Object.keys(fs),first=null;
+ const journal=history.map((v,k)=>{
+  const expected=Array.from(new Set(live.map(z=>fs[z][k]))).sort();
+  live=live.filter(z=>fs[z][k]===v);
+  if(!live.length&&first===null)first=k;
+  return {live,expected,first}
+ });
+ return {first,journal}
+}
+function resume(bit,seq,first){
+ if(first!==null)return 'done';
+ if(bit==='0')return 'wait';
+ if(seq[8][0]!=='0')return 'unknown';
+ return seq[1]==='010'?'drift':'undo36'
+}
+function simulate(mask,R,plus,initial=base.repeat(3)){
+ let s=swap(initial,seats.filter((p,i)=>mask[i]==='1'));
+ const states=[],views=[[],[],[]],answers=[],sent=[false,false,false];
+ for(let k=0;k<=28;k++){
+  states.push(s);
+  const a=[];
+  seats.forEach((p,i)=>{
+   const v=see(s,p);views[i].push(v);
+   if(plus&&mask[i]==='0'&&!sent[i]&&k>=9&&k<=11&&views[i][8]==='000'&&v.slice(0,2)==='01'){
+    a.push(p);sent[i]=true;answers.push({index:i,k,seen:v})
+   }
+  });
+  s=step(swap(s,a),R)
+ }
+ const records=views.map((seq,i)=>read(mask[i],seq)), first=records.map(z=>z.first);
+ const modes=views.map((seq,i)=>resume(mask[i],seq,first[i]));
+ const mode=plus?modes[0]:null;
+ if(plus&&new Set(modes).size!==1)throw Error('inconsistent local restarts');
+ const tick=({wait:36,drift:37,undo36:45})[mode]??null;
+ if(tick!==null){
+  for(let t=29;t<tick;t++){
+   if(t===36&&mode==='undo36')s=swap(s,seats);
+   s=step(s,R)
+  }
+  if(s!==base.repeat(3))throw Error('restart failed')
+ }
+ return {mask,states,views,answers,records,first,mode,tick,out:s}
+}
+function sequence(masks,R){
+ let s=base.repeat(3),time=0,out=[];
+ for(const m of masks){
+  const e=simulate(m,R,true,s),delta=e.tick??Math.max(...e.first);
+  out.push({mask:m,start:time,mode:e.mode,end:time+delta});
+  if(e.mode==='done')break;
+  s=e.out;time+=delta
+ }
+ return out
+}
+const all={};
+for(const R of 'TS')for(const add of [false,true]){
+ all[R+(add?'+':'-')]=patterns.map(m=>simulate(m,R,add))
+}
+let R='T',m='100',i=0,k=8,q,r,milestones;
+const tossed=()=>Math.random()<0.5?'0':'1',flip=(shared)=>shared?tossed().repeat(3):tossed()+tossed()+tossed();
+function bulbs(id,v,w){
+ html(id,[...v].map((b,j)=>'<div class="lamp"><span class="bulb '+(b==='1'?'glow ':'')+(b!==w[j]?'diff':'')+'">'+b+'</span><span class="mini">'+['左邻','自己','右邻'][j]+'</span></div>').join(''))
+}
+function panel(key,experiment,other){
+ const u=experiment.views[i][k],v=other.views[i][k],z=experiment.records[i].journal[k];
+ bulbs(key==='q'?'quiet':'reply',u,v);
+ const f=z.first;
+ $(key+'a').className='tag'+(f!==null?' ok':'');
+ txt(key+'a',f===null?'还有 '+z.live.length+' 种单人解释':'第 '+f+' 步已排除独处');
+ html(key+'List','<div class="flex"><b>'+(key==='q'?'不回信':'允许回信')+'</b><span class="count">'+experiment.first.filter(t=>t!==null&&t<=k).length+'/3</span></div>'+
+ experiment.first.map((t,j)=>'<div class="line"><span>'+ABC[j]+'</span>'+(t===null||t>k?'<span class="dash">证据不足</span>':'<span class="yes">第 '+t+' 步</span>')+'</div>').join(''));
+ html(key+'Ring',[...experiment.states[k]].map((b,j)=>'<span class="dot'+(b==='1'?' shine':'')+(b!==other.states[k][j]?' flip':'')+(j%9===0?' seat':'')+'">'+b+'</span>').join(''))
+}
+function render(){
+ txt('clock','第 '+k+' 步');$('slider').value=String(k);
+ for(let j=0;j<3;j++)$('v'+j).setAttribute('aria-pressed',String(i===j));
+ panel('q',q,r);panel('r',r,q);
+ const here=ABC[i],u=q.views[i][k],v=r.views[i][k],a=r.answers[0],proof=r.records[i].journal[k];
+ const came=r.first.map((t,j)=>t===k?ABC[j]:'').filter(Boolean);
+ let note=here+'开局选择了'+(m[i]==='1'?'换灯':'等待')+'。';
+ if(u!==v)note+=here+'在无人回信时读到 '+u+'，允许回信时读到 '+v+'。';
+ else note+='此刻两边都看到 '+v+'。';
+ if(proof.first===k)note+=' 单人预测只剩 '+proof.expected.join('、')+'，全部落空。';
+ else if(proof.first!==null)note+=' 这位观察者在第 '+proof.first+' 步已经有了证据。';
+ else if(proof.live.length)note+=' 若只有自己，余下 '+proof.live.length+' 种解释。';
+ txt('explain',note);
+ let caption='两次实验用相同的开局，只有回信规则不同。';
+ if(k===8&&a)caption=ABC[a.index]+'开局等待，现在读到 000。独自等待必定看见 100。它已经有证据，可以准备回信。';
+ else if(a&&a.k===k)caption=ABC[a.index]+'看见 '+a.seen+'，此刻左暗、自己亮。读完本拍，它会在右边那次实验中跟左邻交换。';
+ else if(came.length)caption='允许回信时，'+came.join('、')+'在这一拍第一次得到证据。';
+ else if(!a)caption='三只选择相同。即使继续看，这一轮也与一位实验者的九灯环相容。';
+ else if(k>a.k)caption='第 '+a.k+' 步，'+ABC[a.index]+'读完窗口后回信。现在可以切换座位，观察影响传到了哪里。';
+ txt('caption',caption);
+ txt('answer',a&&k>=a.k?'回信发生在第 '+a.k+' 步读完之后。'+ABC[a.index]+'在位置 '+(a.index*9)+' 与左邻交换。':'截至此刻的读数，两次实验的全环画面完全相同。');
+ $('prev').disabled=k===0;$('next').disabled=k===28;
+ const upcoming=milestones.find(x=>x>k);
+ txt('jump',upcoming!==undefined?'下一幕 · '+upcoming+' 步':'从第 0 步重看')
+}
+function setTick(t){k=Math.max(0,Math.min(t,28));render()}
+function choose(mask,source='手动设置'){
+ m=mask;const z=parseInt(mask,2);q=all[R+'-'][z];r=all[R+'+'][z];
+ milestones=Array.from(new Set([0,8,17,26,28,...q.first,...r.first,...r.answers.map(a=>a.k)].filter(x=>x!==null))).sort((x,y)=>x-y);
+ $('law').value=R;
+ for(let j=0;j<3;j++){
+  $('c'+j).setAttribute('aria-pressed',String(m[j]==='1'));
+  html('c'+j,'<span class="medal">'+m[j]+'</span>'+ABC[j]+' '+(m[j]==='1'?'换':'等'))
+ }
+ txt('choice',source+'　·　'+m+'　·　1 换左邻，0 等待。两次实验共用这组开局。');
+ const f=x=>x.first.map(y=>y===null?'—':y).join('　');
+ html('rows',patterns.map((p,j)=>'<tr class="'+(m===p?'current':'')+'"><td><button data-m="'+p+'">'+p+'</button></td><td>'+f(all[R+'-'][j])+'</td><td>'+f(all[R+'+'][j])+'</td></tr>').join(''));
+ i=0;setTick(8)
+}
+function chain(masks){
+ const history=sequence(masks,R);
+ const words={wait:'照常传灯，等到第 36 步',drift:'图案自行回到开局',undo36:'第 36 步换回，再传 9 步',done:'三只都排除了独处'};
+ html('chainRows',history.map(x=>'<tr><td>'+[x.start,x.mask,words[x.mode],x.end].join('</td><td>')+'</td></tr>').join(''));
+ const e=history.at(-1);
+ txt('chainText',(e.mode==='done'?'到总第 '+e.end+' 步，三只都已各自拿到证据。后面的硬币不用再掷。':'这三轮都没有分出不同的选择，仍然不能排除独处。')+' 表内时间从第一轮起连续计算，每轮只在全环恢复后重新掷币。')
+}
+function example(){chain(['000','111','100'])}
+for(let j=0;j<3;j++){
+ $('c'+j).onclick=()=>choose([...m].map((b,t)=>j===t?(b==='1'?'0':'1'):b).join(''));
+ $('v'+j).onclick=()=>{i=j;render()}
+}
+$('rows').onclick=e=>{if(e.target.dataset?.m){choose(e.target.dataset.m);$('choice').scrollIntoView({block:'center'})}};
+$('prev').onclick=()=>setTick(k-1);$('next').onclick=()=>setTick(k+1);
+$('slider').oninput=()=>setTick(+$('slider').value);
+$('jump').onclick=()=>setTick(milestones.find(t=>t>k)??0);
+$('law').onchange=()=>{R=$('law').value;choose(m,'切换规律');example()};
+$('reset').onclick=()=>{R='T';choose('100','第一局');example()};
+$('roll').onclick=()=>choose(flip(false),'独立掷币');
+$('shared').onclick=()=>choose(flip(true),'共用硬币');
+$('example').onclick=example;
+$('chain').onclick=()=>chain(Array.from({length:3},()=>flip(false)));
+$('common').onclick=()=>chain(Array.from({length:3},()=>flip(true)));
+$('reset').onclick();
+
+</script></body></html>
