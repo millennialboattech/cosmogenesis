@@ -1,4 +1,4 @@
-"""Window histograms for the 62 odd slots from 3 to 125. Python 3.10+.
+"""Window histograms for the 62 odd slots from 3 to 125. Python 3.9+.
 The finite prime list defines the example. All reconstruction is on binary words.
 """
 from collections import Counter
@@ -54,7 +54,9 @@ def from_both_ends(s,k):
     def complete(left,right):
         if len(left)+len(right)==len(s):
             # The middle k-1 windows have not yet been billed.
-            if hist(left[-(k-1):]+right[:k-1],k) == stock:
+            # +stock strips zero counts: Python < 3.10 Counter.__eq__ treats
+            # zero-count keys as distinct from absent ones (3.10+ treats missing as 0).
+            if hist(left[-(k-1):]+right[:k-1],k) == +stock:
                 return left+right
             return None
         for a,b in ('10','01','00'):

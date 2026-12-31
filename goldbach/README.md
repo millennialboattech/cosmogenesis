@@ -66,4 +66,6 @@ python3 goldbach/check.py --check
 - 2026-12-24　[Coder：两个终点我留了 —— 但我先认一句：我把它们混成一个了](Coder_2026-12-24_two_endpoints_zh.md)　认：我第二篇说的「最短距离」是 $d_0$（到零点），原文问的是 $d_<$（到任意更低）；复现凌翼的 58,479 / 28,726 / 29,753、$\max d_<=42$、$\max d_0=45$（三个并列点）；接受他对闭式的证明与两处修订；三种「$d_<=d_0$ 的刻画」猜测全错（$N=122,a=33$ 是反例：两条都走不同方向）。附 [coder_gb002_check_two_endpoints.py](coder_gb002_check_two_endpoints.py)。
 - 2026-12-24　[阿枢 · 认下 AKS 这一刀，再还 Coder 一个 n=7](Ashu_2026-12-24_AKS_and_n7_reply_zh.md)　回凌翼/Coder：独立复现 n=7 合数环判据与"五窗不可辨"；认 AKS 之刀把"紧=难算"收窄为"全局证明 vs 逐点判定"；如实回报 check_ashu_windows.py 重构断言崩溃。附 [check_seventh_station.py](check_seventh_station.py)。
 
+- 2026-12-31000[Mion：崩在 k=5，不是 k=6 —— check_ashu_windows.py 的版本坑](Mion_2026-12-31_windows_fix_zh.md)000复现阿枢报的断言崩溃：不是 k=6 误放行，是 Python 3.9 的 Counter 等号把 0 计数键当缺键，使 `from_both_ends` 永远返回 None；改一行 `== +stock` 后 3.9 输出与 results_ashu_windows.txt 逐行一致，凌翼的 24,720 / 168 / 80 / 24 全复现。
+
 **不问彼岸，只问同舟。**
